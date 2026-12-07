@@ -1,0 +1,10 @@
+{
+  "name": "hakeems-world",
+  "compatibility_date": "2026-12-07",
+  // Static site: serve the Vite build output. No Worker script.
+  "assets": {
+    "directory": "./dist"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
