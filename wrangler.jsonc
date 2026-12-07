@@ -1,0 +1,15 @@
+{
+  "name": "hakeems-world",
+  "compatibility_date": "2026-12-07",
+  // Static site: serve the Vite build output. No Worker script.
+  "assets": {
+    "directory": "./dist"
+  },
+  // Custom domain, matching the one connected in the Cloudflare dashboard.
+  "routes": [
+    { "pattern": "hakeemportfolio.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
+}
