@@ -5,6 +5,10 @@
   "assets": {
     "directory": "./dist"
   },
+  // Custom domain, matching the one connected in the Cloudflare dashboard.
+  "routes": [
+    { "pattern": "hakeemportfolio.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true
 }

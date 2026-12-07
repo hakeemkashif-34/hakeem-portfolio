@@ -21,6 +21,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 - All scene art is SVG drawn in code (no image files for the scene)
 - Hosted on Cloudflare Pages, deployed from GitHub
 - `wrangler.jsonc` in the repo root holds the Cloudflare deploy config: a static site serving `dist`, no Worker script. Check it with `npx wrangler deploy --dry-run` after `npm run build`.
+- Live domain: hakeemportfolio.com (set as a custom domain route in `wrangler.jsonc`)
 
 ## Folder structure
 - `src/scene/`: background and islands
