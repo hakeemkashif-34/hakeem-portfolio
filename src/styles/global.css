@@ -45,3 +45,74 @@ body {
     0 0 18px var(--title-glow),
     0 2px 2px var(--title-glow);
 }
+
+/* Scene container: the SVG and the HTML label overlay share this box. */
+.scene-root {
+  position: fixed;
+  inset: 0;
+}
+
+/* Islands */
+.island {
+  cursor: pointer;
+}
+
+.island-line__core {
+  transition: stroke-width 0.3s ease;
+}
+
+.island-line__highlight {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.island-line.is-hovered .island-line__core {
+  stroke-width: 3;
+}
+
+.island-line.is-hovered .island-line__highlight {
+  opacity: 1;
+}
+
+/* Island labels: real HTML, positioned over the SVG. */
+.island-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.island-label-anchor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.island-label {
+  display: inline-block;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0.3em 0.95em;
+  border: 2px solid var(--island-colour);
+  border-radius: 999px;
+  background: var(--label-bg);
+  color: var(--title-text);
+  font-size: clamp(11px, calc(var(--scene-scale) * 18px), 20px);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(43, 35, 80, 0.18);
+  transition: box-shadow 0.3s ease;
+}
+
+.island-label.is-hovered {
+  box-shadow:
+    0 2px 8px rgba(43, 35, 80, 0.18),
+    0 0 14px 2px var(--label-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .island-line__core,
+  .island-line__highlight,
+  .island-label {
+    transition: none;
+  }
+}

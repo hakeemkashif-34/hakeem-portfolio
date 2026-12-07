@@ -1,5 +1,6 @@
 import { palette as c } from './palette'
-import { HORIZON_Y, LIP_Y, VIEW_HEIGHT } from './layout'
+import { HORIZON_Y, ISLANDS, LIP_Y, VIEW_HEIGHT, VIEW_WIDTH } from './layout'
+import { ISLAND_COLOURS } from './islands/islandColours'
 
 /** All gradients for the scene, defined once. */
 function SceneDefs() {
@@ -75,6 +76,39 @@ function SceneDefs() {
         <stop offset="0" stopColor={c.haze} stopOpacity="0" />
         <stop offset="1" stopColor={c.haze} stopOpacity="0.5" />
       </linearGradient>
+
+      {/* Islands */}
+      <linearGradient id="rock-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={c.rockLight} />
+        <stop offset="0.45" stopColor={c.rockMid} />
+        <stop offset="0.8" stopColor={c.rockDark} />
+        <stop offset="1" stopColor={c.rockTip} />
+      </linearGradient>
+      {ISLANDS.map(({ id }) => (
+        <radialGradient key={id} id={`surface-${id}`} cx="0.45" cy="0.35" r="0.7">
+          <stop offset="0" stopColor={ISLAND_COLOURS[id].light} />
+          <stop offset="1" stopColor={ISLAND_COLOURS[id].main} />
+        </radialGradient>
+      ))}
+      <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+
+      {/* Lines: user-space region, because a vertical line has a zero-width bounding box. */}
+      <filter id="line-glow" filterUnits="userSpaceOnUse" x="0" y="0" width={VIEW_WIDTH} height={VIEW_HEIGHT}>
+        <feGaussianBlur stdDeviation="3.5" />
+      </filter>
+
+      {/* Memory ball platform */}
+      <linearGradient id="platform-side" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor={c.platformSide} />
+        <stop offset="0.45" stopColor={c.platformTop} />
+        <stop offset="1" stopColor={c.platformShade} />
+      </linearGradient>
+      <radialGradient id="platform-glow">
+        <stop offset="0" stopColor={c.platformGlow} stopOpacity="0.95" />
+        <stop offset="1" stopColor={c.platformGlow} stopOpacity="0" />
+      </radialGradient>
     </defs>
   )
 }
