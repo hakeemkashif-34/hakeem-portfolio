@@ -53,5 +53,5 @@ One milestone = one PR. Only work on the current milestone.
 - `npm install`: install dependencies
 - `npm run dev`: start the dev server
 - `npm run build`: type-check and build for production (must pass with no errors or warnings)
-- `npm run lint`: run the linter
+- `npm run lint`: run oxlint
 - `npm run preview`: preview the production build
