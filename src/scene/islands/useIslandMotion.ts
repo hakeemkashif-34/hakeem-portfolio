@@ -23,11 +23,8 @@ type IslandMotion = {
   lineGlow: HTMLElement | null
   label: HTMLElement | null
   shelfGlow: HTMLElement | null
-  sparkles: HTMLElement[]
-  particles: HTMLElement[]
   twinkles: HTMLElement[]
   hovers: number
-  hoverTweens: gsap.core.Tween[]
   leaveTimer?: number
 }
 
@@ -91,11 +88,8 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
         lineGlow: line?.querySelector<HTMLElement>('.island-line__glow') ?? null,
         label: el.querySelector<HTMLElement>(`[data-island-label="${id}"]`),
         shelfGlow: el.querySelector<HTMLElement>(`[data-shelf-glow="${id}"]`),
-        sparkles: Array.from(el.querySelectorAll<HTMLElement>(`[data-line-sparkle="${id}"]`)),
-        particles: Array.from(el.querySelectorAll<HTMLElement>(`[data-island-particle="${id}"]`)),
         twinkles: [],
         hovers: 0,
-        hoverTweens: [],
       }
     })
     const restLength = (m: IslandMotion) => lineFromStart(ISLAND_POINTS[m.island.id].tip, transform).length
@@ -117,44 +111,6 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
     islands.forEach(apply)
 
     // --- Hover and focus -------------------------------------------------
-    const startHoverMotion = (m: IslandMotion) => {
-      const length = restLength(m)
-      m.sparkles.forEach((sparkle, i) => {
-        const p = { t: 0 }
-        m.hoverTweens.push(
-          gsap.to(p, {
-            t: 1,
-            duration: 1.3,
-            ease: 'power1.in',
-            repeat: -1,
-            delay: i * 0.32,
-            onUpdate: () => {
-              sparkle.style.transform = `translate3d(${(p.t * length).toFixed(1)}px, 0, 0)`
-              sparkle.style.opacity = Math.sin(Math.PI * p.t).toFixed(2)
-            },
-          }),
-        )
-      })
-      m.particles.forEach((particle, i) => {
-        m.hoverTweens.push(
-          gsap.to(particle, {
-            keyframes: { y: [0, -36 * s, -72 * s], opacity: [0, 1, 0], easeEach: 'none' },
-            duration: 1.5 + (i % 3) * 0.3,
-            ease: 'sine.out',
-            repeat: -1,
-            delay: i * 0.18,
-          }),
-        )
-      })
-    }
-
-    const stopHoverMotion = (m: IslandMotion) => {
-      if (!m.hoverTweens.length) return
-      m.hoverTweens.forEach((t) => t.kill())
-      m.hoverTweens = []
-      gsap.to([...m.sparkles, ...m.particles], { opacity: 0, duration: 0.25, overwrite: 'auto' })
-    }
-
     let hoveredCount = 0
     const setHovered = (m: IslandMotion, on: boolean) => {
       hoveredCount += on ? 1 : -1
@@ -172,8 +128,6 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
         overwrite: 'auto',
         onUpdate: () => apply(m),
       })
-      if (moving) startHoverMotion(m)
-      else stopHoverMotion(m)
     }
 
     const listeners: [EventTarget, string, () => void][] = []
@@ -285,7 +239,6 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
         stopWake()
         islands.forEach((m) => {
           gsap.killTweensOf(m.state)
-          stopHoverMotion(m)
           m.twinkles.forEach((t) => t.remove())
           m.twinkles = []
           m.state.bob = 0
@@ -301,7 +254,6 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
       listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn))
       islands.forEach((m) => {
         window.clearTimeout(m.leaveTimer)
-        m.hoverTweens.forEach((t) => t.kill())
         gsap.killTweensOf(m.state)
         for (const node of [m.wrap, m.line, m.label, m.shelfGlow]) node?.classList.remove('is-hovered')
       })

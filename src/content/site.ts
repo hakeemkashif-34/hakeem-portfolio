@@ -4,6 +4,8 @@ import type { Accent } from '../styles/theme'
 export const site = {
   name: 'Hakeem Kashif',
   initials: 'HK',
+  /** The top-left name, written as an HTML tag: <HakeemKashif /> */
+  nameTag: 'HakeemKashif',
   /** Shown after each page title in the browser tab. */
   titleSuffix: 'Hakeem Kashif',
   homeTitle: 'Hakeem Kashif | Portfolio',

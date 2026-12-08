@@ -7,5 +7,5 @@ export const BALL_REST = { x: 40, y: 10 }
 export const MEGAPHONE = { x: -96, y: 16 }
 export const SOUND_LINES = ['M30,-18 q5,9 0,18', 'M36,-22 q7,13 0,26']
 
-/** Education: where the bell hangs from its post. */
-export const BELL_PIVOT = { x: -58, y: -42 }
+/** Education: where the bell hangs in the bell tower, under the beam. */
+export const BELL_PIVOT = { x: 0, y: -95 }

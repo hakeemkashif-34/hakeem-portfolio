@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import type { SceneTransform } from './viewport'
 
 /**
- * Background life: drifting clouds, twinkling shelf balls and falling dust.
+ * Background life: drifting clouds, and twinkling shelf balls.
  * Each moving thing is its own tiny layer and only its transform and opacity change, so nothing is redrawn.
  * Nothing runs when prefers-reduced-motion is on.
  */
@@ -32,22 +32,6 @@ export function useAmbientMotion(root: RefObject<HTMLElement | null>, transform:
           repeat: -1,
           repeatDelay: gsap.utils.random(2, 9),
           delay: gsap.utils.random(0, 8),
-        })
-      })
-
-      el.querySelectorAll<HTMLElement>('.dust-speck').forEach((speck) => {
-        const duration = gsap.utils.random(14, 22)
-        gsap.to(speck, {
-          keyframes: {
-            y: [0, 200 * s, 420 * s],
-            x: [0, gsap.utils.random(-20, 20) * s, gsap.utils.random(-30, 30) * s],
-            opacity: [0, 0.7, 0],
-            easeEach: 'none',
-          },
-          duration,
-          ease: 'none',
-          repeat: -1,
-          delay: -gsap.utils.random(0, duration),
         })
       })
     })

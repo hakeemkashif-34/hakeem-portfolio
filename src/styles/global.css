@@ -11,6 +11,11 @@ body,
   margin: 0;
 }
 
+/* Deep purple behind everything (page overscroll), the same as the top of the page background. */
+html {
+  background: #16123a;
+}
+
 body {
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -165,8 +170,8 @@ body:has(.app--scene) {
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-size: max(16px, min(clamp(19px, 1.95vw, 34px), calc(var(--title-max, 3.4rem) * 0.6)));
   font-weight: 600;
-  color: var(--title-text);
-  /* Soft light backing, so clouds or shelves behind never get in the way. */
+  color: var(--prompt-text);
+  /* Dark purple pill, so clouds or shelves behind never get in the way. */
   background: var(--prompt-backing);
   box-shadow: 0 0 18px 10px var(--prompt-backing);
   opacity: 0;
@@ -263,18 +268,6 @@ body:has(.app--scene) {
   will-change: transform, opacity;
 }
 
-.charge__orb {
-  position: absolute;
-  left: calc(var(--s) * -14px);
-  top: calc(var(--s) * -14px);
-  width: calc(var(--s) * 28px);
-  height: calc(var(--s) * 28px);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
 /* Skipping jumps straight to the end, with no fades. */
 .scene-root.intro-skip,
 .scene-root.intro-skip * {
@@ -319,7 +312,6 @@ body:has(.app--scene) {
 }
 
 .island-glow,
-.island-particle,
 .twinkle-light,
 .island-twinkles {
   position: absolute;
@@ -380,14 +372,6 @@ body:has(.app--scene) {
 
 .island-wrap.is-hovered .island-glow {
   opacity: 1;
-}
-
-.island-particle,
-.line-sparkle {
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
 .twinkle-light {
@@ -451,14 +435,6 @@ body:has(.app--scene) {
   opacity: 0.4;
 }
 
-.line-sparkle {
-  position: absolute;
-  left: calc(var(--s) * -7px);
-  top: calc(var(--s) * -7px);
-  width: calc(var(--s) * 14px);
-  height: calc(var(--s) * 14px);
-}
-
 /* Zero-size marker at the far end of each line, used by the alignment checks. */
 .island-line__end {
   position: absolute;
@@ -479,10 +455,9 @@ body:has(.app--scene) {
   will-change: transform, opacity;
 }
 
-/* Shelf lights and canyon dust: tiny layers that only fade or move. */
+/* Shelf lights: tiny layers that only fade. */
 .shelf-glow,
-.shelf-twinkle,
-.dust-speck {
+.shelf-twinkle {
   position: absolute;
   pointer-events: none;
   opacity: 0;
@@ -501,12 +476,6 @@ body:has(.app--scene) {
   border-radius: 50%;
   background: radial-gradient(closest-side, #fff, var(--sparkle) 45%, transparent);
   will-change: opacity;
-}
-
-.dust-speck {
-  border-radius: 50%;
-  background: var(--dust);
-  will-change: transform, opacity;
 }
 
 /* ---------------------------------------------------------------------------

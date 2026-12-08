@@ -1,3 +1,5 @@
+import { palette as c } from '../palette'
+
 /**
  * Shared sizes for the Work Experience island, so the art and its moving overlay (idle/WorkIdle.tsx) line up.
  * All in the island's own units (0, 0 is the centre of the top surface).
@@ -10,8 +12,36 @@ export const RACKS: Rack[] = [
   { x: -82, base: -8, height: 50 },
 ]
 export const TOWER: Tower = { x: 48, base: -12, width: 42, height: 124 }
-/** Monitor stand centres on the desk. */
+/** Monitor stand centres on the desk, and the desk top. */
 export const MONITOR_XS = [-20, 20]
+export const DESK_Y = -2
+
+/** A monitor's screen, relative to the bottom of its stand. */
+export const SCREEN = { x: -16.5, y: -33.5, w: 33, h: 24 }
+/** Distance between one row of code and the next. */
+export const CODE_ROW = 3.6
+
+/** Rows of "code" on a monitor: indent, length, colour. */
+export type CodeRow = [number, number, string]
+
+export const LEFT_CODE: CodeRow[] = [
+  [0, 16, c.codePink],
+  [4, 20, c.codeBlue],
+  [4, 12, c.codeGold],
+  [8, 16, c.codeMint],
+  [4, 10, c.codeBlue],
+  [0, 8, c.codePink],
+]
+
+export const RIGHT_CODE: CodeRow[] = [
+  [0, 12, c.codeGold],
+  [4, 22, c.codeMint],
+  [8, 14, c.codePink],
+  [8, 18, c.codeBlue],
+  [4, 8, c.codeGold],
+  [0, 14, c.codeMint],
+]
+
 
 export const TOWER_ROWS = 10
 
@@ -33,3 +63,6 @@ export function towerWindow(t: Tower, i: number) {
     lit: (i * 7) % 5 !== 0,
   }
 }
+
+/** The code repeats every this many units, so the scroll loops with no jump. */
+export const CODE_PERIOD = LEFT_CODE.length * CODE_ROW

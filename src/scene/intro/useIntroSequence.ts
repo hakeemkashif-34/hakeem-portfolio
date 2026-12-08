@@ -62,16 +62,10 @@ export function useIntroSequence(
     ISLANDS.forEach(({ id }, i) => {
       const start = T.hold + i * T.stagger
       const beam = q<HTMLElement>(`[data-charge-line="${id}"]`)
-      const orb = q<HTMLElement>(`[data-charge-orb="${id}"]`)
-      const length = q<HTMLElement>(`[data-charge="${id}"]`)?.offsetWidth ?? 0
-      // Both only move and fade (transform and opacity), so the beam never redraws.
+      // It only scales and fades (transform and opacity), so the beam never redraws.
       if (beam) {
         tl.fromTo(beam, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: T.trip, ease: 'power1.in', immediateRender: false }, start)
         tl.to(beam, { opacity: 0, duration: 0.6 }, start + T.trip + 0.1)
-      }
-      if (orb) {
-        tl.fromTo(orb, { x: 0, scale: 1, opacity: 1 }, { x: length, duration: T.trip, ease: 'power1.in', immediateRender: false }, start)
-        tl.to(orb, { scale: 2.5, opacity: 0, duration: 0.4 }, start + T.trip)
       }
       tl.call(() => wakeIsland(id, true), [], start + T.trip)
     })
@@ -86,7 +80,7 @@ export function useIntroSequence(
       tl.kill()
       // Jump straight to the end with no transitions, then turn them back on.
       el.classList.add('intro-skip')
-      el.querySelectorAll<HTMLElement>('[data-charge-line], [data-charge-orb]').forEach((n) => gsap.set(n, { opacity: 0 }))
+      el.querySelectorAll<HTMLElement>('[data-charge-line]').forEach((n) => gsap.set(n, { opacity: 0 }))
       ISLANDS.forEach(({ id }) => wakeIsland(id, false))
       toDay()
       finish(true)

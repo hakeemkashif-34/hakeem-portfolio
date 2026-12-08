@@ -41,7 +41,6 @@ export const palette = {
   // Canyon depths
   canyonAbyss: '#140a22',
   mist: '#8a78bf',
-  dust: '#f3dcc8',
   pebble: '#7d68b8',
   islandShadow: '#1c0f2e',
 
@@ -143,8 +142,8 @@ export const palette = {
   sparkle: '#fff6d6',
 
   // Island labels
-  labelBg: '#c9d1e0',
-  labelText: '#1c1538',
+  labelBg: '#2e2a5e',
+  labelText: '#f3f0ff',
 
   // Opening sequence (night)
   nightSkyTop: '#0b1033',
@@ -154,8 +153,9 @@ export const palette = {
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Prompt under the title
-  promptBacking: 'rgba(201, 209, 224, 0.72)',
-  memoryText: '#c2501b',
+  promptBacking: 'rgba(46, 42, 94, 0.9)',
+  promptText: '#f3f0ff',
+  memoryText: '#ffc861',
   memoryGlow: 'rgba(255, 196, 92, 0.85)',
 
   // Title
@@ -163,19 +163,31 @@ export const palette = {
   titleGlow: 'rgba(255, 255, 255, 0.7)',
 
   // Island pages (top bar, cards, text)
-  pageInk: '#2b2350',
-  pageInkSoft: '#52496d',
-  /** Muted slate blue-grey surfaces (mid-tone, never white behind text). */
-  pageCard: '#c9d1e0',
-  pageCardEdge: '#a4aec4',
-  pageTint: '#bcc5d7',
-  pageShadow: 'rgba(62, 36, 80, 0.14)',
-  pageBarBg: 'rgba(196, 205, 222, 0.94)',
+  pageInk: '#f3f0ff',
+  pageInkSoft: '#c9c3e8',
+  /** Dark purple surfaces with light text. Tint is the deeper shade (inputs, tags, inner panels). */
+  pageCard: '#2e2a5e',
+  pageCardEdge: '#4a4589',
+  pageTint: '#241f4d',
+  pageShadow: 'rgba(8, 5, 25, 0.45)',
+  pageBarBg: 'rgba(46, 42, 94, 0.95)',
+  /** Dark text on a solid island colour (buttons, badges, the active tab). */
+  pageOnAccent: '#1c1538',
+  /** Page background: a deep purple sky, a soft glow at the bottom, faint clouds. */
+  pageBgTop: '#16123a',
+  pageBgMid: '#1d1745',
+  pageBgBottom: '#271d52',
+  pageGlow: '#46306e',
+  pageCloud: '#2b2660',
+  pageCloudShade: '#241f55',
+  /** The top-left name tag: teal brackets, light name. */
+  tagBracket: '#5fd8c8',
+  tagName: '#f3f0ff',
   pageFocus: '#f0a830',
   statusGreen: '#2f9e6a',
-  statusGreenSoft: '#b4d9c5',
-  statusGreenText: '#165a3a',
-  errorRed: '#902a20',
+  statusGreenSoft: '#274556',
+  statusGreenText: '#7ee0b0',
+  errorRed: '#ff9f94',
   terminalBody: '#2b2350',
   terminalBar: '#3b3270',
   terminalText: '#f6eedd',
@@ -184,13 +196,6 @@ export const palette = {
   contactMain: '#f0a830',
   contactDark: '#b86e12',
   contactLight: '#ffe2a6',
-  /** Darker island shades: accent text on the cards, and behind white text (WCAG AA on every surface). */
-  workText: '#264c94',
-  projectsText: '#12594b',
-  aboutText: '#78410b',
-  leadershipText: '#8b2e36',
-  educationText: '#3f449e',
-  contactText: '#734409',
 
   // Dev-only debug overlay
   debugBand: '#00c2ff',

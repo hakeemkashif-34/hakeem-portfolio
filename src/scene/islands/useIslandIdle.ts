@@ -5,6 +5,7 @@ import type { SceneTransform } from '../viewport'
 import type { IntroGate } from '../intro/introGate'
 import { ISLAND_HOVER, type IslandHover } from './useIslandMotion'
 import { ARM, PICKUP_BLOCK, PLACED_BLOCK, armTurns, wristFor } from './robotArm'
+import { CODE_PERIOD } from './workParts'
 
 const MOTION_OK = '(prefers-reduced-motion: no-preference)'
 /** Gap between islands when they all play together on a visit without the intro, in seconds. */
@@ -102,21 +103,51 @@ export function useIslandIdle(root: RefObject<HTMLElement | null>, transform: Sc
   }, [root, transform, gate])
 }
 
-/** Work Experience: a few tower windows flicker off and on. */
-function workAnimation(find: Find): IslandAnimation | null {
+/** Seconds between one window change and the next: a calm on and off. */
+const WINDOW_STEP = 1
+/** How long a window takes to switch, in seconds. */
+const WINDOW_FADE = 0.4
+/** Seconds for the code to scroll up one full copy. */
+const CODE_SCROLL = 6
+
+/**
+ * Work Experience: tower windows switch on and off, about 1 change a second, and the code on both monitors
+ * scrolls slowly upward. One round is 6 s and ends where it started, so the hover loop has no jump.
+ */
+function workAnimation(find: Find, s: number): IslandAnimation | null {
   const windows = find('window')
+  const code = find('code')
   if (!windows.length) return null
+  const period = CODE_PERIOD * s
+  const turn = (tl: gsap.core.Timeline, win: HTMLElement, on: boolean, at: number) =>
+    tl.to(win, { opacity: on ? 1 : 0, duration: WINDOW_FADE, ease: 'sine.inOut' }, at)
   return {
-    gap: 0.3,
+    gap: 0,
     build: () => {
+      // 3 windows, each on then off: on A, on B, off A, on C, off B, off C (6 changes, 1 a second).
+      const [a, b, c] = gsap.utils.shuffle([...windows]).slice(0, 3)
       const tl = gsap.timeline()
-      windows.forEach((win) => {
-        const at = gsap.utils.random(0, 0.5)
-        tl.to(win, { opacity: 1, duration: 0.08 }, at).to(win, { opacity: 0, duration: 0.08 }, at + gsap.utils.random(0.2, 0.45))
+      ;[[a, true], [b, true], [a, false], [c, true], [b, false], [c, false]].forEach(([win, on], k) => {
+        if (win) turn(tl, win as HTMLElement, on as boolean, k * WINDOW_STEP)
       })
-      return tl
+      if (code.length) tl.fromTo(code, { y: 0 }, { y: -period, duration: CODE_SCROLL, ease: 'none' }, 0)
+      return tl.duration() < CODE_SCROLL ? tl.set({}, {}, CODE_SCROLL) : tl
     },
-    settle: () => gsap.to(windows, { opacity: 0, duration: 0.15, overwrite: true }),
+    // On waking: one window on, then off a second later.
+    intro: () => {
+      const win = windows[Math.floor(windows.length / 2)]
+      const tl = gsap.timeline()
+      turn(tl, win, true, 0)
+      return turn(tl, win, false, WINDOW_STEP)
+    },
+    settle: () => {
+      gsap.to(windows, { opacity: 0, duration: WINDOW_FADE, overwrite: true })
+      // Finish scrolling to the nearest copy (it looks the same as the start), then reset.
+      code.forEach((strip) => {
+        const y = Number(gsap.getProperty(strip, 'y'))
+        gsap.to(strip, { y: y < -period / 2 ? -period : 0, duration: SETTLE, ease: 'power1.out', overwrite: true, onComplete: () => gsap.set(strip, { y: 0 }) })
+      })
+    },
   }
 }
 
@@ -210,41 +241,33 @@ function aboutAnimation(find: Find, s: number): IslandAnimation | null {
   }
 }
 
-/** Leadership: the megaphone's 2 sound lines light up one at a time, inner then outer. */
+/** Leadership: the megaphone's sound lines: line 1 appears, then line 2, then both fade out, and again. */
 function leadershipAnimation(find: Find): IslandAnimation | null {
   const [inner, outer] = find('sound-line')
   if (!inner || !outer) return null
+  const round = (speed = 1) =>
+    gsap
+      .timeline()
+      .to(inner, { opacity: 1, duration: 0.15 })
+      .to(outer, { opacity: 1, duration: 0.15 }, '+=0.35')
+      .to([inner, outer], { opacity: 0, duration: 0.25 }, '+=0.45')
+      .timeScale(speed)
   return {
-    gap: 0.15,
-    build: () =>
-      gsap
-        .timeline()
-        .to(inner, { opacity: 1, duration: 0.12 })
-        .to(inner, { opacity: 0, duration: 0.15 }, '+=0.2')
-        .to(outer, { opacity: 1, duration: 0.12 }, '<')
-        .to(outer, { opacity: 0, duration: 0.15 }, '+=0.2'),
-    // 2 rounds, about 1.1 s.
-    intro: () => {
-      const tl = gsap.timeline()
-      for (let i = 0; i < 2; i++) {
-        tl.to(inner, { opacity: 1, duration: 0.12 })
-          .to(inner, { opacity: 0, duration: 0.12 }, '+=0.15')
-          .to(outer, { opacity: 1, duration: 0.12 }, '<')
-          .to(outer, { opacity: 0, duration: 0.12 }, '+=0.15')
-      }
-      return tl
-    },
+    gap: 0.35,
+    build: () => round(),
+    // One quicker round, about 1 s.
+    intro: () => round(1.35),
     settle: () => gsap.to([inner, outer], { opacity: 0, duration: 0.15, overwrite: true }),
   }
 }
 
-/** Education: the bell swings, a little less each time, and comes to rest. */
+/** Education: the bell in the tower swings back and forth, a little less each time, inside its opening. */
 function educationAnimation(find: Find): IslandAnimation | null {
   const [bell] = find('bell')
   if (!bell) return null
   return {
     gap: 0.1,
-    build: () => gsap.timeline().to(bell, { keyframes: { rotation: [0, 14, -12, 9, -6, 3, 0] }, duration: 1.2, ease: 'sine.inOut' }),
+    build: () => gsap.timeline().to(bell, { keyframes: { rotation: [0, 10, -9, 7, -5, 2, 0] }, duration: 1.2, ease: 'sine.inOut' }),
     settle: () => gsap.to(bell, { rotation: 0, duration: SETTLE, ease: 'power2.out', overwrite: true }),
   }
 }

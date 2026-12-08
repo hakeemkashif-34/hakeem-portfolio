@@ -2,16 +2,18 @@ import { site } from '../../content/site'
 import MainNav from './MainNav'
 import MobileMenu from './MobileMenu'
 
-/** Name (plain text) on the left, pill nav in the centre. The nav folds into a menu on narrow screens. */
+/** Name as an HTML tag (<HakeemKashif />, not a link) on the left, pill nav in the centre. The nav folds into a menu on narrow screens. */
 function TopBar() {
   return (
     <header className="top-bar">
       <div className="top-bar__inner">
         <p className="top-bar__brand">
-          <span className="avatar" aria-hidden="true">
-            {site.initials}
+          <span className="visually-hidden">{site.name}</span>
+          <span className="name-tag" aria-hidden="true">
+            <span className="name-tag__bracket">&lt;</span>
+            <span className="name-tag__name">{site.nameTag}</span>
+            <span className="name-tag__bracket"> /&gt;</span>
           </span>
-          <span className="top-bar__name">{site.name}</span>
         </p>
         <nav className="top-bar__nav" aria-label={site.ui.mainNav}>
           <MainNav className="main-nav--pill" peek />

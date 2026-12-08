@@ -9,7 +9,7 @@
   /* Own stacking context, so the fixed sky (z-index -1) paints above this fallback colour. */
   isolation: isolate;
   /* Below the fixed sky, long pages fade into the horizon colour. */
-  background: var(--sky-horizon);
+  background: var(--page-bg-bottom);
   color: var(--ink);
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 1rem;
@@ -36,15 +36,15 @@
   outline-offset: 3px;
 }
 
-/* --- Background: calm sky, soft clouds, warm glow at the bottom ---------- */
+/* --- Background: deep purple sky, faint clouds, a soft glow at the bottom -- */
 
 .page-background {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(120% 45% at 50% 108%, var(--plateau-glow), transparent 70%),
-    linear-gradient(var(--sky-top), var(--sky-mid) 55%, var(--sky-horizon));
+    radial-gradient(120% 45% at 50% 108%, var(--page-glow), transparent 70%),
+    linear-gradient(var(--page-bg-top), var(--page-bg-mid) 55%, var(--page-bg-bottom));
 }
 
 .page-background__clouds {
@@ -97,24 +97,20 @@
   align-items: center;
   gap: 10px;
   justify-self: start;
-  padding: 4px 14px 4px 4px;
-  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 1.1rem;
+  padding: 4px 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
   white-space: nowrap;
 }
 
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sky-top), var(--sky-mid));
-  color: var(--ink);
-  font-size: 0.85rem;
-  border: 2px solid var(--card);
-  box-shadow: 0 2px 8px var(--shadow);
+/* <HakeemKashif />: the brackets in teal, the name light. */
+.name-tag__bracket {
+  color: var(--tag-bracket);
+}
+
+.name-tag__name {
+  color: var(--tag-name);
 }
 
 .top-bar__nav {
@@ -155,13 +151,14 @@
 }
 
 .main-nav__link:hover {
-  background: var(--accent-light);
+  background: var(--accent-soft);
 }
 
 .main-nav__link--active,
 .main-nav__link--active:hover {
-  background: var(--accent-text);
-  color: #fff;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--ink);
 }
 
 .mobile-menu {
@@ -294,17 +291,20 @@
     box-shadow 0.2s ease;
 }
 
+/* Dark purple with an island-colour edge, like every other surface. */
 .button--primary {
-  background: var(--accent-text);
-  color: #fff;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent-text) 70%, #000);
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--accent-dark);
 }
 
 .button--primary:hover:not(:disabled) {
   transform: translateY(-1px);
+  background: var(--accent-soft);
   box-shadow:
-    0 4px 0 var(--accent-text),
-    0 0 14px var(--accent-light);
+    0 4px 0 var(--accent-dark),
+    0 0 14px var(--accent-soft);
 }
 
 .button--outline {
@@ -314,7 +314,7 @@
 }
 
 .button--outline:hover {
-  background: var(--accent-light);
+  background: var(--accent-soft);
 }
 
 .button--block {
@@ -362,7 +362,7 @@
 
 .tag-list--soft .tag {
   background: var(--card);
-  border-color: var(--accent-light);
+  border-color: var(--accent-soft);
   color: var(--ink);
   font-weight: 600;
 }
@@ -372,8 +372,9 @@
   margin-left: 10px;
   padding: 0.15em 0.6em;
   border-radius: 6px;
-  background: var(--accent-text);
-  color: #fff;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent-text);
   font: 800 0.7rem 'Nunito', system-ui, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -393,11 +394,10 @@
 .placeholder-image--empty {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--accent-light), var(--accent));
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent-text), var(--accent));
+  color: var(--on-accent);
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-weight: 600;
-  text-shadow: 0 2px 6px var(--shadow);
 }
 
 .placeholder-image--logo {
@@ -437,7 +437,7 @@
   border-color: var(--accent);
   box-shadow:
     0 10px 30px var(--shadow),
-    0 0 0 3px var(--accent-light);
+    0 0 0 3px var(--accent-soft);
 }
 
 .entry-card__header,
@@ -526,18 +526,19 @@ a.entry-card__company:hover {
 
 .entry-list {
   display: grid;
-  gap: 4px;
+  gap: 8px;
   list-style: none;
   padding: 0;
 }
 
 .entry-list__item {
   display: grid;
+  box-sizing: border-box;
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid transparent;
+  border: 1px solid var(--card-edge);
   border-radius: 14px;
-  background: transparent;
+  background: var(--tint);
   color: var(--ink);
   font: inherit;
   text-align: left;
@@ -546,11 +547,11 @@ a.entry-card__company:hover {
 }
 
 .entry-list__item:hover {
-  background: var(--tint);
+  background: var(--accent-soft);
 }
 
 .entry-list__item--active {
-  background: var(--accent-light);
+  background: var(--accent-soft);
   border-color: var(--accent);
 }
 
@@ -603,8 +604,9 @@ a.entry-card__company:hover {
 
 .tab--active,
 .tab--active:hover {
-  background: var(--accent-text);
-  color: #fff;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--ink);
 }
 
 /* --- Projects -------------------------------------------------------------- */
@@ -1042,7 +1044,7 @@ a.entry-card__company:hover {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--accent-light);
+  background: var(--accent-soft);
   color: var(--accent-text);
 }
 
@@ -1117,7 +1119,7 @@ a.entry-card__company:hover {
 .field__input:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .field__input--error {

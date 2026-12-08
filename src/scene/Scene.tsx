@@ -16,7 +16,7 @@ import MemoryShelves from './layers/MemoryShelves'
 import Plateau from './layers/Plateau'
 import CanyonWalls from './layers/CanyonWalls'
 import IslandShadows from './layers/IslandShadows'
-import { CanyonDepths, CanyonDust } from './layers/CanyonDepths'
+import { CanyonDepths } from './layers/CanyonDepths'
 import BackPillars from './layers/BackPillars'
 import Haze from './layers/Haze'
 import FrontPillars from './layers/FrontPillars'
@@ -127,7 +127,6 @@ function Scene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }
             <BackPillars />
             <Haze />
           </SceneLayer>
-          <CanyonDust transform={transform} />
         </ParallaxGroup>
         <ParallaxGroup depth="front">
           <SceneLayer>

@@ -14,7 +14,7 @@ const BOOKS = [
 
 const SHELF_BOOKS = [c.signalRed, c.gold, c.codeBlue, c.projectsMain, c.codePink, c.educationLight]
 
-/** Indigo and periwinkle island: university with a clock tower, graduation cap on a stand by the steps, bookshelf, chalkboard, telescope, globe, books, pencil and backpack. */
+/** Indigo and periwinkle island: university with an old school bell tower, graduation cap on a stand by the steps, bookshelf, chalkboard, telescope, globe, books, pencil and backpack. */
 function EducationIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={71}>
@@ -30,13 +30,15 @@ function EducationIsland({ island }: { island: IslandSpec }) {
         )}
       </g>
 
-      {/* University with a clock tower (centrepiece) */}
+      {/* University with a bell tower (centrepiece). The bell itself swings in idle/EducationIdle.tsx. */}
       <g>
         <rect x={-12} y={-104} width={24} height={50} fill={c.cream} />
         <rect x={4} y={-104} width={8} height={50} fill={c.educationLight} opacity="0.6" />
         <path d="M-15,-104 L0,-130 L15,-104 Z" fill={c.educationDark} />
-        <circle cx="0" cy="-88" r="8.5" fill={c.cream} stroke={c.educationDark} strokeWidth="2" />
-        <path d="M0,-88 V-94 M0,-88 L4,-86" stroke={c.screen} strokeWidth="1.4" strokeLinecap="round" />
+        {/* Arched bell opening, with the beam the bell hangs from and a ledge */}
+        <path d="M-8.5,-77 V-92 A8.5,8.5 0 0 1 8.5,-92 V-77 Z" fill={c.screen} stroke={c.educationDark} strokeWidth="1.6" />
+        <rect x={-7} y={BELL_PIVOT.y - 2.4} width={14} height={2.4} rx="0.8" fill={c.woodDark} />
+        <rect x={-10.5} y={-77.5} width={21} height={3} rx="1" fill={c.educationDark} />
         <rect x={-4} y={-74} width={8} height={10} rx="4" fill={c.windowLit} />
 
         <rect x={-48} y={-10} width={96} height={5} fill={c.educationLight} />
@@ -53,13 +55,6 @@ function EducationIsland({ island }: { island: IslandSpec }) {
         <rect x={-44} y={-54} width={88} height={6} fill={c.cream} />
         <path d="M-48,-54 L0,-76 L48,-54 Z" fill={c.educationDark} />
         <path d="M-36,-57 L0,-72 L36,-57 Z" fill={c.educationMain} />
-      </g>
-
-      {/* Bell post beside the building (the bell itself is in idle/EducationIdle.tsx) */}
-      <g>
-        <rect x={BELL_PIVOT.x - 1.5} y={BELL_PIVOT.y - 4} width={3} height={42} rx="1" fill={c.wood} />
-        <rect x={BELL_PIVOT.x - 9} y={BELL_PIVOT.y - 3} width={18} height={2.6} rx="1" fill={c.woodDark} />
-        <path d={`M${BELL_PIVOT.x - 11},${BELL_PIVOT.y - 3} L${BELL_PIVOT.x},${BELL_PIVOT.y - 11} L${BELL_PIVOT.x + 11},${BELL_PIVOT.y - 3} Z`} fill={c.educationDark} />
       </g>
 
       {/* Telescope on a tripod */}

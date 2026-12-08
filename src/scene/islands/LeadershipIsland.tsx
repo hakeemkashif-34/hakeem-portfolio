@@ -56,7 +56,7 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         <path d="M-40,-111 L-40,-104 M40,-111 L40,-104" stroke={c.metal} strokeWidth="2" />
       </g>
 
-      {/* Mentoring: a whiteboard on an easel, a mentor pointing at it, and a student looking on */}
+      {/* Mentoring: a whiteboard on an easel, a mentor pointing at it, and a student with a hand up to ask a question */}
       <g>
         <path d="M-38,-8 L-30,-58 M-6,-8 L-14,-58 M-22,-58 L-22,-8" stroke={c.wood} strokeWidth="2.6" strokeLinecap="round" />
         <rect x={-44} y={-66} width={44} height={32} rx="2" fill={c.cream} stroke={c.metalLight} strokeWidth="2" />
@@ -67,8 +67,8 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
           <circle key={x} cx={x} cy={y} r="2" fill={c.codeBlue} />
         ))}
         <rect x={-38} y={-62} width={14} height={2.2} rx="1" fill={c.workMain} opacity="0.8" />
-        <Figure x={14} y={-8} fill={c.goldDeep} pose="point" size={1.05} />
-        <Figure x={34} y={-8} fill={c.workMain} size={0.82} />
+        <Figure x={20} y={-8} fill={c.goldDeep} pose="point" size={1.2} />
+        <Figure x={40} y={-8} fill={c.workMain} pose="ask" size={0.95} />
       </g>
 
       {/* Screen on a stand with a play button */}
@@ -86,7 +86,7 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         <rect x={-3} y={-38} width={6} height={10} rx="3" fill={c.screen} />
       </g>
 
-      {/* Megaphone with sound waves (they light up in turn, idle/LeadershipIdle.tsx) */}
+      {/* Megaphone with sound waves (they light up in turn on hover, idle/LeadershipIdle.tsx) */}
       <g transform={`translate(${MEGAPHONE.x} ${MEGAPHONE.y})`}>
         <rect x={-4} y={-6} width={7} height={10} rx="2" fill={c.metal} />
         <path d="M0,-12 L22,-22 L22,4 L0,-4 Z" fill={c.leadershipDark} />
@@ -101,7 +101,6 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
       <Figure x={-2} y={24} fill={c.educationMain} size={0.7} />
       <Bush x={22} y={24} size={9} />
       <Bush x={100} y={18} size={10} />
-      <Bush x={-60} y={22} size={8} />
     </IslandBase>
   )
 }

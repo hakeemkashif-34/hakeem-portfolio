@@ -53,8 +53,6 @@ function AboutIsland({ island }: { island: IslandSpec }) {
       {/* House (centrepiece) */}
       <g>
         <rect x={10} y={-90} width={9} height={22} fill={c.woodDark} />
-        <circle cx={18} cy={-98} r={4} fill={c.cream} opacity="0.6" />
-        <circle cx={24} cy={-106} r={5} fill={c.cream} opacity="0.45" />
         <rect x={-46} y={-54} width={80} height={50} fill={c.cream} />
         <rect x={12} y={-54} width={22} height={50} fill={c.aboutLight} opacity="0.6" />
         <path d="M-54,-52 L-6,-98 L42,-52 Z" fill={c.roofRed} />
