@@ -5,10 +5,11 @@
 // Originals move to media-originals/ (not committed), so running it again only handles new files.
 
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, renameSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync } from 'node:fs'
 import { dirname, extname, join, relative } from 'node:path'
 import sharp from 'sharp'
 import ffmpeg from 'ffmpeg-static'
+import heicConvert from 'heic-convert'
 
 const MEDIA = 'public/media'
 const ORIGINALS = 'media-originals'
@@ -40,7 +41,10 @@ const base = (path) => path.slice(0, -extname(path).length)
 async function image(path) {
   const out = `${base(path)}.webp`
   const source = stash(path)
-  await sharp(source).rotate().resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out)
+  // sharp can't read iPhone HEIC photos, so decode them to PNG first.
+  const heic = ['.heic', '.heif'].includes(extname(source).toLowerCase())
+  const input = heic ? Buffer.from(await heicConvert({ buffer: readFileSync(source), format: 'PNG' })) : source
+  await sharp(input).rotate().resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out)
   console.log(`image  ${relative(MEDIA, out)}  ${kb(source)} -> ${kb(out)}`)
 }
 
