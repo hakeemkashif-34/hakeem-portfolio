@@ -30,6 +30,8 @@ export type Entry = {
   logo?: string
   /** Optional photo gallery under the bullets. Hidden when empty. */
   photos?: Photo[]
+  /** Optional links under the bullets (each opens in a new tab). */
+  links?: { label: string; href: string }[]
 }
 
 export type ExperienceCategory = 'industry' | 'research' | 'teaching'
@@ -49,7 +51,7 @@ export type Project = {
   tags: string[]
   /** Still image in /public/media/projects/. Also used as the video's poster. */
   image?: string
-  /** Short muted-loop preview (H.264 MP4) in /public/media/projects/. Shown instead of the image. */
+  /** H.264 MP4 in /public/media/projects/. Shows its still frame (image) with a play button; plays with sound on click. */
   video?: string
   /** GitHub repo. "Explore Project" opens it in a new tab. */
   repo: string

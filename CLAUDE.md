@@ -35,7 +35,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 - `src/navigation/`: page loaders, island-to-page routing (`useGoToIsland`), the memory ball hook-in (`travel.ts`), page titles
 - `src/scene/memoryBall/`: the memory ball and glass tube animation
 - `public/media/`: photos and videos (`about/`, `experience/`, `leadership/`, `projects/`). Run `npm run media` after adding files: it compresses them to WebP and H.264 MP4 and moves originals to `media-originals/` (not committed).
-- `public/docs/`: `resume.pdf` and `transcript.pdf`. A document button is hidden if its PDF is missing at build time.
+- Resume and transcript buttons open the links in `site.documents` (`src/content/site.ts`) in a new tab. An empty link hides its button.
 - `src/styles/`: global and shared styles; `theme.ts` turns `palette.ts` into CSS variables
 
 ## Milestones

@@ -5,8 +5,9 @@ import PlaceholderImage from './PlaceholderImage'
 import RichText from './RichText'
 import TagList from './TagList'
 import PhotoGallery from './PhotoGallery'
+import Icon from './Icon'
 
-/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets and optional photos. */
+/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, optional links and photos. */
 function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?: boolean }) {
   const headingId = `${entry.id}-title`
   const meta = [entry.team, entry.dates].filter(Boolean)
@@ -52,6 +53,19 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
             </li>
           ))}
         </ul>
+      )}
+      {entry.links && entry.links.length > 0 && (
+        <div className="entry-card__links">
+          {entry.links.map((link) => (
+            <a key={link.href} className="button button--outline" href={link.href} target="_blank" rel="noopener">
+              {link.label}
+              <span className="visually-hidden">
+                : {entry.company} {site.ui.opensInNewTab}
+              </span>
+              <Icon name="external" />
+            </a>
+          ))}
+        </div>
       )}
       {entry.photos && entry.photos.length > 0 && <PhotoGallery photos={entry.photos} label={`${entry.company} ${site.ui.photosLabel}`} />}
     </Card>

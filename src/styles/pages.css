@@ -426,9 +426,11 @@
   font-size: 1.7rem;
 }
 
-/* A real logo fills the tile, whole and unstretched, on its own background (no recolouring). */
+/* A real logo sits whole and unstretched on a white tile (no recolouring), so dark and see-through logos stay visible. */
 img.placeholder-image--logo {
   object-fit: contain;
+  padding: 5px;
+  background: #ffffff;
 }
 
 .placeholder-image--preview {
@@ -678,31 +680,81 @@ a.entry-card__company:hover {
 .project-video {
   position: relative;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: var(--terminal-body);
 }
 
-.project-video__media {
-  display: block;
+/* The still frame, blurred and dimmed, behind a video that doesn't fill the width. */
+.project-video__backdrop {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(18px) brightness(0.6);
+  transform: scale(1.15);
 }
 
-.project-video__sound {
+/* The whole video shows (a tall clip sits in the middle). */
+.project-video__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Large, high-contrast play button in the centre. */
+.project-video__play {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.35em 0.9em;
-  border: 0;
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--ink);
-  font: 700 0.85rem 'Nunito', system-ui, sans-serif;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #1b1644;
+  color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 4px 14px var(--shadow);
+  translate: -50% -50%;
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.45),
+    0 0 0 6px rgba(255, 255, 255, 0.18);
+  transition: scale 0.15s ease;
+}
+
+.project-video__play svg {
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+.project-video__play:hover {
+  scale: 1.06;
+}
+
+.project-video__play:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-video__play {
+    transition: none;
+  }
+}
+
+/* --- Entry links (Testimonials, Featured video) ------------------------------ */
+
+.entry-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* --- Photo gallery --------------------------------------------------------- */

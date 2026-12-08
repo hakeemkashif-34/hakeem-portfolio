@@ -34,7 +34,7 @@ function ConnectCard() {
           )
         })}
       </ul>
-      {(__DOCS_AVAILABLE__.resume || __DOCS_AVAILABLE__.transcript) && (
+      {(site.documents.resume || site.documents.transcript) && (
         <>
           <h3 className="connect-card__docs-title">{contact.documentsTitle}</h3>
           <div className="doc-row">

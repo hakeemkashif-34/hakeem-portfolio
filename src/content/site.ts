@@ -22,11 +22,12 @@ export const site = {
   /** The Contact page has its own button on the right of the top bar, not a spot in the nav. */
   contact: { label: 'Contact', path: '/contact' },
 
-  /** PDFs live in public/docs/. A button is hidden until its file is there. */
+  /** Links the document buttons open in a new tab. Leave one empty to hide its button. */
   documents: {
-    resume: '/docs/resume.pdf',
-    transcript: '/docs/transcript.pdf',
-  },
+    resume: 'https://drive.google.com/file/d/1ZllpRJP2RvmM-JaTND8-5EtTIaxpDBt5/view?usp=sharing',
+    // Hidden until the new transcript link is ready.
+    transcript: '',
+  } as Record<'resume' | 'transcript', string>,
 
   ui: {
     skipToContent: 'Skip to content',
