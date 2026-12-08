@@ -10,6 +10,7 @@ import type { SceneTransform } from './viewport'
 import { useSceneTransform } from './useSceneTransform'
 import { useParallax } from './useParallax'
 import { useAmbientMotion } from './useAmbientMotion'
+import { useIslandIdle } from './islands/useIslandIdle'
 import Clouds from './layers/Clouds'
 import MemoryShelves from './layers/MemoryShelves'
 import Plateau from './layers/Plateau'
@@ -98,6 +99,7 @@ function Scene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }
   useIslandMotion(rootRef, transform, gate)
   useParallax(rootRef, transform.scale, gate)
   useAmbientMotion(rootRef, transform)
+  useIslandIdle(rootRef, transform)
   useIntroSequence(rootRef, gate, playIntro, onIntroDone)
   usePauseWhenHidden(rootRef)
   useMemoryBall(rootRef, transform)

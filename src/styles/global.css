@@ -99,6 +99,7 @@ body:has(.app--scene) {
   font-size: min(clamp(1.6rem, 3.3vw, 3.4rem), var(--title-max, 3.4rem));
   font-weight: 600;
   letter-spacing: 0.01em;
+  isolation: isolate;
   color: var(--title-text);
   text-shadow:
     0 0 18px var(--title-glow),
@@ -110,22 +111,63 @@ body:has(.app--scene) {
 
 /* "Hakeem": bold, a touch larger, filled with the island colours, with a soft glow. */
 .intro-title__name {
+  position: relative;
   font-weight: 700;
-  font-size: 1.14em;
-  background: var(--name-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 0 6px var(--name-glow)) drop-shadow(0 0 14px var(--name-glow-warm));
 }
 
-/* The cursor inside the name keeps the title's plain colour. */
-.intro-title__name .intro-cursor {
-  color: var(--title-text);
+/* TEMPORARY title options (?title=1 to 4). Keep the chosen one, remove the rest. */
+/* 1. Solid deep navy. */
+.intro-title[data-title-style='1'] .intro-title__name {
+  color: var(--title-navy);
+  transition: color 1s ease;
 }
 
-.scene-root.is-night .intro-title__name .intro-cursor {
+/* 3. Handwritten, slightly larger. */
+.intro-title[data-title-style='3'] .intro-title__name {
+  font-family: 'Caveat', 'Fredoka', cursive;
+  font-size: 1.28em;
+  line-height: 0.8;
+}
+
+/* 2 and 4: a hand-drawn mark that sweeps in once the name is typed. */
+.intro-title__mark {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.intro-title__name--done .intro-title__mark {
+  transform: scaleX(1);
+}
+
+.intro-title__mark--swipe {
+  left: -0.12em;
+  top: 0.42em;
+  bottom: 0;
+  width: calc(100% + 0.24em);
+  height: auto;
+  rotate: -1.5deg;
+  fill: var(--highlighter);
+}
+
+.intro-title__mark--underline {
+  left: -0.04em;
+  width: calc(100% + 0.08em);
+  bottom: -0.2em;
+  height: 0.36em;
+  fill: none;
+  stroke: var(--name-underline);
+  stroke-width: 0.14em;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* At night the name reads in the night title colour. */
+.scene-root.is-night .intro-title .intro-title__name {
   color: var(--night-title);
 }
 
@@ -344,6 +386,48 @@ body:has(.app--scene) {
   inset: 0;
 }
 
+/* Moving pieces over the art (src/scene/islands/idle). Each is its own small layer. */
+.island-idle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.idle-part {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.idle-part > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.idle-part--clip {
+  overflow: hidden;
+}
+
+/* They sit over the island's shade, so they dim with a matching brightness instead. */
+.island-idle > .idle-part {
+  transition: filter 0.35s ease;
+}
+
+.scene-root.has-hover .island-wrap:not(.is-hovered) .island-idle > .idle-part {
+  filter: brightness(0.72);
+}
+
+.scene-root.is-night .island-idle > .idle-part {
+  transition: filter 0.6s ease;
+}
+
+.scene-root.is-night .island-wrap:not(.is-awake) .island-idle > .idle-part {
+  filter: brightness(0.22);
+}
+
 .island-glow {
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -523,6 +607,47 @@ body:has(.app--scene) {
   width: 12%;
   border-radius: 999px;
   background: linear-gradient(var(--tube-shine), transparent);
+}
+
+/* The island's line widened into a glass tube: a strip from the platform to the island.
+   Its length and angle come from useMemoryBall; it grows from a thin line with scaleY. */
+.line-tube {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--tube-w);
+  border-radius: 999px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.line-tube:not(.line-tube--front) {
+  border: 2px solid var(--tube-edge);
+  background: linear-gradient(180deg, var(--tube-side), var(--tube-middle) 30%, var(--tube-middle) 70%, var(--tube-side));
+  box-shadow:
+    0 0 18px var(--tube-glow),
+    inset 0 0 10px var(--tube-glow);
+}
+
+/* In front of the ball: a thin highlight along the glass. */
+.line-tube__shine {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 18%;
+  height: 11%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--tube-shine) 12%, var(--tube-shine) 88%, transparent);
+  opacity: 0.8;
+}
+
+/* While the tube is open its line shines fully. */
+.island-line.is-travelling .island-line__highlight {
+  opacity: 1;
+}
+
+.island-line.is-travelling .island-line__core {
+  transform: scaleY(1.8);
 }
 
 /* Same look as the shelf balls: white highlight, the island colour, a darker rim, and a soft glow. */
@@ -718,7 +843,8 @@ body:has(.app--scene) {
   }
 
   .intro-prompt,
-  .intro-title {
+  .intro-title,
+  .intro-title__mark {
     transition: none;
   }
 

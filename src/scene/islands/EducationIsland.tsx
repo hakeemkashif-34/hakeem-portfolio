@@ -2,6 +2,7 @@ import { palette as c } from '../palette'
 import type { IslandSpec } from '../layout'
 import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
+import { BELL_PIVOT } from './idleSpots'
 
 const COLUMN_XS = [-27, -9, 9, 27]
 
@@ -52,6 +53,13 @@ function EducationIsland({ island }: { island: IslandSpec }) {
         <rect x={-44} y={-54} width={88} height={6} fill={c.cream} />
         <path d="M-48,-54 L0,-76 L48,-54 Z" fill={c.educationDark} />
         <path d="M-36,-57 L0,-72 L36,-57 Z" fill={c.educationMain} />
+      </g>
+
+      {/* Bell post beside the building (the bell itself is in idle/EducationIdle.tsx) */}
+      <g>
+        <rect x={BELL_PIVOT.x - 1.5} y={BELL_PIVOT.y - 4} width={3} height={42} rx="1" fill={c.wood} />
+        <rect x={BELL_PIVOT.x - 9} y={BELL_PIVOT.y - 3} width={18} height={2.6} rx="1" fill={c.woodDark} />
+        <path d={`M${BELL_PIVOT.x - 11},${BELL_PIVOT.y - 3} L${BELL_PIVOT.x},${BELL_PIVOT.y - 11} L${BELL_PIVOT.x + 11},${BELL_PIVOT.y - 3} Z`} fill={c.educationDark} />
       </g>
 
       {/* Telescope on a tripod */}

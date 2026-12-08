@@ -1,7 +1,10 @@
 import { palette as c } from '../palette'
 
-/** stand: arms down. cheer: both arms up. point: the arm on the left side raised, pointing up and left. */
-export type FigurePose = 'stand' | 'cheer' | 'point'
+/**
+ * stand: arms down. cheer: both arms up. point: the arm on the left side raised, pointing up and left.
+ * left-arm: only the arm on the left side (the other one is drawn and moved elsewhere).
+ */
+export type FigurePose = 'stand' | 'cheer' | 'point' | 'left-arm'
 
 type FigureProps = { x: number; y: number; fill: string; pose?: FigurePose; size?: number }
 
@@ -9,6 +12,7 @@ const ARMS: Record<FigurePose, string> = {
   stand: 'M-5,-13 L-8,-4 M5,-13 L8,-4',
   cheer: 'M-4,-13 L-10,-24 M4,-13 L10,-24',
   point: 'M-4,-13 L-15,-21 M5,-13 L8,-4',
+  'left-arm': 'M-5,-13 L-8,-4',
 }
 
 /** A small round-headed figure standing at (x, y). */

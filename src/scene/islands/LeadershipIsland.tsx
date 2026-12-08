@@ -4,6 +4,7 @@ import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
 import Bush from './Bush'
 import Figure from './Figure'
+import { STUDENT } from './idleSpots'
 
 const ARCH_BULBS = Array.from({ length: 11 }, (_, i) => {
   const a = Math.PI + (Math.PI * i) / 10
@@ -67,7 +68,8 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         ))}
         <rect x={-38} y={-62} width={14} height={2.2} rx="1" fill={c.workMain} opacity="0.8" />
         <Figure x={14} y={-8} fill={c.goldDeep} pose="point" size={1.05} />
-        <Figure x={34} y={-8} fill={c.workMain} size={0.82} />
+        {/* The student's right arm is drawn over the art, so it can be raised (idle/LeadershipIdle.tsx). */}
+        <Figure {...STUDENT} fill={c.workMain} pose="left-arm" />
       </g>
 
       {/* Screen on a stand with a play button */}

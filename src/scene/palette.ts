@@ -143,7 +143,7 @@ export const palette = {
   sparkle: '#fff6d6',
 
   // Island labels
-  labelBg: '#ffffff',
+  labelBg: '#eef1f6',
   labelText: '#1c1538',
 
   // Opening sequence (night)
@@ -154,26 +154,30 @@ export const palette = {
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Prompt under the title
-  promptBacking: 'rgba(255, 255, 255, 0.6)',
+  promptBacking: 'rgba(238, 241, 246, 0.62)',
   memoryText: '#c2501b',
   memoryGlow: 'rgba(255, 196, 92, 0.85)',
 
   // Title
   titleText: '#2b2350',
   titleGlow: 'rgba(255, 255, 255, 0.7)',
+  titleNavy: '#15307a',
+  highlighter: 'rgba(255, 220, 90, 0.9)',
 
   // Island pages (top bar, cards, text)
   pageInk: '#2b2350',
   pageInkSoft: '#5a5078',
-  pageCard: '#fffaf3',
-  pageCardEdge: '#eadff5',
-  pageTint: '#f5eefc',
+  /** Soft grey-blue surfaces (never pure white behind text). */
+  pageCard: '#eef1f6',
+  pageCardEdge: '#d5dbe8',
+  pageTint: '#e2e7f0',
   pageShadow: 'rgba(62, 36, 80, 0.14)',
-  pageBarBg: 'rgba(255, 250, 243, 0.82)',
+  pageBarBg: 'rgba(232, 236, 244, 0.9)',
   pageFocus: '#f0a830',
   statusGreen: '#2f9e6a',
   statusGreenSoft: '#dff5ea',
-  errorRed: '#c0392b',
+  statusGreenText: '#1b6e47',
+  errorRed: '#ad3326',
   terminalBody: '#2b2350',
   terminalBar: '#3b3270',
   terminalText: '#f6eedd',
@@ -182,13 +186,13 @@ export const palette = {
   contactMain: '#f0a830',
   contactDark: '#b86e12',
   contactLight: '#ffe2a6',
-  /** Darker island shades, for accent text on light cards (readable contrast). */
+  /** Darker island shades: accent text on the cards, and behind white text (WCAG AA on every surface). */
   workText: '#2d5bb0',
   projectsText: '#17705f',
-  aboutText: '#a85a12',
-  leadershipText: '#c0444d',
+  aboutText: '#94500e',
+  leadershipText: '#ad3a43',
   educationText: '#454aad',
-  contactText: '#965a0c',
+  contactText: '#8f550b',
 
   // Dev-only debug overlay
   debugBand: '#00c2ff',

@@ -20,7 +20,7 @@ const STACK = [
 ]
 
 /** A small building block with a lighter top edge. */
-function Block({ x, y, fill, size = 13 }: { x: number; y: number; fill: string; size?: number }) {
+export function Block({ x, y, fill, size = 13 }: { x: number; y: number; fill: string; size?: number }) {
   return (
     <g>
       <rect x={x} y={y} width={size} height={size} rx="2" fill={fill} />
@@ -32,7 +32,7 @@ function Block({ x, y, fill, size = 13 }: { x: number; y: number; fill: string; 
 }
 
 /**
- * Green and teal island, all about building. Centrepiece: a robot arm stacking building blocks.
+ * Green and teal island, all about building. Centrepiece: a robot arm stacking building blocks (the arm is in idle/ProjectsIdle.tsx).
  * Around it: a workbench with a laptop and a tool board, a 3D printer, the PrayerFit phone,
  * and the spotr dumbbell and camera.
  */
@@ -85,22 +85,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
         <ellipse cx={-14} cy={-6} rx={22} ry={6} fill={c.projectsDark} />
         <rect x={-26} y={-22} width={24} height={16} rx="4" fill={c.metal} />
         <rect x={-26} y={-22} width={24} height={5} rx="2.5" fill={c.metalLight} opacity="0.6" />
-        {/* Upper arm and forearm */}
-        <path d="M-14,-24 L-2,-102" stroke={c.projectsMain} strokeWidth="13" strokeLinecap="round" />
-        <path d="M-14,-24 L-2,-102" stroke={c.projectsLight} strokeWidth="4" strokeLinecap="round" opacity="0.7" transform="translate(-3 0)" />
-        <path d="M-2,-102 L42,-66" stroke={c.projectsMain} strokeWidth="11" strokeLinecap="round" />
-        <path d="M-2,-102 L42,-66" stroke={c.projectsLight} strokeWidth="3.5" strokeLinecap="round" opacity="0.7" transform="translate(0 -3)" />
-        {/* Joints */}
-        <circle cx={-14} cy={-24} r="9" fill={c.screen} />
-        <circle cx={-14} cy={-24} r="4" fill={c.codeGold} />
-        <circle cx={-2} cy={-102} r="9" fill={c.screen} />
-        <circle cx={-2} cy={-102} r="4" fill={c.codeGold} />
-        <circle className="island-blink" cx={-2} cy={-102} r="1.6" fill={c.signalRed} />
-        {/* Wrist, gripper and the block it is placing */}
-        <circle cx={42} cy={-66} r="7" fill={c.screen} />
-        <rect x={39} y={-62} width={6} height={9} fill={c.metal} />
-        <path d="M34,-53 H52 M34,-53 V-44 M52,-53 V-44" stroke={c.metal} strokeWidth="3.2" strokeLinecap="round" fill="none" />
-        <Block x={36.5} y={-48} fill={c.projectsLight} size={13} />
+        {/* The arm itself moves, so it is drawn over the art (idle/ProjectsIdle.tsx). */}
       </g>
 
       {/* 3D printer printing a block */}

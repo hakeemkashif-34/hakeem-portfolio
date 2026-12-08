@@ -11,6 +11,7 @@ import EducationIsland from './EducationIsland'
 import IslandGlow from './IslandGlow'
 import RisingParticles from './RisingParticles'
 import { useIslandActions } from './islandActions'
+import IslandIdle from './idle/IslandIdle'
 
 const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
   work: WorkIsland,
@@ -23,7 +24,8 @@ const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
 /**
  * One island as its own small layer. The wrapper is what bobs, lifts and scales (a cheap CSS transform).
  * Inside, back to front: hover glow, the art, twinkle lights (added by useIslandMotion),
- * a dark shade in the island's exact shape (fades in to dim it), and rising particles.
+ * a dark shade in the island's exact shape (fades in to dim it), the moving pieces (idle/, run by useIslandIdle,
+ * dimmed with a matching brightness), and rising particles.
  */
 function IslandSprite({ island, transform }: { island: IslandSpec; transform: SceneTransform }) {
   const Art = ISLAND_ART[island.id]
@@ -61,6 +63,7 @@ function IslandSprite({ island, transform }: { island: IslandSpec; transform: Sc
         </mask>
         <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={c.islandShade} mask={`url(#${artId}-mask)`} />
       </svg>
+      <IslandIdle island={island} box={box} s={s} />
       <RisingParticles island={island} box={box} scale={s} />
     </div>
   )

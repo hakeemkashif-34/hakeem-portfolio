@@ -19,10 +19,10 @@ export const sceneThemeVars = {
   '--label-bg': c.labelBg,
   '--label-text': c.labelText,
   '--label-glow': c.lineGlow,
-  // "Hakeem" in the title: a gradient through the island colours (darker shades, readable on the sky).
-  '--name-gradient': `linear-gradient(90deg, ${c.workDark}, ${c.projectsDark}, ${c.aboutDark}, ${c.leadershipDark}, ${c.educationDark})`,
-  '--name-glow': c.titleGlow,
-  '--name-glow-warm': c.memoryGlow,
+  // "Hakeem" in the title
+  '--title-navy': c.titleNavy,
+  '--highlighter': c.highlighter,
+  '--name-underline': c.workMain,
   // Memory ball tube
   '--tube-edge': c.tubeEdge,
   '--tube-side': c.tubeSide,
@@ -75,6 +75,7 @@ export const pageThemeVars = {
   '--focus': c.pageFocus,
   '--status-green': c.statusGreen,
   '--status-green-soft': c.statusGreenSoft,
+  '--status-green-text': c.statusGreenText,
   '--error': c.errorRed,
   '--terminal-body': c.terminalBody,
   '--terminal-bar': c.terminalBar,

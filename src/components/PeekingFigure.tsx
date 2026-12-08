@@ -4,10 +4,10 @@ import './peekingFigure.css'
 
 const REDUCE = '(prefers-reduced-motion: reduce)'
 /** Wait between peeks, in milliseconds. */
-const GAP = { min: 8000, max: 12000 }
+const GAP = 3000
 
 /**
- * A small, friendly figure that peeks out from behind a button every 8 to 12 seconds,
+ * A small, friendly figure that peeks out from behind a button every 3 seconds,
  * looks at the visitor, blinks, then ducks back. Its parent must be position: relative.
  * `side` is the side of the parent it peeks out from. Hidden with reduced motion; waits while the tab is hidden.
  */
@@ -28,7 +28,7 @@ function PeekingFigure({ side, active = true, size = 40 }: { side: 'left' | 'rig
     const schedule = () => {
       window.clearTimeout(timer.current)
       if (document.visibilityState === 'hidden') return
-      timer.current = window.setTimeout(() => setPeeking(true), GAP.min + Math.random() * (GAP.max - GAP.min))
+      timer.current = window.setTimeout(() => setPeeking(true), GAP)
     }
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') {

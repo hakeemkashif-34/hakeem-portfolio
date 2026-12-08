@@ -78,21 +78,15 @@ function AboutIsland({ island }: { island: IslandSpec }) {
         <rect x={97} y={-19} width={14} height={3} rx="1" fill={c.wood} />
       </g>
 
-      {/* Basketball hoop beside the house, with a ball on the grass */}
+      {/* Basketball hoop beside the house. The ball and the front of the net are in idle/AboutIdle.tsx. */}
       <g>
         <ellipse cx={56} cy={0} rx={8} ry={2.4} fill={c.woodDark} opacity="0.35" />
         <rect x={54} y={-80} width={4} height={80} rx="1.5" fill={c.metal} />
         <path d="M56,-80 L48,-80" stroke={c.metal} strokeWidth="3" strokeLinecap="round" />
         <rect x={34} y={-98} width={28} height={20} rx="2" fill={c.cream} stroke={c.metalLight} strokeWidth="1.5" />
         <rect x={42} y={-92} width={12} height={9} fill="none" stroke={c.signalRed} strokeWidth="1.6" />
-        <path d="M40,-78 L41.5,-68 L54.5,-68 L56,-78" fill="none" stroke={c.cream} strokeWidth="1" />
-        <path d="M44,-78 L45.5,-68 M48,-78 L48,-68 M52,-78 L50.5,-68 M41,-73 H55" fill="none" stroke={c.cream} strokeWidth="0.8" />
         <ellipse cx={48} cy={-78} rx={9} ry={2.6} fill="none" stroke={c.backpack} strokeWidth="2.2" />
-        <g transform="translate(40 10)">
-          <circle r="6.5" fill={c.backpack} />
-          <path d="M-6.5,0 H6.5 M0,-6.5 V6.5 M-4.6,-4.6 Q0,0 -4.6,4.6 M4.6,-4.6 Q0,0 4.6,4.6" fill="none" stroke={c.woodDark} strokeWidth="0.9" />
-          <circle cx={-2} cy={-2.5} r="1.6" fill={c.cream} opacity="0.5" />
-        </g>
+        {/* The ball is drawn over the art, so it can shoot (idle/AboutIdle.tsx). */}
       </g>
 
       {/* Mailbox */}

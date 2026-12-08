@@ -4,7 +4,7 @@
 Hakeem's World is an interactive personal portfolio site, inspired by the memory islands concept from Inside Out.
 
 - 5 floating islands sit over a deep canyon, left to right.
-- A visitor clicks an island: a glass tube appears, a memory ball in the island's colour drops onto the platform and travels along the line to the island.
+- A visitor clicks an island: a glass tube appears, a memory ball in the island's colour drops onto the platform, the island's line widens into a glass tube, and the ball travels through it to the island (about 2.4 s).
 - When the ball reaches the island, that island's page opens in a normal layout, at its own URL. There is no camera zoom.
 - Desktop-first. Recruiters review on desktop.
 
@@ -27,6 +27,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 
 ## Folder structure
 - `src/scene/`: background and islands
+- `src/scene/islands/idle/`: each island's small looping animations, as layers over the art (run by `useIslandIdle`)
 - `src/islands/`: one folder per island page
 - `src/pages/`: the home page, Contact and Not Found
 - `src/components/`: shared UI (`layout/` for the top bar and page frame, `ui/` for cards, tags, tabs, buttons)
