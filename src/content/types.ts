@@ -28,14 +28,19 @@ export type Entry = {
   bullets: Bullets
   /** Path to a logo in /public. Without one, a coloured block with the first letter shows. */
   logo?: string
+  /** The logo is a photo: it fills the tile, cropped, instead of sitting whole on white. */
+  logoFill?: boolean
   /** Optional photo gallery under the bullets. Hidden when empty. */
   photos?: Photo[]
   /** Optional links under the bullets (each opens in a new tab). */
   links?: { label: string; href: string }[]
-  /** Optional heading with small pill blocks under the bullets ("What we cover"). */
-  topics?: { title: string; items: string[] }
-  /** Optional video thumbnail on the right of the card, with a play button. Opens the video in a new tab. */
-  video?: { href: string; thumbnail: string; title: string }
+  /** Optional heading with small pill blocks under the bullets ("What we cover"). Each pill has an emoji before its word. */
+  topics?: { title: string; items: { emoji: string; label: string }[] }
+  /**
+   * Optional thumbnail on the right of the card. Opens `href` in a new tab.
+   * kind 'video': a play button in the middle. kind 'link': a label with an external-link icon over the image.
+   */
+  feature?: { kind: 'video' | 'link'; href: string; thumbnail: string; title: string; label?: string }
 }
 
 export type ExperienceCategory = 'industry' | 'research' | 'teaching'
@@ -59,7 +64,7 @@ export type Project = {
   video?: string
   /** YouTube video id. Shows the thumbnail (image) with a play button; plays in the card (privacy-enhanced embed) on click. */
   youtube?: string
-  /** Optional large photo gallery under the description. */
+  /** Optional strip of photos under the cover. Each opens larger on click. */
   photos?: Photo[]
   /** GitHub repo. "Explore Project" opens it in a new tab. */
   repo: string

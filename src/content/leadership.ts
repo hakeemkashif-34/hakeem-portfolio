@@ -12,12 +12,27 @@ export const leadership: Entry[] = [
     dates: 'July 2026 to present',
     tags: [],
     bullets: ['Founded a 1-on-1 youth mentorship program, mentoring **5 boys** across **100+ sessions**, with excellent parent testimonials.'],
+    logo: '/media/leadership/a-clear-path-1.webp',
     topics: {
       title: 'What we cover',
-      items: ['Leadership', 'Initiative', 'Public speaking', 'Discipline', 'Confidence', 'Goal-setting', 'Healthy living', 'Academic support'],
+      items: [
+        { emoji: '🧭', label: 'Leadership' },
+        { emoji: '🚀', label: 'Initiative' },
+        { emoji: '🎤', label: 'Public speaking' },
+        { emoji: '⏰', label: 'Discipline' },
+        { emoji: '💪', label: 'Confidence' },
+        { emoji: '🎯', label: 'Goal-setting' },
+        { emoji: '🥗', label: 'Healthy living' },
+        { emoji: '📚', label: 'Academic support' },
+      ],
     },
-    links: [{ label: 'Testimonials', href: 'https://a-clear-path.hakeemkashif34.workers.dev/testimonials/' }],
-    photos: [{ src: '/media/leadership/a-clear-path-1.webp', alt: 'A Clear Path poster: a mentor and a boy looking at a map on a path toward a mosque' }],
+    feature: {
+      kind: 'link',
+      href: 'https://a-clear-path.hakeemkashif34.workers.dev/testimonials/',
+      thumbnail: '/media/leadership/a-clear-path-testimonials.webp',
+      title: 'A Clear Path testimonials',
+      label: 'View testimonials',
+    },
   },
   {
     id: 'hakeem-productions',
@@ -29,7 +44,10 @@ export const leadership: Entry[] = [
       'Creating motivational videos on self-improvement, discipline and health.',
       'Reached **43,000+ views** and **300+ positive comments**.',
     ],
-    video: {
+    logo: '/media/leadership/hakeem-productions-logo.webp',
+    logoFill: true,
+    feature: {
+      kind: 'video',
       href: 'https://www.youtube.com/watch?v=wWQGASe8gv8',
       thumbnail: '/media/leadership/hakeem-productions-video.webp',
       title: 'The Summer Grind',

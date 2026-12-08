@@ -70,6 +70,10 @@ export const experience: ExperienceEntry[] = [
     tags: ['Unity', 'C#', 'Python', 'Scratch'],
     bullets: ['Programmed **Unity** game projects in **C#**.', 'Created **Python** and **Scratch** coding lessons for youth learners.'],
     logo: '/media/experience/coder-logo.webp',
-    photos: [{ src: '/media/experience/coder-1.webp', alt: 'Hakeem working on a game in Unity at a desk with 2 screens and a laptop' }],
+    photos: [
+      { src: '/media/experience/coder-1.webp', alt: 'Hakeem working on a game in Unity at a desk with 2 screens and a laptop' },
+      { src: '/media/experience/coder-2.webp', alt: 'Hakeem pointing at code on a monitor while helping a student' },
+      { src: '/media/experience/coder-3.webp', alt: 'Hakeem building a Scratch game at a desk with 2 screens' },
+    ],
   },
 ]

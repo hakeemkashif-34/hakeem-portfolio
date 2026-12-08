@@ -4,10 +4,10 @@ import { site } from '../../content/site'
 import Icon from './Icon'
 
 /**
- * A row of thumbnails (small, or large ones that fill the width). Clicking one opens it larger in a dialog.
+ * A set of thumbnails: small, medium (bigger, cropped), strip (a row under a cover) or stack (one column). Clicking one opens it larger in a dialog.
  * Arrow keys move between photos, Escape closes, and focus returns to the thumbnail.
  */
-function PhotoGallery({ photos, label, size = 'small' }: { photos: Photo[]; label: string; size?: 'small' | 'large' }) {
+function PhotoGallery({ photos, label, size = 'small' }: { photos: Photo[]; label: string; size?: 'small' | 'medium' | 'strip' | 'stack' }) {
   const [open, setOpen] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([])

@@ -1,34 +1,57 @@
-import { about } from '../../content/about'
+import { Link } from 'react-router'
+import { about, type AboutLink } from '../../content/about'
 import { site } from '../../content/site'
 import { usePageTitle } from '../../navigation/usePageTitle'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
+import PhotoGallery from '../../components/ui/PhotoGallery'
 import TerminalCard, { TerminalLine } from './TerminalCard'
 
-/** About Me: a short intro terminal with a photo beside it, then a terminal listing skills, tools and hobbies. */
+/** A coloured, underlined link in the intro, with a small logo before the name when it has one. */
+function IntroLink({ link }: { link: AboutLink }) {
+  const content = (
+    <>
+      {link.logo && <img className="about-link__logo" src={link.logo} alt="" />}
+      {link.text}
+    </>
+  )
+  const className = `about-link about-link--${link.tone}`
+  if (link.internal) {
+    return (
+      <Link className={className} to={link.href}>
+        {content}
+      </Link>
+    )
+  }
+  return (
+    <a className={className} href={link.href} target="_blank" rel="noopener">
+      {content}
+      <span className="visually-hidden"> {site.ui.opensInNewTab}</span>
+    </a>
+  )
+}
+
+/** About Me: 3 terminal cards (intro, skills and tools, hobbies) on the left, photos on the right. */
 function AboutPage() {
   usePageTitle(about.title)
   return (
     <>
       <h1 className="visually-hidden">{about.title}</h1>
-      <div className="about-intro">
-        <TerminalCard label={about.title}>
-          <TerminalLine folder={about.prompt} command={about.aboutCommand} />
-          {about.paragraphs.map((text) => (
-            <p key={text} className="terminal__text">
-              {text}
+      <div className="about-layout">
+        <div className="about-cards">
+          <TerminalCard label={about.title}>
+            <TerminalLine folder={about.prompt} command={about.aboutCommand} />
+            <p className="terminal__text">
+              <span className="terminal__prompt">{about.aboutFolder} $</span>{' '}
+              {about.intro.map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : <IntroLink key={i} link={part} />))}
             </p>
-          ))}
-        </TerminalCard>
-        <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
-      </div>
-      <TerminalCard label={about.listsLabel} className="about-skills">
-        {about.sessions.map((session) => (
-          <div key={session.commands[0][1]} className="terminal__session">
-            {session.commands.map(([folder, command]) => (
+          </TerminalCard>
+
+          <TerminalCard label={about.skills.label}>
+            {about.skills.commands.map(([folder, command]) => (
               <TerminalLine key={command + folder} folder={folder} command={command} />
             ))}
             <div className="skills-grid">
-              {session.groups.map(({ group, items }) => (
+              {about.skills.groups.map(({ group, items }) => (
                 <section key={group} className="skills-group">
                   <h2 className="skills-group__title">{group}</h2>
                   <ul className="skills-group__list">
@@ -39,9 +62,30 @@ function AboutPage() {
                 </section>
               ))}
             </div>
-          </div>
-        ))}
-      </TerminalCard>
+          </TerminalCard>
+
+          <TerminalCard label={about.hobbies.label}>
+            {about.hobbies.commands.map(([folder, command]) => (
+              <TerminalLine key={command + folder} folder={folder} command={command} />
+            ))}
+            <ul className="hobby-list">
+              {about.hobbies.items.map(({ emoji, label }) => (
+                <li key={label}>
+                  <span className="hobby-list__emoji" aria-hidden="true">
+                    {emoji}
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </TerminalCard>
+        </div>
+
+        <aside className="about-photos" aria-label={site.ui.photosLabel}>
+          <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
+          <PhotoGallery photos={about.photos} label={about.photosLabel} size="stack" />
+        </aside>
+      </div>
     </>
   )
 }

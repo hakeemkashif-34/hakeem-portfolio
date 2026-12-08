@@ -18,24 +18,25 @@ export function useActiveEntry(ids: string[]) {
       .filter((el): el is HTMLElement => el !== null)
     if (!cards.length) return
     const visible = new Map<string, number>()
+    // At the very bottom of the page the last card may never reach the reading area, so it wins there.
+    const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+    const pick = () => {
+      if (Date.now() < lockUntil.current) return
+      const top = atBottom() ? cards[cards.length - 1] : cards.find((card) => (visible.get(card.id) ?? 0) > 0)
+      if (top) setActive(top.id)
+    }
     const observer = new IntersectionObserver(
       (records) => {
         for (const r of records) visible.set(r.target.id, r.isIntersecting ? r.intersectionRatio : 0)
-        if (Date.now() < lockUntil.current) return
-        const top = cards.find((card) => (visible.get(card.id) ?? 0) > 0)
-        if (top) setActive(top.id)
+        pick()
       },
       // Only the upper part of the window counts as "reading".
       { rootMargin: '-90px 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
     )
     cards.forEach((card) => observer.observe(card))
 
-    // At the very bottom of the page the last card may never reach the reading area, so it wins there.
-    const onScroll = () => {
-      if (Date.now() < lockUntil.current) return
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-      if (atBottom) setActive(cards[cards.length - 1].id)
-    }
+    // Scrolling can reach the bottom without any card crossing the reading area's edge, so check on scroll too.
+    const onScroll = () => atBottom() && pick()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       observer.disconnect()

@@ -8,6 +8,7 @@ function PlaceholderImage({
   alt = '',
   shape,
   text,
+  fill = false,
 }: {
   src?: string
   name: string
@@ -15,8 +16,10 @@ function PlaceholderImage({
   shape: 'logo' | 'preview' | 'photo'
   /** Letters to show instead of the first letter of the name. */
   text?: string
+  /** A photo that fills the logo tile edge to edge (cropped), instead of a logo shown whole. */
+  fill?: boolean
 }) {
-  const className = `placeholder-image placeholder-image--${shape}`
+  const className = `placeholder-image placeholder-image--${shape}${fill ? ' placeholder-image--fill' : ''}`
   if (src) return <img className={className} src={src} alt={alt} loading="lazy" />
   return (
     <div className={`${className} placeholder-image--empty`} aria-hidden="true">

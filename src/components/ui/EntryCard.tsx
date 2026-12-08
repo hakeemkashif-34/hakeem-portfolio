@@ -8,14 +8,15 @@ import PhotoGallery from './PhotoGallery'
 import Icon from './Icon'
 import PlayIcon from './PlayIcon'
 
-/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, and optional topics, links, photos and a video thumbnail on the right. */
+/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, and optional topics, links, photos and a thumbnail on the right (a video or a link). */
 function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?: boolean }) {
   const headingId = `${entry.id}-title`
   const meta = [entry.team, entry.dates].filter(Boolean)
+  const feature = entry.feature
   const body = (
     <>
       <header className="entry-card__header">
-        <PlaceholderImage src={entry.logo} name={entry.company} alt={`${entry.company} logo`} shape="logo" />
+        <PlaceholderImage src={entry.logo} name={entry.company} alt={`${entry.company} logo`} shape="logo" fill={entry.logoFill} />
         <div className="entry-card__titles">
           <h2 className="entry-card__role" id={headingId}>
             {entry.role}
@@ -55,7 +56,14 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           <h3 className="entry-card__topics-title" id={`${entry.id}-topics`}>
             {entry.topics.title}
           </h3>
-          <TagList tags={entry.topics.items} variant="soft" />
+          <ul className="tag-list tag-list--soft">
+            {entry.topics.items.map(({ emoji, label }) => (
+              <li key={label} className="tag tag--emoji">
+                <span aria-hidden="true">{emoji}</span>
+                {label}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       {entry.links && entry.links.length > 0 && (
@@ -71,28 +79,40 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           ))}
         </div>
       )}
-      {entry.photos && entry.photos.length > 0 && <PhotoGallery photos={entry.photos} label={`${entry.company} ${site.ui.photosLabel}`} />}
+      {entry.photos && entry.photos.length > 0 && <PhotoGallery photos={entry.photos} label={`${entry.company} ${site.ui.photosLabel}`} size="medium" />}
     </>
   )
   return (
     <Card
       as="article"
       id={entry.id}
-      className={`entry-card${entry.video ? ' entry-card--with-video' : ''}${highlighted ? ' entry-card--highlighted' : ''}`}
+      className={`entry-card${feature ? ' entry-card--with-feature' : ''}${highlighted ? ' entry-card--highlighted' : ''}`}
       aria-labelledby={headingId}
       tabIndex={-1}
     >
-      {entry.video ? (
+      {feature ? (
         <>
           <div className="entry-card__body">{body}</div>
-          <a className="entry-card__video" href={entry.video.href} target="_blank" rel="noopener">
-            <img src={entry.video.thumbnail} alt="" loading="lazy" />
-            <span className="play-button entry-card__play" aria-hidden="true">
-              <PlayIcon />
-            </span>
-            <span className="visually-hidden">
-              {site.ui.watchVideo}: {entry.video.title} {site.ui.opensInNewTab}
-            </span>
+          <a className={`entry-card__feature entry-card__feature--${feature.kind}`} href={feature.href} target="_blank" rel="noopener">
+            <img src={feature.thumbnail} alt="" loading="lazy" />
+            {feature.kind === 'video' ? (
+              <>
+                <span className="play-button entry-card__play" aria-hidden="true">
+                  <PlayIcon />
+                </span>
+                <span className="visually-hidden">
+                  {site.ui.watchVideo}: {feature.title} {site.ui.opensInNewTab}
+                </span>
+              </>
+            ) : (
+              <span className="entry-card__feature-label">
+                {feature.label ?? feature.title}
+                <Icon name="external" />
+                <span className="visually-hidden">
+                  : {feature.title} {site.ui.opensInNewTab}
+                </span>
+              </span>
+            )}
           </a>
         </>
       ) : (

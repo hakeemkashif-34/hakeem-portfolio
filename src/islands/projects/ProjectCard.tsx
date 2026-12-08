@@ -8,12 +8,17 @@ import ProjectPreview from './ProjectPreview'
 import RichText from '../../components/ui/RichText'
 import PhotoGallery from '../../components/ui/PhotoGallery'
 
-/** One project in the grid: preview, name, subtitle, description, optional photos, tags and "Explore Project" (its GitHub repo). */
+/** One project as a wide card: media on the left (video or cover, plus an optional photo strip), text on the right. */
 function ProjectCard({ project }: { project: Project }) {
   const headingId = `project-${project.slug}`
   return (
     <Card as="article" className="project-card" aria-labelledby={headingId}>
-      <ProjectPreview project={project} />
+      <div className="project-card__media">
+        <ProjectPreview project={project} />
+        {project.photos && project.photos.length > 0 && (
+          <PhotoGallery photos={project.photos} label={`${project.name} ${site.ui.photosLabel}`} size="strip" />
+        )}
+      </div>
       <div className="project-card__body">
         <h2 className="project-card__name" id={headingId}>
           {project.name}
@@ -22,9 +27,6 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="project-card__description">
           <RichText text={project.description} />
         </p>
-        {project.photos && project.photos.length > 0 && (
-          <PhotoGallery photos={project.photos} label={`${project.name} ${site.ui.photosLabel}`} size="large" />
-        )}
         <TagList tags={project.tags} label={site.ui.tagsLabel} />
         <a className="button button--outline project-card__explore" href={project.repo} target="_blank" rel="noopener">
           {projectsPage.explore}

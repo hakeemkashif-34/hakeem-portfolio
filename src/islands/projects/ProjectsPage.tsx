@@ -7,7 +7,7 @@ import ProjectCard from './ProjectCard'
 
 const ALL = 'all'
 
-/** Projects: title, filter tabs (All plus each category in the data), and a grid of cards. */
+/** Projects: title, filter tabs (All plus each category in the data), and the cards, stacked top to bottom. */
 function ProjectsPage() {
   usePageTitle(projectsPage.title)
   const tabs = useMemo(() => {
@@ -24,7 +24,7 @@ function ProjectsPage() {
     <>
       <PageHeader title={projectsPage.title} subtitle={projectsPage.subtitle} />
       <Tabs items={tabs} active={filter} onChange={setFilter} label={projectsPage.filterLabel} idPrefix="projects" className="tabs--centred" />
-      <div className="project-grid" id="projects-panel" role="tabpanel" aria-labelledby={`projects-tab-${filter}`}>
+      <div className="project-list" id="projects-panel" role="tabpanel" aria-labelledby={`projects-tab-${filter}`}>
         {shown.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
