@@ -1132,6 +1132,11 @@ a.entry-card__company:focus-visible .icon {
   justify-self: center;
 }
 
+/* The collage starts lower, so on a 900px-tall screen only its top edge peeks in below the profile photo. */
+.about-photos .gallery--collage {
+  margin-top: 300px;
+}
+
 /* Intro links: each a brand-like colour, underlined, with a small logo before the name. */
 .about-link {
   color: var(--about-link);
@@ -1645,6 +1650,10 @@ a.entry-card__company:focus-visible .icon {
 
   .about-photos {
     max-width: 320px;
+  }
+
+  .about-photos .gallery--collage {
+    margin-top: 0;
   }
 }
 
