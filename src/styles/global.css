@@ -12,7 +12,6 @@ body,
 }
 
 body {
-  overflow: hidden;
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -20,6 +19,11 @@ body {
   position: relative;
   height: 100%;
   background: var(--sky-top);
+}
+
+/* The scene fills the window and never scrolls. Pages scroll normally. */
+body:has(.app--scene) {
+  overflow: hidden;
 }
 
 .visually-hidden {
@@ -519,6 +523,53 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
+   "Get in touch" button, bottom right of the scene
+   --------------------------------------------------------------------------- */
+
+.get-in-touch {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 36px);
+  bottom: clamp(14px, 3vh, 32px);
+  z-index: 5;
+  padding: 0.55em 1.3em;
+  border: 3px solid var(--line-core);
+  border-radius: 999px;
+  background: var(--label-bg);
+  color: var(--label-text);
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 3px 0 var(--label-glow),
+    0 6px 16px rgba(20, 12, 45, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.get-in-touch--shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.get-in-touch:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 5px 0 var(--label-glow),
+    0 0 18px 2px var(--label-glow);
+}
+
+.get-in-touch:focus-visible {
+  outline: 3px solid var(--label-glow);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
    Reduced motion: no movement. Colour and brightness changes still fade.
    --------------------------------------------------------------------------- */
 
@@ -543,5 +594,15 @@ body {
   .intro-prompt,
   .intro-title {
     transition: none;
+  }
+
+  .get-in-touch {
+    transition:
+      opacity 0.8s ease,
+      visibility 0.8s;
+  }
+
+  .get-in-touch:hover {
+    transform: none;
   }
 }

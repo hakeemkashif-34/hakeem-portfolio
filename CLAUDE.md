@@ -5,7 +5,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 
 - 5 floating islands sit over a deep canyon, left to right.
 - A visitor clicks an island, a glowing memory ball travels along a line to it, and the camera zooms in.
-- After the zoom, that island's information is shown in a normal layout.
+- After the zoom, that island's information is shown in a normal layout, at its own URL.
 - Desktop-first. Recruiters review on desktop.
 
 ## Island order (left to right)
@@ -18,16 +18,21 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 ## Tech stack
 - React + Vite + TypeScript
 - GSAP for animation
+- React Router (data mode) for pages: `src/router.tsx`. Pages are lazy-loaded; the home scene is not.
 - All scene art is SVG drawn in code (no image files for the scene)
 - Hosted on Cloudflare Pages, deployed from GitHub
-- `wrangler.jsonc` in the repo root holds the Cloudflare deploy config: a static site serving `dist`, no Worker script. Check it with `npx wrangler deploy --dry-run` after `npm run build`.
+- `wrangler.jsonc` in the repo root holds the Cloudflare deploy config: a static site serving `dist`, no Worker script. Unknown paths fall back to `index.html` (`not_found_handling: single-page-application`) so deep links work.
+- Contact form sends through Web3Forms (access key in `src/content/contact.ts`). Check it with `npx wrangler deploy --dry-run` after `npm run build`.
 - Live domain: hakeemportfolio.com (set as a custom domain route in `wrangler.jsonc`)
 
 ## Folder structure
 - `src/scene/`: background and islands
 - `src/islands/`: one folder per island page
-- `src/components/`: shared UI, like the top right buttons
-- `src/styles/`: global and shared styles
+- `src/pages/`: the home page, Contact and Not Found
+- `src/components/`: shared UI (`layout/` for the top bar and page frame, `ui/` for cards, tags, tabs, buttons)
+- `src/content/`: all page text, as typed data files. Edit text here, not in components.
+- `src/navigation/`: page loaders, island-to-page routing (`useGoToIsland`), page titles
+- `src/styles/`: global and shared styles; `theme.ts` turns `palette.ts` into CSS variables
 
 ## Milestones
 One milestone = one PR. Only work on the current milestone.
@@ -38,8 +43,8 @@ One milestone = one PR. Only work on the current milestone.
 1. Setup
 2. Background
 3. Islands
-4. Memory Ball and Zoom
-5. Island Pages and Navigation
+4. Island Pages, Navigation and Contact
+5. Memory Ball and Zoom (goes in `src/navigation/useGoToIsland.ts`, before `navigate`)
 6. Content
 7. Polish and Launch
 

@@ -1,0 +1,45 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { scrollBehaviour } from '../../navigation/motion'
+
+/**
+ * Tracks which card is in view, so the sidebar can highlight it.
+ * `jumpTo` scrolls a card into view (smoothly, unless reduced motion is on) and moves focus to it.
+ */
+export function useActiveEntry(ids: string[]) {
+  const [active, setActive] = useState<string | null>(ids[0] ?? null)
+  // While a jump is scrolling, the observer must not overwrite the clicked entry.
+  const lockUntil = useRef(0)
+  const key = ids.join('|')
+
+  useEffect(() => {
+    const cards = key
+      .split('|')
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (!cards.length) return
+    const visible = new Map<string, number>()
+    const observer = new IntersectionObserver(
+      (records) => {
+        for (const r of records) visible.set(r.target.id, r.isIntersecting ? r.intersectionRatio : 0)
+        if (Date.now() < lockUntil.current) return
+        const top = cards.find((card) => (visible.get(card.id) ?? 0) > 0)
+        if (top) setActive(top.id)
+      },
+      // Only the upper part of the window counts as "reading".
+      { rootMargin: '-90px 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
+    )
+    cards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
+  }, [key])
+
+  const jumpTo = useCallback((id: string) => {
+    const card = document.getElementById(id)
+    if (!card) return
+    setActive(id)
+    lockUntil.current = Date.now() + 900
+    card.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' })
+    card.focus({ preventScroll: true })
+  }, [])
+
+  return { active, setActive, jumpTo }
+}

@@ -10,6 +10,7 @@ import LeadershipIsland from './LeadershipIsland'
 import EducationIsland from './EducationIsland'
 import IslandGlow from './IslandGlow'
 import RisingParticles from './RisingParticles'
+import { useIslandActions } from './islandActions'
 
 const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
   work: WorkIsland,
@@ -35,12 +36,21 @@ function IslandSprite({ island, transform }: { island: IslandSpec; transform: Sc
     transformOrigin: `${((island.cx - box.x) * s).toFixed(1)}px ${((island.topY - box.y) * s).toFixed(1)}px`,
   }
   const artId = `island-art-${island.id}`
+  const actions = useIslandActions()
 
   return (
     <div className="island-wrap" data-island-wrap={island.id} style={style}>
       <IslandGlow island={island} box={box} scale={s} />
       <svg className="island-art" viewBox={viewBox} aria-hidden="true" focusable="false">
-        <g id={artId} className="island" data-island-group={island.id} transform={`translate(${island.cx} ${island.topY})`}>
+        <g
+          id={artId}
+          className="island"
+          data-island-group={island.id}
+          transform={`translate(${island.cx} ${island.topY})`}
+          // The label button next to it is the keyboard way in, so the art itself stays out of the tab order.
+          onClick={() => actions.select(island.id)}
+          onPointerEnter={() => actions.preview(island.id)}
+        >
           <Art island={island} />
         </g>
       </svg>
