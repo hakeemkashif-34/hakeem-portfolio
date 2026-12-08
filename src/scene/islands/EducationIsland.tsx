@@ -2,7 +2,6 @@ import { palette as c } from '../palette'
 import type { IslandSpec } from '../layout'
 import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
-import StreetLamp from './StreetLamp'
 
 const COLUMN_XS = [-27, -9, 9, 27]
 
@@ -14,11 +13,11 @@ const BOOKS = [
 
 const SHELF_BOOKS = [c.signalRed, c.gold, c.codeBlue, c.projectsMain, c.codePink, c.educationLight]
 
-/** Indigo and periwinkle island: university with a clock tower, graduation cap, bookshelf, chalkboard, telescope, globe, books, pencil, backpack and a lamp. */
+/** Indigo and periwinkle island: university with a clock tower, graduation cap on a stand by the steps, bookshelf, chalkboard, telescope, globe, books, pencil and backpack. */
 function EducationIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={71}>
-      <SmallTree x={110} y={-4} size={26} kind="pine" />
+      <SmallTree x={120} y={-6} size={24} kind="pine" />
 
       {/* Bookshelf */}
       <g transform="translate(-112 -10)">
@@ -55,18 +54,8 @@ function EducationIsland({ island }: { island: IslandSpec }) {
         <path d="M-36,-57 L0,-72 L36,-57 Z" fill={c.educationMain} />
       </g>
 
-      {/* Graduation cap floating beside the tower */}
-      <g transform="translate(44 -96) rotate(-12)">
-        <path d="M-11,3 L-11,11 Q0,16 11,11 L11,3 Z" fill={c.screen} />
-        <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill={c.screen} />
-        <path d="M-22,0 L0,-8 L4,-6.5 L-17,1 Z" fill={c.educationMain} opacity="0.5" />
-        <path d="M0,0 L16,3 L16,14" fill="none" stroke={c.gold} strokeWidth="1.6" />
-        <circle cx="0" cy="0" r="1.8" fill={c.gold} />
-        <path d="M14,13 L16,20 L18,13 Z" fill={c.gold} />
-      </g>
-
       {/* Telescope on a tripod */}
-      <g transform="translate(78 -8)">
+      <g transform="translate(96 -8)">
         <path d="M0,-18 L-7,0 M0,-18 L7,0 M0,-18 L0,0" stroke={c.metal} strokeWidth="1.8" strokeLinecap="round" />
         <g transform="rotate(-32 0 -20)">
           <rect x={-14} y={-25} width={30} height={8} rx="3" fill={c.educationDark} />
@@ -82,7 +71,22 @@ function EducationIsland({ island }: { island: IslandSpec }) {
         <path d="M-11,-27 H1 M-11,-21 H6 M5,-28 l4,4 M9,-28 l-4,4" stroke={c.cream} strokeWidth="1.3" strokeLinecap="round" opacity="0.85" />
       </g>
 
-      <StreetLamp x={58} y={6} height={30} />
+      {/* Graduation cap on a small display stand by the front steps */}
+      <g transform="translate(60 8)">
+        <ellipse cx={0} cy={0} rx={10} ry={2.6} fill={c.educationDark} opacity="0.35" />
+        <rect x={-9} y={-4} width={18} height={4} rx="1" fill={c.educationDark} />
+        <rect x={-5} y={-24} width={10} height={20} fill={c.cream} />
+        <rect x={1.5} y={-24} width={3.5} height={20} fill={c.educationLight} opacity="0.7" />
+        <rect x={-8} y={-27} width={16} height={4} rx="1" fill={c.educationDark} />
+        <g transform="translate(0 -33) scale(0.82)">
+          <path d="M-11,3 L-11,11 Q0,16 11,11 L11,3 Z" fill={c.screen} />
+          <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill={c.screen} />
+          <path d="M-22,0 L0,-8 L4,-6.5 L-17,1 Z" fill={c.educationMain} opacity="0.5" />
+          <path d="M0,0 L16,3 L16,14" fill="none" stroke={c.gold} strokeWidth="1.6" />
+          <circle cx="0" cy="0" r="1.8" fill={c.gold} />
+          <path d="M14,13 L16,20 L18,13 Z" fill={c.gold} />
+        </g>
+      </g>
 
       {/* Globe on a stand */}
       <g transform="translate(88 16)">

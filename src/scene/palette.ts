@@ -114,6 +114,13 @@ export const palette = {
   platformShade: '#6d58a8',
   platformGlow: '#ffe4a0',
 
+  // Memory ball glass tube
+  tubeEdge: 'rgba(255, 255, 255, 0.75)',
+  tubeSide: 'rgba(236, 228, 255, 0.55)',
+  tubeMiddle: 'rgba(255, 255, 255, 0.12)',
+  tubeShine: 'rgba(255, 255, 255, 0.9)',
+  tubeGlow: 'rgba(255, 228, 160, 0.45)',
+
   // Island string lights
   bulbWarm: '#ffe08a',
   bulbPink: '#ffb3d1',

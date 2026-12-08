@@ -6,26 +6,10 @@ import DocButton from '../../components/ui/DocButton'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
 import TagList from '../../components/ui/TagList'
 
-/** A short titled list. Hidden when empty. */
-function SimpleList({ title, items }: { title: string; items: string[] }) {
-  if (!items.length) return null
-  return (
-    <section className="school-list">
-      <h3 className="section-title">{title}</h3>
-      <ul className="detail-bullets">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/** One school: header, stat tiles, coursework, and honours and activities side by side. */
+/** One school: header, stat tiles and coursework. */
 function SchoolCard({ school }: { school: School }) {
   const headingId = `${school.id}-title`
   const degree = [school.degree, school.stream].filter(Boolean).join(', ')
-  const lists = [school.honours, school.activities].filter((l) => l.length > 0).length
   return (
     <Card as="article" className="school-card" aria-labelledby={headingId}>
       <header className="school-card__header">
@@ -64,13 +48,6 @@ function SchoolCard({ school }: { school: School }) {
             </div>
           ))}
         </section>
-      )}
-
-      {lists > 0 && (
-        <div className={`school-lists school-lists--${lists}`}>
-          <SimpleList title={educationPage.honoursTitle} items={school.honours} />
-          <SimpleList title={educationPage.activitiesTitle} items={school.activities} />
-        </div>
       )}
     </Card>
   )

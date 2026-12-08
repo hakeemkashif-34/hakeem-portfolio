@@ -7,13 +7,11 @@ export const about = {
   skillsFolder: 'skills',
   listCommand: 'ls',
   photoAlt: 'Photo of Hakeem Kashif',
-  /** Path to a photo in /public. Without one, a placeholder with initials shows. */
+  /** Path to a photo in public/media/about/. Without one, a placeholder with initials shows. */
   photo: undefined as string | undefined,
-  intro:
-    "Placeholder: Hi, I'm Hakeem. Write a few sentences about who you are, what you're studying, where you've worked, and what you enjoy outside of coding.",
-  skills: [
-    { group: 'Languages', items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'C#'] },
-    { group: 'Frameworks', items: ['React', 'FastAPI', 'Unity'] },
-    { group: 'Tools', items: ['Git', 'Docker', 'PostgreSQL', 'Azure', 'Playwright'] },
+  paragraphs: [
+    "I'm a 2nd-year Computer Science student at Carleton University in the AI and Machine Learning stream, based in Ottawa.",
+    'I love staying active through sports. I played competitive AAA basketball with the West Ottawa Basketball Association in 2025, and I love playing badminton. I also love challenges that test my thinking, like escape rooms and riddles.',
   ],
+  skills: [{ group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'C', 'SQL'] }],
 }

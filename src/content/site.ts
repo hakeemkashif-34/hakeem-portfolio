@@ -10,9 +10,9 @@ export const site = {
 
   nav: [
     { label: 'Home', path: '/', accent: 'home' },
-    { label: 'About Me', path: '/about', accent: 'about' },
-    { label: 'Experience', path: '/experience', accent: 'work' },
+    { label: 'Work Experience', path: '/experience', accent: 'work' },
     { label: 'Projects', path: '/projects', accent: 'projects' },
+    { label: 'About Me', path: '/about', accent: 'about' },
     { label: 'Leadership', path: '/leadership', accent: 'leadership' },
     { label: 'Education', path: '/education', accent: 'education' },
     { label: 'Contact', path: '/contact', accent: 'contact' },
@@ -36,7 +36,13 @@ export const site = {
     getInTouch: 'Get in touch',
     incoming: 'Incoming',
     opensInNewTab: '(opens in a new tab)',
-    tagsLabel: 'Tools and skills',
+    tagsLabel: 'Languages and tools',
+    photosLabel: 'Photos',
+    openPhoto: 'Open photo',
+    closePhoto: 'Close',
+    previousPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+    photoCount: (n: number, total: number) => `${n} of ${total}`,
   },
 
   notFound: {

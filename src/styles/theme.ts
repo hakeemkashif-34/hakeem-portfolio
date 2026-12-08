@@ -19,6 +19,16 @@ export const sceneThemeVars = {
   '--label-bg': c.labelBg,
   '--label-text': c.labelText,
   '--label-glow': c.lineGlow,
+  // "Hakeem" in the title: a gradient through the island colours (darker shades, readable on the sky).
+  '--name-gradient': `linear-gradient(90deg, ${c.workDark}, ${c.projectsDark}, ${c.aboutDark}, ${c.leadershipDark}, ${c.educationDark})`,
+  '--name-glow': c.titleGlow,
+  '--name-glow-warm': c.memoryGlow,
+  // Memory ball tube
+  '--tube-edge': c.tubeEdge,
+  '--tube-side': c.tubeSide,
+  '--tube-middle': c.tubeMiddle,
+  '--tube-shine': c.tubeShine,
+  '--tube-glow': c.tubeGlow,
 } as CSSProperties
 
 /** The colour set each page is tinted with. */

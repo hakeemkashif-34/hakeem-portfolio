@@ -6,15 +6,8 @@ export const projectsPage = {
   allLabel: 'All Projects',
   filterLabel: 'Filter projects',
   explore: 'Explore Project',
-  back: 'All projects',
-  linkLabels: { code: 'Code', demo: 'Demo', video: 'Video' },
-  sections: {
-    overview: 'Overview',
-    built: 'What I Built',
-    howItWorks: 'How It Works',
-    challenges: 'Challenges',
-    tools: 'Tools',
-  },
+  playWithSound: 'Play with sound',
+  previewLabel: 'preview',
 }
 
 export const projects: Project[] = [
@@ -25,8 +18,10 @@ export const projects: Project[] = [
     category: 'Full-Stack',
     description: "A full-stack web app that keeps users' prayer times in Google Calendar, planned around their schedule.",
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Azure'],
-    overview: ["A full-stack web app that keeps users' prayer times in Google Calendar, planned around their schedule."],
-    tools: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Azure'],
+    repo: 'https://github.com/hakeemkashif-34/PrayerFit',
+    // Once uploaded and compressed (npm run media):
+    // video: '/media/projects/prayerfit.mp4',
+    // image: '/media/projects/prayerfit.webp',
   },
   {
     slug: 'spotr',
@@ -35,8 +30,7 @@ export const projects: Project[] = [
     category: 'AI',
     description: 'An AI gym safety system.',
     tags: ['Raspberry Pi', 'QNX', 'Python', 'Gemini API', 'ElevenLabs API', 'JavaScript'],
-    overview: ['An AI gym safety system. Won Best Marketing Hack at cuHacking 7.'],
-    tools: ['Raspberry Pi', 'QNX', 'Python', 'Gemini API', 'ElevenLabs API', 'JavaScript'],
+    repo: 'https://github.com/hakeemkashif-34/cuhacking-spotter',
   },
   {
     slug: 'grading-api',
@@ -45,7 +39,6 @@ export const projects: Project[] = [
     category: 'AI',
     description: 'A Java web API that reads photos of marked tests with GPT-4o vision.',
     tags: ['Java', 'Servlets', 'JSP', 'Maven', 'OpenAI API'],
-    overview: ['A Java web API that reads photos of marked tests with GPT-4o vision.'],
-    tools: ['Java', 'Servlets', 'JSP', 'Maven', 'OpenAI API'],
+    repo: 'https://github.com/hakeemkashif-34/grading-api',
   },
 ]

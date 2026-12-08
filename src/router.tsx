@@ -19,7 +19,6 @@ export const router = createBrowserRouter([
         children: [
           { path: 'experience', ...page(pageLoaders.experience) },
           { path: 'projects', ...page(pageLoaders.projects) },
-          { path: 'projects/:slug', ...page(pageLoaders.projectDetail) },
           { path: 'about', ...page(pageLoaders.about) },
           { path: 'leadership', ...page(pageLoaders.leadership) },
           { path: 'education', ...page(pageLoaders.education) },

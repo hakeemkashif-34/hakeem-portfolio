@@ -4,6 +4,12 @@ import { ISLANDS, VIEW_WIDTH } from '../scene/layout'
 import { viewBoxToScreen, type SceneTransform } from '../scene/viewport'
 
 const TITLE = "Welcome to Hakeem's World"
+/** The title in parts. The name part gets its own bold, gradient, glowing style. */
+const PARTS = [
+  { text: 'Welcome to ', name: false },
+  { text: 'Hakeem', name: true },
+  { text: "'s World", name: false },
+] as const
 const REDUCE = '(prefers-reduced-motion: reduce)'
 
 /** Highest label bottom, in viewBox units. */
@@ -60,9 +66,19 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
       <h1 className="intro-title">
         <span className="visually-hidden">{TITLE}</span>
         <span aria-hidden="true">
-          {TITLE.slice(0, shown)}
-          {!reduce && <span className={`intro-cursor${finished ? ' intro-cursor--done' : ''}`} />}
-          <span className="intro-title__rest">{TITLE.slice(shown)}</span>
+          {PARTS.map((part, i) => {
+            const start = PARTS.slice(0, i).reduce((n, p) => n + p.text.length, 0)
+            const count = Math.min(Math.max(shown - start, 0), part.text.length)
+            // The cursor sits in the part being typed (or at the very end once done).
+            const hasCursor = !reduce && (shown < TITLE.length ? shown >= start && shown < start + part.text.length : i === PARTS.length - 1)
+            return (
+              <span key={part.text} className={part.name ? 'intro-title__name' : undefined}>
+                {part.text.slice(0, count)}
+                {hasCursor && <span className={`intro-cursor${finished ? ' intro-cursor--done' : ''}`} />}
+                {count < part.text.length && <span className="intro-title__rest">{part.text.slice(count)}</span>}
+              </span>
+            )
+          })}
         </span>
       </h1>
       <p className={`intro-prompt${showPrompt ? ' intro-prompt--shown' : ''}`}>

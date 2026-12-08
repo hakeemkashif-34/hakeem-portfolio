@@ -4,8 +4,8 @@
 Hakeem's World is an interactive personal portfolio site, inspired by the memory islands concept from Inside Out.
 
 - 5 floating islands sit over a deep canyon, left to right.
-- A visitor clicks an island, a glowing memory ball travels along a line to it, and the camera zooms in.
-- After the zoom, that island's information is shown in a normal layout, at its own URL.
+- A visitor clicks an island: a glass tube appears, a memory ball in the island's colour drops onto the platform and travels along the line to the island.
+- When the ball reaches the island, that island's page opens in a normal layout, at its own URL. There is no camera zoom.
 - Desktop-first. Recruiters review on desktop.
 
 ## Island order (left to right)
@@ -31,7 +31,9 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 - `src/pages/`: the home page, Contact and Not Found
 - `src/components/`: shared UI (`layout/` for the top bar and page frame, `ui/` for cards, tags, tabs, buttons)
 - `src/content/`: all page text, as typed data files. Edit text here, not in components.
-- `src/navigation/`: page loaders, island-to-page routing (`useGoToIsland`), page titles
+- `src/navigation/`: page loaders, island-to-page routing (`useGoToIsland`), the memory ball hook-in (`travel.ts`), page titles
+- `src/scene/memoryBall/`: the memory ball and glass tube animation
+- `public/media/`: photos and videos (`about/`, `experience/`, `leadership/`, `projects/`). Run `npm run media` after adding files: it compresses them to WebP and H.264 MP4 and moves originals to `media-originals/` (not committed).
 - `src/styles/`: global and shared styles; `theme.ts` turns `palette.ts` into CSS variables
 
 ## Milestones
@@ -43,10 +45,9 @@ One milestone = one PR. Only work on the current milestone.
 1. Setup
 2. Background
 3. Islands
-4. Island Pages, Navigation and Contact
-5. Memory Ball and Zoom (goes in `src/navigation/useGoToIsland.ts`, before `navigate`)
-6. Content
-7. Polish and Launch
+4. Island Pages, Memory Ball and Island Art
+5. Content
+6. Polish and Launch
 
 ## Rules
 - All art is original SVG. Never use Inside Out or Pixar characters, images, logos or assets. The colour palette and floating-island concept are inspiration only.
@@ -62,3 +63,4 @@ One milestone = one PR. Only work on the current milestone.
 - `npm run build`: type-check and build for production (must pass with no errors or warnings)
 - `npm run lint`: run oxlint
 - `npm run preview`: preview the production build
+- `npm run media`: compress new photos and videos in `public/media/`

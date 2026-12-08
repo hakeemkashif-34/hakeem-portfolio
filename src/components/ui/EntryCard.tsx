@@ -4,8 +4,9 @@ import Card from './Card'
 import PlaceholderImage from './PlaceholderImage'
 import RichText from './RichText'
 import TagList from './TagList'
+import PhotoGallery from './PhotoGallery'
 
-/** One role: logo, title, company, dates, summary, tags and bullets. Used on Experience and Leadership. */
+/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets and optional photos. */
 function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?: boolean }) {
   const headingId = `${entry.id}-title`
   const meta = [entry.team, entry.dates].filter(Boolean)
@@ -25,7 +26,14 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
             {entry.incoming && <span className="badge">{site.ui.incoming}</span>}
           </h2>
           <p className="entry-card__meta">
-            <span className="entry-card__company">{entry.company}</span>
+            {entry.website ? (
+              <a className="entry-card__company" href={entry.website} target="_blank" rel="noopener">
+                {entry.company}
+                <span className="visually-hidden"> {site.ui.opensInNewTab}</span>
+              </a>
+            ) : (
+              <span className="entry-card__company">{entry.company}</span>
+            )}
             {meta.map((item) => (
               <span key={item} className="entry-card__meta-item">
                 {item}
@@ -45,6 +53,7 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           ))}
         </ul>
       )}
+      {entry.photos && entry.photos.length > 0 && <PhotoGallery photos={entry.photos} label={`${entry.company} ${site.ui.photosLabel}`} />}
     </Card>
   )
 }

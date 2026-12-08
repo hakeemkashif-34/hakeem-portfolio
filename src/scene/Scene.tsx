@@ -33,6 +33,8 @@ import IntroCharge from './intro/IntroCharge'
 import { createIntroGate } from './intro/introGate'
 import { shouldPlayIntro } from './intro/introSession'
 import { useIntroSequence } from './intro/useIntroSequence'
+import MemoryBall, { MemoryTube } from './memoryBall/MemoryBall'
+import { useMemoryBall } from './memoryBall/useMemoryBall'
 import type { IslandId } from './layout'
 import { IslandActionsContext, type IslandActions } from './islands/islandActions'
 
@@ -98,6 +100,7 @@ function Scene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }
   useAmbientMotion(rootRef, transform)
   useIntroSequence(rootRef, gate, playIntro, onIntroDone)
   usePauseWhenHidden(rootRef)
+  useMemoryBall(rootRef, transform)
 
   return (
     <IslandActionsContext value={actions}>
@@ -133,9 +136,11 @@ function Scene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }
         <ParallaxGroup depth="islands">
           <IslandLines transform={transform} />
           {night && <IntroCharge transform={transform} />}
+          <MemoryTube transform={transform} />
           <StartPlatform transform={transform} />
           <FallingPebbles />
           <Islands transform={transform} />
+          <MemoryBall transform={transform} />
           {showDebug && (
             <SceneLayer>
               <DebugOverlay />

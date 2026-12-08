@@ -5,15 +5,6 @@ import SmallTree from './SmallTree'
 import Bush from './Bush'
 import Figure from './Figure'
 
-// Podium steps: x, width, height, place (shown as 1 to 3 dots).
-const STEPS = [
-  { x: -42, w: 28, h: 20, place: 2, figure: c.metalLight },
-  { x: -14, w: 30, h: 30, place: 1, figure: c.gold },
-  { x: 16, w: 28, h: 14, place: 3, figure: c.wood },
-]
-
-const PODIUM_BASE = -10
-
 const ARCH_BULBS = Array.from({ length: 11 }, (_, i) => {
   const a = Math.PI + (Math.PI * i) / 10
   return { x: Math.cos(a) * 50, y: -66 + Math.sin(a) * 50 }
@@ -26,17 +17,9 @@ const BUNTING = [
   { x: -66, y: -76 },
 ]
 
-const CONFETTI = [
-  { x: -18, y: -100, fill: c.gold },
-  { x: 14, y: -96, fill: c.codeBlue },
-  { x: -32, y: -86, fill: c.leadershipDark },
-  { x: 28, y: -84, fill: c.gold },
-  { x: 2, y: -108, fill: c.leadershipLight },
-]
-
 /**
  * Pink and coral island. Centrepiece: a stage arch with spotlights.
- * Real work: 3-step podium with figures (mentoring) and a screen with a play button (video channel).
+ * Real work: a mentor teaching a student at a whiteboard (mentoring) and a screen with a play button (video channel).
  */
 function LeadershipIsland({ island }: { island: IslandSpec }) {
   return (
@@ -72,21 +55,19 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         <path d="M-40,-111 L-40,-104 M40,-111 L40,-104" stroke={c.metal} strokeWidth="2" />
       </g>
 
-      {/* Podium with 3 figures */}
+      {/* Mentoring: a whiteboard on an easel, a mentor pointing at it, and a student looking on */}
       <g>
-        {STEPS.map((s) => (
-          <g key={s.place}>
-            <rect x={s.x} y={PODIUM_BASE - s.h} width={s.w} height={s.h} rx="2" fill={s.place === 1 ? c.cream : c.leadershipLight} />
-            <rect x={s.x} y={PODIUM_BASE - s.h} width={s.w} height={3.5} rx="1.5" fill={c.leadershipDark} />
-            {Array.from({ length: s.place }, (_, i) => (
-              <circle key={i} cx={s.x + s.w / 2 + (i - (s.place - 1) / 2) * 6} cy={PODIUM_BASE - s.h / 2 + 2} r="2.1" fill={c.leadershipDark} />
-            ))}
-            <Figure x={s.x + s.w / 2} y={PODIUM_BASE - s.h} fill={s.figure} cheer={s.place === 1} size={0.9} />
-          </g>
+        <path d="M-38,-8 L-30,-58 M-6,-8 L-14,-58 M-22,-58 L-22,-8" stroke={c.wood} strokeWidth="2.6" strokeLinecap="round" />
+        <rect x={-44} y={-66} width={44} height={32} rx="2" fill={c.cream} stroke={c.metalLight} strokeWidth="2" />
+        <rect x={-42} y={-36} width={40} height={2.4} fill={c.metalLight} />
+        {/* A rising line with a few dots, and a heading */}
+        <path d="M-38,-40 L-29,-47 L-21,-44 L-8,-58" fill="none" stroke={c.leadershipDark} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        {[[-29, -47], [-21, -44], [-8, -58]].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="2" fill={c.codeBlue} />
         ))}
-        {CONFETTI.map((p) => (
-          <rect key={p.x} x={p.x} y={p.y} width="4" height="2.4" rx="1" fill={p.fill} transform={`rotate(30 ${p.x} ${p.y})`} />
-        ))}
+        <rect x={-38} y={-62} width={14} height={2.2} rx="1" fill={c.workMain} opacity="0.8" />
+        <Figure x={14} y={-8} fill={c.goldDeep} pose="point" size={1.05} />
+        <Figure x={34} y={-8} fill={c.workMain} size={0.82} />
       </g>
 
       {/* Screen on a stand with a play button */}

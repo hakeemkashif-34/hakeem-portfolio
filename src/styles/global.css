@@ -108,6 +108,27 @@ body:has(.app--scene) {
     text-shadow 1s ease;
 }
 
+/* "Hakeem": bold, a touch larger, filled with the island colours, with a soft glow. */
+.intro-title__name {
+  font-weight: 700;
+  font-size: 1.14em;
+  background: var(--name-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 6px var(--name-glow)) drop-shadow(0 0 14px var(--name-glow-warm));
+}
+
+/* The cursor inside the name keeps the title's plain colour. */
+.intro-title__name .intro-cursor {
+  color: var(--title-text);
+}
+
+.scene-root.is-night .intro-title__name .intro-cursor {
+  color: var(--night-title);
+}
+
 /* Untyped letters keep their space, so the title doesn't shift while typing. */
 .intro-title__rest {
   visibility: hidden;
@@ -461,6 +482,105 @@ body:has(.app--scene) {
 }
 
 /* ---------------------------------------------------------------------------
+   Memory ball: glass tube, ball, landing flash and sparkle trail
+   --------------------------------------------------------------------------- */
+
+.memory-ball-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.memory-ball-layer.is-active {
+  visibility: visible;
+}
+
+.memory-tube {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  will-change: transform, opacity;
+}
+
+/* Frosted glass: see-through middle, brighter edges. */
+.memory-tube__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  border: 2px solid var(--tube-edge);
+  border-bottom: 0;
+  background: linear-gradient(90deg, var(--tube-side), var(--tube-middle) 30%, var(--tube-middle) 70%, var(--tube-side));
+  box-shadow: 0 0 18px var(--tube-glow);
+}
+
+/* A thin highlight down one side, so it reads as a glass cylinder. */
+.memory-tube__shine {
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  left: 22%;
+  width: 12%;
+  border-radius: 999px;
+  background: linear-gradient(var(--tube-shine), transparent);
+}
+
+/* Same look as the shelf balls: white highlight, the island colour, a darker rim, and a soft glow. */
+.memory-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--ball-r) * 2);
+  height: calc(var(--ball-r) * 2);
+  will-change: transform, opacity;
+}
+
+.memory-ball__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0, var(--ball-light) 18%, var(--ball-main) 48%, var(--ball-main) 72%, var(--ball-dark) 100%);
+  box-shadow: inset 0 -3px 6px rgba(28, 21, 56, 0.25);
+}
+
+.memory-ball__glow {
+  position: absolute;
+  inset: -80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ball-main) 0, transparent 100%);
+  opacity: 0.75;
+}
+
+.memory-ball__flash {
+  position: absolute;
+  width: calc(var(--ball-r) * 6);
+  height: calc(var(--ball-r) * 2.4);
+  margin-left: calc(var(--ball-r) * -3);
+  margin-top: calc(var(--ball-r) * -1.2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--ball-main, #fff) 45%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.memory-ball__trail {
+  position: absolute;
+  left: calc(var(--ball-r) * -0.5);
+  top: calc(var(--ball-r) * -0.5);
+  width: var(--ball-r);
+  height: var(--ball-r);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--ball-light) 40%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* The island the ball reached glows like a hover. */
+.island-wrap.is-arriving .island-glow {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
    Island labels: real buttons, positioned over the SVG
    --------------------------------------------------------------------------- */
 
@@ -523,14 +643,29 @@ body:has(.app--scene) {
 }
 
 /* ---------------------------------------------------------------------------
-   "Get in touch" button, bottom right of the scene
+   "Get in touch" button, top right of the scene
    --------------------------------------------------------------------------- */
 
 .get-in-touch {
   position: fixed;
   right: clamp(14px, 2.5vw, 36px);
-  bottom: clamp(14px, 3vh, 32px);
+  top: clamp(14px, 3vh, 32px);
   z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s;
+}
+
+.get-in-touch--shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.get-in-touch__link {
+  position: relative;
+  display: block;
   padding: 0.55em 1.3em;
   border: 3px solid var(--line-core);
   border-radius: 999px;
@@ -543,28 +678,19 @@ body:has(.app--scene) {
   box-shadow:
     0 3px 0 var(--label-glow),
     0 6px 16px rgba(20, 12, 45, 0.3);
-  opacity: 0;
-  visibility: hidden;
   transition:
-    opacity 0.8s ease,
-    visibility 0.8s,
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.get-in-touch--shown {
-  opacity: 1;
-  visibility: visible;
-}
-
-.get-in-touch:hover {
+.get-in-touch__link:hover {
   transform: translateY(-2px);
   box-shadow:
     0 5px 0 var(--label-glow),
     0 0 18px 2px var(--label-glow);
 }
 
-.get-in-touch:focus-visible {
+.get-in-touch__link:focus-visible {
   outline: 3px solid var(--label-glow);
   outline-offset: 3px;
 }
@@ -596,13 +722,9 @@ body:has(.app--scene) {
     transition: none;
   }
 
-  .get-in-touch {
-    transition:
-      opacity 0.8s ease,
-      visibility 0.8s;
-  }
-
-  .get-in-touch:hover {
+  .get-in-touch__link,
+  .get-in-touch__link:hover {
     transform: none;
+    transition: box-shadow 0.25s ease;
   }
 }

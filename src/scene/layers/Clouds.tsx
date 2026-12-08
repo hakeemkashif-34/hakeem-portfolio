@@ -2,14 +2,10 @@ import Cloud from './Cloud'
 import Sprite from '../Sprite'
 import type { SceneTransform } from '../viewport'
 
+// 3 clouds: large on the left, small in the middle (clear of the prompt), large on the right.
 const CLOUDS = [
   { x: 330, y: 150, scale: 1.1 },
-  { x: 110, y: 270, scale: 0.5, flip: true },
-  // Kept clear of the prompt under the title.
-  { x: 560, y: 262, scale: 0.55 },
   { x: 1090, y: 250, scale: 0.42, flip: true },
-  { x: 1400, y: 95, scale: 0.7, flip: true },
-  { x: 1440, y: 280, scale: 0.45 },
   { x: 1650, y: 200, scale: 1.2 },
 ]
 

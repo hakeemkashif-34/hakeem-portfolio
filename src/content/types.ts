@@ -3,11 +3,19 @@
 /** Plain text where **word** shows in bold. */
 export type RichText = string
 
+/** A photo in /public/media/. `alt` describes it for screen readers. */
+export type Photo = { src: string; alt: string }
+
+/** Up to 4 bullets per role. Keeps each card short. */
+export type Bullets = [] | [RichText] | [RichText, RichText] | [RichText, RichText, RichText] | [RichText, RichText, RichText, RichText]
+
 /** One role, used on the Experience and Leadership pages. */
 export type Entry = {
   /** Unique, lowercase, no spaces. Used for links within the page. */
   id: string
   company: string
+  /** Company website. The company name links here. */
+  website?: string
   role: string
   team?: string
   dates?: string
@@ -15,20 +23,21 @@ export type Entry = {
   incoming?: boolean
   /** One line, shown in italics. */
   summary?: string
+  /** Languages and tools. */
   tags: string[]
-  bullets: RichText[]
+  bullets: Bullets
   /** Path to a logo in /public. Without one, a coloured block with the first letter shows. */
   logo?: string
+  /** Optional photo gallery under the bullets. Hidden when empty. */
+  photos?: Photo[]
 }
 
 export type ExperienceCategory = 'industry' | 'research' | 'teaching'
 
 export type ExperienceEntry = Entry & { category: ExperienceCategory }
 
-export type ProjectLinks = { code?: string; demo?: string; video?: string }
-
 export type Project = {
-  /** The URL part: /projects/<slug>. Lowercase, no spaces. */
+  /** Unique id. Lowercase, no spaces. */
   slug: string
   name: string
   /** Short line under the name, in the accent colour. */
@@ -38,15 +47,12 @@ export type Project = {
   /** Short description for the card. */
   description: string
   tags: string[]
-  /** Path to a preview image in /public. Without one, a coloured block with the first letter shows. */
+  /** Still image in /public/media/projects/. Also used as the video's poster. */
   image?: string
-  links?: ProjectLinks
-  // Detail page sections. Empty or missing sections are hidden.
-  overview?: string[]
-  built?: RichText[]
-  howItWorks?: string[]
-  challenges?: RichText[]
-  tools?: string[]
+  /** Short muted-loop preview (H.264 MP4) in /public/media/projects/. Shown instead of the image. */
+  video?: string
+  /** GitHub repo. "Explore Project" opens it in a new tab. */
+  repo: string
 }
 
 export type Stat = { label: string; value: string }
@@ -65,8 +71,6 @@ export type School = {
   transcript?: boolean
   stats: Stat[]
   coursework: CourseGroup[]
-  honours: string[]
-  activities: string[]
 }
 
 export type Certification = { name: string; issuer: string; status?: string }

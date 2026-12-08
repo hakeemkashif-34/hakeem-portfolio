@@ -2,112 +2,147 @@ import { palette as c } from '../palette'
 import type { IslandSpec } from '../layout'
 import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
-import StreetLamp from './StreetLamp'
 import Bush from './Bush'
 
-type TowerProps = { x: number; base: number; width: number; height: number; rows: number; cols: number; dark: boolean[]; glass?: boolean }
+// Rows of "code" on a monitor: indent, length, colour.
+type CodeRow = [number, number, string]
 
-/** An office tower with a shaded side and a grid of windows, some lit. */
-function Tower({ x, base, width, height, rows, cols, dark, glass = false }: TowerProps) {
-  const top = base - height
-  const side = width * 0.26
-  const padX = width * 0.14
-  const cellW = (width - padX * 2) / cols
-  const cellH = (height - 12) / rows
+const LEFT_CODE: CodeRow[] = [
+  [0, 16, c.codePink],
+  [4, 20, c.codeBlue],
+  [4, 12, c.codeGold],
+  [8, 16, c.codeMint],
+  [4, 10, c.codeBlue],
+  [0, 8, c.codePink],
+]
+
+const RIGHT_CODE: CodeRow[] = [
+  [0, 12, c.codeGold],
+  [4, 22, c.codeMint],
+  [8, 14, c.codePink],
+  [8, 18, c.codeBlue],
+  [4, 8, c.codeGold],
+  [0, 14, c.codeMint],
+]
+
+/** A monitor on a stand, with code on the screen. (x, y) is the bottom of the stand, on the desk. */
+function Monitor({ x, y, code }: { x: number; y: number; code: CodeRow[] }) {
   return (
-    <g>
-      <path d={`M${x + width},${top} L${x + width + side},${top + 5} L${x + width + side},${base} L${x + width},${base} Z`} fill={c.workDark} />
-      <rect x={x} y={top} width={width} height={height} fill={glass ? 'url(#glass-gradient)' : c.workMain} />
-      <rect x={x} y={top} width={width * 0.16} height={height} fill={c.workLight} opacity="0.4" />
-      {Array.from({ length: rows * cols }, (_, i) => {
-        const r = Math.floor(i / cols)
-        const col = i % cols
-        return (
-          <rect
-            key={i}
-            x={x + padX + col * cellW + 1.1}
-            y={top + 6 + r * cellH + 1.1}
-            width={cellW - 2.2}
-            height={cellH - 2.2}
-            rx="0.6"
-            fill={dark[i % dark.length] ? c.windowDark : c.windowLit}
-          />
-        )
-      })}
+    <g transform={`translate(${x} ${y})`}>
+      <rect x={-3} y={-8} width={6} height={8} fill={c.metal} />
+      <rect x={-9} y={-2} width={18} height={2.5} rx="1" fill={c.metal} />
+      <rect x={-19} y={-36} width={38} height={29} rx="3" fill={c.screen} />
+      <rect x={-16.5} y={-33.5} width={33} height={24} rx="1.5" fill={c.screenInner} />
+      {code.map(([indent, len, colour], i) => (
+        <rect key={i} x={-14 + indent} y={-31 + i * 3.6} width={len} height={2} rx="1" fill={colour} />
+      ))}
     </g>
   )
 }
 
-/** Blue island: a tall glass office tower with smaller towers, a crane, desk, briefcase, mug, car, bus stop and lamps. */
+/** A server cabinet with blinking status lights. (x, base) is its bottom-left corner. */
+function ServerRack({ x, base, height }: { x: number; base: number; height: number }) {
+  const units = Math.floor((height - 6) / 9)
+  return (
+    <g>
+      <rect x={x + 24} y={base - height + 4} width={6} height={height - 4} fill={c.workDark} />
+      <rect x={x} y={base - height} width={24} height={height} rx="2.5" fill={c.screen} />
+      {Array.from({ length: units }, (_, u) => (
+        <g key={u}>
+          <rect x={x + 3} y={base - height + 4 + u * 9} width={18} height={7} rx="1" fill={c.screenNight} />
+          <circle className={u % 2 ? 'island-blink' : undefined} cx={x + 6.5} cy={base - height + 7.5 + u * 9} r="1.4" fill={u % 3 === 1 ? c.codeGold : c.codeMint} />
+          <rect x={x + 10} y={base - height + 6.5 + u * 9} width={9} height={2} rx="1" fill={c.workLight} opacity="0.55" />
+        </g>
+      ))}
+    </g>
+  )
+}
+
+/** A glass office tower with a shaded side, rows of windows and a blinking antenna. */
+function GlassTower({ x, base, width, height }: { x: number; base: number; width: number; height: number }) {
+  const top = base - height
+  const rows = 10
+  const cellH = (height - 14) / rows
+  return (
+    <g>
+      <path d={`M${x + width},${top} L${x + width + 11},${top + 5} L${x + width + 11},${base} L${x + width},${base} Z`} fill={c.workDark} />
+      <rect x={x} y={top} width={width} height={height} fill="url(#glass-gradient)" />
+      <rect x={x} y={top} width={width * 0.18} height={height} fill={c.workLight} opacity="0.45" />
+      {Array.from({ length: rows * 3 }, (_, i) => {
+        const r = Math.floor(i / 3)
+        const col = i % 3
+        return (
+          <rect
+            key={i}
+            x={x + 6 + col * ((width - 12) / 3) + 1}
+            y={top + 8 + r * cellH + 1}
+            width={(width - 12) / 3 - 2}
+            height={cellH - 2.4}
+            rx="0.6"
+            fill={(i * 7) % 5 === 0 ? c.windowDark : c.windowLit}
+          />
+        )
+      })}
+      <line x1={x + width / 2} y1={top} x2={x + width / 2} y2={top - 16} stroke={c.metal} strokeWidth="2.4" />
+      <circle className="island-blink" cx={x + width / 2} cy={top - 18} r="3.4" fill={c.signalRed} />
+    </g>
+  )
+}
+
+/**
+ * Blue island, all about tech. Centrepiece: a desk with 2 monitors of code, a keyboard, a mouse and a chair.
+ * Behind it: a server rack on the left and a glass office tower on the right. Front: a mug and a plant.
+ */
 function WorkIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={11}>
-      {/* Back row: skyline and crane */}
-      <SmallTree x={-108} y={-6} size={30} kind="pine" />
-      <Tower x={-92} base={-8} width={20} height={46} rows={4} cols={2} dark={[true, false, false]} />
-      <Tower x={-66} base={-10} width={28} height={80} rows={7} cols={2} dark={[false, true, false, false, true]} />
-      <Tower x={-30} base={-12} width={38} height={124} rows={12} cols={3} dark={[false, false, true, false, false, false, false, true]} glass />
-      <line x1={-11} y1={-136} x2={-11} y2={-150} stroke={c.metal} strokeWidth="2.4" />
-      <circle className="island-blink" cx={-11} cy={-152} r="3.4" fill={c.signalRed} />
-      <Tower x={18} base={-10} width={28} height={66} rows={6} cols={2} dark={[false, false, true]} />
+      {/* Back: server racks, glass office tower, trees */}
+      <SmallTree x={-126} y={-4} size={24} kind="pine" />
+      <ServerRack x={-112} base={-6} height={62} />
+      <ServerRack x={-82} base={-8} height={50} />
+      <GlassTower x={48} base={-12} width={42} height={124} />
+      <SmallTree x={118} y={-4} size={28} />
 
-      {/* Crane */}
-      <g stroke={c.goldDeep} strokeWidth="2.4" strokeLinecap="round" fill="none">
-        <path d="M66,-10 V-96 M62,-10 V-92 L70,-96 M62,-30 L70,-40 M62,-50 L70,-60 M62,-70 L70,-80" />
-        <path d="M46,-96 H112 M66,-104 L112,-96 M66,-104 L46,-96" strokeWidth="2" />
-        <path d="M100,-96 V-74" stroke={c.metal} strokeWidth="1.2" />
+      {/* Desk with 2 monitors, keyboard and mouse (centrepiece) */}
+      <g>
+        <rect x={-46} y={-2} width={92} height={5} rx="2" fill={c.wood} />
+        <rect x={-46} y={3} width={92} height={3} fill={c.woodDark} />
+        <rect x={-42} y={6} width={4} height={16} fill={c.woodDark} />
+        <rect x={38} y={6} width={4} height={16} fill={c.woodDark} />
+        <Monitor x={-20} y={-2} code={LEFT_CODE} />
+        <Monitor x={20} y={-2} code={RIGHT_CODE} />
+        {/* Keyboard and mouse */}
+        <rect x={-16} y={-6} width={30} height={5} rx="1.5" fill={c.metalLight} />
+        {Array.from({ length: 6 }, (_, i) => (
+          <rect key={i} x={-14 + i * 4.6} y={-5} width={3.4} height={1.4} rx="0.5" fill={c.metal} opacity="0.6" />
+        ))}
+        <ellipse cx={22} cy={-4} rx={3.6} ry={2.6} fill={c.metalLight} />
+        {/* Mug with steam */}
+        <rect x={34} y={-11} width={8} height={9} rx="2" fill={c.cream} />
+        <path d="M42,-9 a3,3 0 1 1 0,5" fill="none" stroke={c.cream} strokeWidth="1.6" />
+        <path d="M37,-14 q-2,-4 0,-7 M40,-14 q-2,-4 0,-7" fill="none" stroke={c.cream} strokeWidth="1.3" strokeLinecap="round" opacity="0.8" />
       </g>
-      <rect x={96} y={-74} width={8} height={6} fill={c.carYellow} />
-      <rect x={42} y={-100} width={10} height={8} fill={c.metal} />
-      <SmallTree x={104} y={-6} size={28} />
 
-      {/* Middle row */}
-      <g>
-        <rect x={-104} y={-6} width={42} height={4} rx="1.5" fill={c.wood} />
-        <rect x={-101} y={-2} width={3.5} height={10} fill={c.woodDark} />
-        <rect x={-68} y={-2} width={3.5} height={10} fill={c.woodDark} />
-        <rect x={-88} y={-11} width={6} height={5} fill={c.metal} />
-        <rect x={-98} y={-34} width={30} height={23} rx="2.5" fill={c.screen} />
-        <rect x={-95} y={-31} width={24} height={17} rx="1" fill={c.screenGlow} />
-        <rect x={-92} y={-27} width={12} height={2.4} rx="1.2" fill={c.cream} />
-        <rect x={-92} y={-22} width={16} height={2.4} rx="1.2" fill={c.cream} opacity="0.7" />
+      {/* Desk chair, facing the desk */}
+      <g transform="translate(-2 22)">
+        <rect x={-11} y={-20} width={22} height={17} rx="5" fill={c.workDark} />
+        <rect x={-9} y={-18} width={18} height={6} rx="3" fill={c.workMain} opacity="0.7" />
+        <rect x={-12} y={-4} width={24} height={5} rx="2.5" fill={c.screen} />
+        <rect x={-1.5} y={1} width={3} height={5} fill={c.metal} />
+        <path d="M-9,7 H9" stroke={c.metal} strokeWidth="2.4" strokeLinecap="round" />
       </g>
-      <StreetLamp x={-52} y={6} height={32} />
-      {/* Bus stop */}
-      <g>
-        <rect x={50} y={-26} width={34} height={4} rx="1.5" fill={c.workDark} />
-        <rect x={51} y={-22} width={3} height={28} fill={c.metal} />
-        <rect x={80} y={-22} width={3} height={28} fill={c.metal} />
-        <rect x={55} y={-20} width={24} height={14} fill={c.glass} opacity="0.7" />
-        <rect x={56} y={-2} width={22} height={3} rx="1" fill={c.wood} />
-        <circle cx={92} cy={-24} r={5} fill={c.workMain} stroke={c.cream} strokeWidth="1.5" />
-        <rect x={91} y={-19} width={2} height={25} fill={c.metal} />
-      </g>
-      <StreetLamp x={104} y={8} height={30} />
 
-      {/* Front row */}
-      <g>
-        <path d="M-70,2 Q-70,-5 -64,-5 L-58,-5 Q-52,-5 -52,2" fill="none" stroke={c.woodDark} strokeWidth="3" />
-        <rect x={-82} y={2} width={40} height={22} rx="3.5" fill={c.wood} />
-        <rect x={-82} y={10} width={40} height={3} fill={c.woodDark} />
-        <rect x={-65} y={8} width={6} height={7} rx="1" fill={c.gold} />
+      {/* Plant in a pot */}
+      <g transform="translate(84 18)">
+        <path d="M-7,-8 L7,-8 L5,4 L-5,4 Z" fill={c.backpack} />
+        <path d="M0,-8 C-10,-14 -12,-24 -4,-26 C-2,-20 -1,-14 0,-8 Z" fill={c.leaf} />
+        <path d="M0,-8 C9,-15 12,-24 5,-27 C2,-20 1,-14 0,-8 Z" fill={c.leafLight} />
+        <path d="M0,-8 C-2,-18 0,-26 2,-30 C4,-22 3,-14 0,-8 Z" fill={c.leafDark} />
       </g>
-      <g>
-        <path d="M-28,4 q-4,-6 0,-11 q4,-5 0,-10" fill="none" stroke={c.cream} strokeWidth="2" strokeLinecap="round" opacity="0.85" />
-        <path d="M-20,12 a5.5,5.5 0 1 1 0,11" fill="none" stroke={c.cream} strokeWidth="3" />
-        <rect x={-37} y={8} width={18} height={18} rx="3" fill={c.cream} />
-        <rect x={-37} y={14} width={18} height={4} fill={c.workMain} />
-      </g>
-      {/* Small car */}
-      <g transform="translate(-4 22)">
-        <path d="M0,-6 L4,-14 Q6,-17 10,-17 L24,-17 Q28,-17 30,-14 L34,-6 Q38,-6 38,-2 L38,2 L-4,2 L-4,-2 Q-4,-6 0,-6 Z" fill={c.carYellow} />
-        <path d="M6,-7 L8,-14 L16,-14 L16,-7 Z M19,-7 L19,-14 L26,-14 L30,-7 Z" fill={c.glass} />
-        <circle cx={6} cy={2} r={4} fill={c.screen} />
-        <circle cx={28} cy={2} r={4} fill={c.screen} />
-        <circle cx={36} cy={-3} r={1.5} fill={c.bulbWarm} />
-      </g>
-      <Bush x={48} y={20} size={11} />
-      <Bush x={66} y={16} size={10} />
+
+      <Bush x={-70} y={20} size={10} />
+      <Bush x={56} y={22} size={9} />
+      <Bush x={110} y={16} size={10} />
     </IslandBase>
   )
 }

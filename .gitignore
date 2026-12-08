@@ -25,3 +25,6 @@ dist-ssr
 
 # Wrangler local dev files
 .wrangler
+
+# Originals moved out of public/media by npm run media
+media-originals

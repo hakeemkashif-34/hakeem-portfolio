@@ -47,16 +47,16 @@ export type IslandSpec = {
 
 /**
  * The 5 islands, left to right, in a gentle arc: About Me highest and largest in the centre.
- * The 4 outer islands share one size; About Me is a little bigger. Rims are 50 units apart,
- * the row is centred on 960, and the outer rims sit about 40 units in from the screen edges at 1440x900.
+ * The 4 outer islands share one size; About Me is a little bigger. Rims are 69 units apart,
+ * the row is centred on 960, and the outer rims sit 12 units inside SAFE_X (about 26 units in from the screen edges at 1440x900).
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 278, topY: 520, width: 276, depth: 122, labelY: 335 },
-  { id: 'projects', name: 'Projects', cx: 614, topY: 510, width: 276, depth: 122, labelY: 347 },
+  { id: 'work', name: 'Work Experience', cx: 260, topY: 520, width: 276, depth: 122, labelY: 335 },
+  { id: 'projects', name: 'Projects', cx: 605, topY: 510, width: 276, depth: 122, labelY: 347 },
   { id: 'about', name: 'About Me', cx: 960, topY: 494, width: 296, depth: 132, labelY: 326 },
-  { id: 'leadership', name: 'Leadership', cx: 1306, topY: 510, width: 276, depth: 122, labelY: 361 },
-  { id: 'education', name: 'Education', cx: 1642, topY: 520, width: 276, depth: 122, labelY: 364 },
+  { id: 'leadership', name: 'Leadership', cx: 1315, topY: 510, width: 276, depth: 122, labelY: 361 },
+  { id: 'education', name: 'Education', cx: 1660, topY: 520, width: 276, depth: 122, labelY: 364 },
 ]
 
 /** Objects on every island are drawn at this size, so they read clearly from a distance. */
@@ -73,10 +73,10 @@ export const islandBox = (island: IslandSpec) => ({
 /** Bottom tip of the rock, where the island's line connects. */
 export const islandTip = (island: IslandSpec): Point => ({ x: island.cx, y: island.topY + island.depth })
 
-/** Centre of the top surface, where the camera will zoom to. */
+/** Centre of the top surface. Marked by the dev-only debug overlay. */
 export const islandSurfaceCentre = (island: IslandSpec): Point => ({ x: island.cx, y: island.topY })
 
-/** Key points for each island, keyed by id. Used by the lines now and the memory ball and zoom later. */
+/** Key points for each island, keyed by id. The lines and the memory ball end at the tip. */
 export const ISLAND_POINTS = Object.fromEntries(
   ISLANDS.map((island) => [island.id, { tip: islandTip(island), surfaceCentre: islandSurfaceCentre(island) }]),
 ) as Record<IslandId, { tip: Point; surfaceCentre: Point }>

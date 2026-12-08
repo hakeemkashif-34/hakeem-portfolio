@@ -1,5 +1,5 @@
 /** Small line icons, drawn in code. Decorative: the text next to each one says what it is. */
-export type IconName = 'email' | 'linkedin' | 'github' | 'document' | 'send' | 'menu' | 'close' | 'arrow' | 'external' | 'back' | 'code' | 'demo' | 'video'
+export type IconName = 'email' | 'linkedin' | 'github' | 'document' | 'send' | 'menu' | 'close' | 'arrow' | 'external' | 'back' | 'video'
 
 const PATHS: Record<IconName, string> = {
   email: 'M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.5 6.5l8.5 6 8.5-6',
@@ -13,8 +13,6 @@ const PATHS: Record<IconName, string> = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   back: 'M19 12H5M11 6l-6 6 6 6',
-  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5',
-  demo: 'M3 5h18v12H3zM8 21h8M12 17v4',
   video: 'M4 6h11v12H4zM15 10l5-3v10l-5-3',
 }
 

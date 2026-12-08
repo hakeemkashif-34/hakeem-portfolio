@@ -4,7 +4,7 @@ import { usePageTitle } from '../../navigation/usePageTitle'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
 import TerminalCard, { TerminalLine } from './TerminalCard'
 
-/** About Me: an intro terminal with a photo beside it, then a skills terminal. */
+/** About Me: a short intro terminal with a photo beside it, then a Languages terminal. */
 function AboutPage() {
   usePageTitle(about.title)
   return (
@@ -13,7 +13,11 @@ function AboutPage() {
       <div className="about-intro">
         <TerminalCard label={about.title}>
           <TerminalLine folder={about.prompt} command={about.aboutCommand} />
-          <p className="terminal__text">{about.intro}</p>
+          {about.paragraphs.map((text) => (
+            <p key={text} className="terminal__text">
+              {text}
+            </p>
+          ))}
         </TerminalCard>
         <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
       </div>

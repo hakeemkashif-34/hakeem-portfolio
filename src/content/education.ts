@@ -3,8 +3,6 @@ import type { Certification, School } from './types'
 export const educationPage = {
   title: 'Education',
   courseworkTitle: 'Key Coursework',
-  honoursTitle: 'Honours and Awards',
-  activitiesTitle: 'Activities and Involvement',
   certificationsTitle: 'Courses and Certifications',
 }
 
@@ -21,9 +19,20 @@ export const schools: School[] = [
       { label: 'CGPA', value: '11.5 / 12.0' },
       { label: 'Scholarship', value: "2025 President's Scholarship" },
     ],
-    coursework: [{ category: 'Placeholder category', courses: ['Placeholder: Course name (COMP XXXX)', 'Placeholder: Course name (MATH XXXX)'] }],
-    honours: ["2025 President's Scholarship"],
-    activities: [],
+    coursework: [
+      {
+        category: 'Computer Science',
+        courses: [
+          'COMP 1405 Introduction to Computer Science I',
+          'COMP 1406 Introduction to Computer Science II',
+          'COMP 2401 Introduction to Systems Programming (in progress)',
+        ],
+      },
+      {
+        category: 'Math',
+        courses: ['COMP 1805 Discrete Structures I', 'COMP 2804 Discrete Structures II (in progress)', 'MATH 1104 Linear Algebra'],
+      },
+    ],
   },
 ]
 

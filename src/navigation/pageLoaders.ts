@@ -11,7 +11,6 @@ export const pageLoaders = {
   layout: async () => (await import('../components/layout/PageLayout')).default,
   experience: async () => (await import('../islands/experience/ExperiencePage')).default,
   projects: async () => (await import('../islands/projects/ProjectsPage')).default,
-  projectDetail: async () => (await import('../islands/projects/ProjectDetailPage')).default,
   about: async () => (await import('../islands/about/AboutPage')).default,
   leadership: async () => (await import('../islands/leadership/LeadershipPage')).default,
   education: async () => (await import('../islands/education/EducationPage')).default,
