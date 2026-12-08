@@ -20,3 +20,12 @@ export function markIntroPlayed() {
     // Storage blocked: the intro may play again, which is harmless.
   }
 }
+
+/** For Milestone 5's return home: true once the intro has played this session, so the scene opens in daytime. */
+export function hasIntroPlayed(): boolean {
+  try {
+    return window.sessionStorage.getItem(KEY) === '1'
+  } catch {
+    return true
+  }
+}
