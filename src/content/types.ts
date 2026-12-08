@@ -62,7 +62,7 @@ export type Project = {
   image?: string
   /** H.264 MP4 in /public/media/projects/. Shows its still frame (image) with a play button; plays with sound on click. */
   video?: string
-  /** YouTube video id. Shows the thumbnail (image) with a play button; plays in the card (privacy-enhanced embed) on click. */
+  /** YouTube video link. Shows the thumbnail (image) with a play button; clicking opens the video on YouTube in a new tab. */
   youtube?: string
   /** Optional strip of photos under the cover. Each opens larger on click. */
   photos?: Photo[]

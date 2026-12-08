@@ -49,7 +49,7 @@ export const projects: Project[] = [
       'Java servlet web API that automates grade entry from a photo of a marked test with **92% accuracy**. It sends Base64-encoded images to GPT-4o vision, returns **4** structured fields (name, grade, course code and topic), and converts **12** Ontario level grades to percentages. Hardened with input validation, a **10 MB** upload limit and XSS-safe output.',
     tags: ['Java', 'Servlets', 'JSP', 'Maven', 'OpenAI API'],
     repo: 'https://github.com/hakeemkashif-34/grading-api',
-    youtube: 'dd3trAH_h2Q',
+    youtube: 'https://www.youtube.com/watch?v=dd3trAH_h2Q',
     image: '/media/projects/grading-api.webp',
   },
 ]

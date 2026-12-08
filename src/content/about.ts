@@ -16,24 +16,29 @@ export const about = {
   prompt: 'hakeem',
   aboutCommand: 'cat abouthakeem',
   aboutFolder: 'abouthakeem (main)',
-  /** The intro paragraph: plain text and links, in order. */
+  /** The intro: 2 paragraphs, each plain text and links, in order. */
   intro: [
-    "Hi, I'm Hakeem! I love building software that solves real problems for real people. Incoming Software Engineer Intern at ",
-    { text: 'Fullscript', href: 'https://fullscript.com', tone: 'fullscript', logo: '/media/experience/fullscript-logo.webp' },
-    ' (January 2027) and previously Software Engineer Intern at ',
-    { text: 'Shopify', href: 'https://shopify.com', tone: 'shopify', logo: '/media/experience/shopify-logo.webp' },
-    " through Dev Degree. I'm also studying Computer Science in the AI and Machine Learning stream at ",
-    { text: 'Carleton University', href: 'https://carleton.ca', tone: 'carleton', logo: '/media/carleton-logo.png' },
-    '. Outside of coding, I love staying active, from competitive AAA basketball with the ',
-    { text: 'West Ottawa Basketball Association', href: 'https://westottawabasketball.com/wobasketball/', tone: 'woba' },
-    ' to badminton, testing my thinking with escape rooms and riddles, and a good plate of pasta. Feel free to reach out, and thanks for visiting ',
-    { text: "Hakeem's World", href: '/', tone: 'home', internal: true },
-    '!',
-  ] as (string | AboutLink)[],
+    [
+      "Hi, I'm Hakeem! I love building software that solves real problems for real people. Incoming Software Engineer Intern at ",
+      { text: 'Fullscript', href: 'https://fullscript.com', tone: 'fullscript', logo: '/media/experience/fullscript-logo.webp' },
+      ' (January 2027) and previously Software Engineer Intern at ',
+      { text: 'Shopify', href: 'https://shopify.com', tone: 'shopify', logo: '/media/experience/shopify-logo.webp' },
+      " through Dev Degree. I'm also studying Computer Science in the AI and Machine Learning stream at ",
+      { text: 'Carleton University', href: 'https://carleton.ca', tone: 'carleton', logo: '/media/carleton-logo.png' },
+      '.',
+    ],
+    [
+      'Outside of coding, I love staying active, from competitive AAA basketball with the ',
+      { text: 'West Ottawa Basketball Association', href: 'https://westottawabasketball.com/wobasketball/', tone: 'woba', logo: '/media/about/woba-logo.webp' },
+      ' to badminton, testing my thinking with escape rooms and riddles, and a good plate of pasta. Feel free to reach out, and thanks for visiting ',
+      { text: "Hakeem's World", href: '/', tone: 'home', internal: true },
+      '!',
+    ],
+  ] as (string | AboutLink)[][],
   photoAlt: 'Hakeem Kashif smiling in a graduation cap and gown',
   /** Path to a photo in public/media/about/. Without one, a placeholder with initials shows. */
   photo: '/media/about/profile.webp' as string | undefined,
-  /** Photos under the main one. Each opens larger on click. */
+  /** Photos under the main one, as a 2-column collage. Each opens larger on click. */
   photos: [
     { src: '/media/about/basketball.webp', alt: 'A competitive basketball game in a school gym, with a player shooting' },
     { src: '/media/about/pasta.webp', alt: 'A plate of penne pasta in a tomato cream sauce' },

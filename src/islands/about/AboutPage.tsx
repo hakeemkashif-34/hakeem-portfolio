@@ -6,13 +6,27 @@ import PlaceholderImage from '../../components/ui/PlaceholderImage'
 import PhotoGallery from '../../components/ui/PhotoGallery'
 import TerminalCard, { TerminalLine } from './TerminalCard'
 
-/** A coloured, underlined link in the intro, with a small logo before the name when it has one. */
+/**
+ * A coloured, underlined link in the intro, with a small logo before the name when it has one.
+ * The logo and its name never break apart, so a logo always sits on the same line as its name.
+ * A long name (West Ottawa Basketball Association) keeps only its first word with the logo, so it still fits on a phone.
+ */
+const LONG_NAME = 20
+
 function IntroLink({ link }: { link: AboutLink }) {
-  const content = (
+  const space = link.text.length > LONG_NAME ? link.text.indexOf(' ') : -1
+  const first = space === -1 ? link.text : link.text.slice(0, space)
+  const rest = space === -1 ? '' : link.text.slice(space)
+  const content = link.logo ? (
     <>
-      {link.logo && <img className="about-link__logo" src={link.logo} alt="" />}
-      {link.text}
+      <span className="about-link__lead">
+        <img className="about-link__logo" src={link.logo} alt="" />
+        {first}
+      </span>
+      {rest}
     </>
+  ) : (
+    link.text
   )
   const className = `about-link about-link--${link.tone}`
   if (link.internal) {
@@ -40,10 +54,16 @@ function AboutPage() {
         <div className="about-cards">
           <TerminalCard label={about.title}>
             <TerminalLine folder={about.prompt} command={about.aboutCommand} />
-            <p className="terminal__text">
-              <span className="terminal__prompt">{about.aboutFolder} $</span>{' '}
-              {about.intro.map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : <IntroLink key={i} link={part} />))}
-            </p>
+            {about.intro.map((paragraph, p) => (
+              <p key={p} className="terminal__text">
+                {p === 0 && (
+                  <>
+                    <span className="terminal__prompt">{about.aboutFolder} $</span>{' '}
+                  </>
+                )}
+                {paragraph.map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : <IntroLink key={i} link={part} />))}
+              </p>
+            ))}
           </TerminalCard>
 
           <TerminalCard label={about.skills.label}>
@@ -83,7 +103,7 @@ function AboutPage() {
 
         <aside className="about-photos" aria-label={site.ui.photosLabel}>
           <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
-          <PhotoGallery photos={about.photos} label={about.photosLabel} size="stack" />
+          <PhotoGallery photos={about.photos} label={about.photosLabel} size="collage" />
         </aside>
       </div>
     </>

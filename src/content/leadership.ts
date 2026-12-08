@@ -12,7 +12,8 @@ export const leadership: Entry[] = [
     dates: 'July 2026 to present',
     tags: [],
     bullets: ['Founded a 1-on-1 youth mentorship program, mentoring **5 boys** across **100+ sessions**, with excellent parent testimonials.'],
-    logo: '/media/leadership/a-clear-path-1.webp',
+    logo: '/media/leadership/a-clear-path-founder.webp',
+    logoFill: true,
     topics: {
       title: 'What we cover',
       items: [
@@ -44,8 +45,7 @@ export const leadership: Entry[] = [
       'Creating motivational videos on self-improvement, discipline and health.',
       'Reached **43,000+ views** and **300+ positive comments**.',
     ],
-    logo: '/media/leadership/hakeem-productions-logo.webp',
-    logoFill: true,
+    logo: '/media/leadership/youtube-logo.webp',
     feature: {
       kind: 'video',
       href: 'https://www.youtube.com/watch?v=wWQGASe8gv8',

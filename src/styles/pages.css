@@ -682,12 +682,12 @@ a.entry-card__company:focus-visible .icon {
   gap: 28px;
 }
 
-/* A wide card: media on the left, text on the right. */
+/* A wide card: text on the left, media on the right (like Leadership). */
 .project-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 32px;
-  align-items: start;
+  align-items: center;
   padding: 22px;
 }
 
@@ -705,7 +705,7 @@ a.entry-card__company:focus-visible .icon {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 6px 10px 6px 0;
+  padding: 6px 0 6px 10px;
 }
 
 .project-card__name {
@@ -785,6 +785,7 @@ a.entry-card__company:focus-visible .icon {
 }
 
 .play-button:hover,
+.project-video--link:hover .play-button,
 .entry-card__feature:hover .play-button {
   transform: translate(-50%, -50%) scale(1.06);
 }
@@ -811,13 +812,18 @@ a.entry-card__company:focus-visible .icon {
   height: 28px;
 }
 
-/* A YouTube thumbnail fills the preview; once playing, the embed does. */
+/* A YouTube thumbnail fills the preview and links to the video. */
 .project-video__thumb {
   object-fit: cover;
 }
 
-iframe.project-video__media {
-  border: 0;
+.project-video--link {
+  display: block;
+}
+
+.project-video--link:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
 }
 
 /* --- Entry links (Testimonials, Featured video) ------------------------------ */
@@ -939,7 +945,7 @@ iframe.project-video__media {
 /* Medium, strip and stack: thumbnails fill their grid cell, cropped, so each photo invites a click. */
 .gallery--medium,
 .gallery--strip,
-.gallery--stack {
+.gallery--collage {
   display: grid;
   gap: 12px;
 }
@@ -953,22 +959,35 @@ iframe.project-video__media {
   grid-auto-columns: minmax(0, 1fr);
 }
 
-.gallery--stack {
-  gap: 20px;
-}
-
 .gallery--medium .gallery__thumb,
-.gallery--strip .gallery__thumb,
-.gallery--stack .gallery__thumb {
+.gallery--strip .gallery__thumb {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
 }
 
-.gallery--stack .gallery__thumb {
-  border-radius: 24px;
+/* Collage: square photos packed edge to edge in 2 columns, as one block with rounded outer corners. */
+.gallery--collage {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
   border: 6px solid var(--card);
+  border-radius: 24px;
+  background: var(--card);
   box-shadow: 0 12px 30px var(--shadow);
+}
+
+.gallery--collage .gallery__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+.gallery--collage .gallery__thumb:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: -3px;
 }
 
 .gallery__thumb img {
@@ -1105,6 +1124,11 @@ iframe.project-video__media {
   background: linear-gradient(90deg, var(--link-woba), var(--terminal-command), var(--link-fullscript), var(--company-link), #c4a3ff) no-repeat left
     bottom / 100% 3px;
   padding-bottom: 3px;
+}
+
+/* The logo and the first word of the name stay on one line. */
+.about-link__lead {
+  white-space: nowrap;
 }
 
 .about-link__logo {
