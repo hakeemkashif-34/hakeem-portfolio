@@ -89,15 +89,13 @@ export const ISLAND_MOTION = {
   hoverLift: 8,
   hoverScale: 1.05,
   hoverDuration: 0.35,
-  /** Seconds between falling pebbles (random in this range). */
-  pebbleEvery: [3, 5],
 } as const
 
 // ---------------------------------------------------------------------------
 // Background
 // ---------------------------------------------------------------------------
 
-/** Memory shelves along the horizon. Rows and ball spacing are a fixed grid so twinkles line up with balls. */
+/** Memory shelves along the horizon. Rows and ball spacing are a fixed grid. */
 export const SHELVES = {
   base: HORIZON_Y + 12,
   rowHeight: 12,

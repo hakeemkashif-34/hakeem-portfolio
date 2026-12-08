@@ -117,6 +117,18 @@
   justify-self: center;
 }
 
+/* Contact, on the right. position: relative so the peeking figure can sit behind its left edge. */
+.top-bar__contact {
+  position: relative;
+  justify-self: end;
+}
+
+/* The "Get in touch" look (global.css), a little smaller to fit the bar. */
+.get-in-touch__link.get-in-touch__link--bar {
+  padding: 0.4em 1.15em;
+  font-size: 1rem;
+}
+
 .main-nav {
   list-style: none;
   padding: 0;
@@ -405,6 +417,11 @@
   height: 60px;
   border-radius: 16px;
   font-size: 1.7rem;
+}
+
+/* A real logo fills the tile, whole and unstretched, on its own background (no recolouring). */
+img.placeholder-image--logo {
+  object-fit: contain;
 }
 
 .placeholder-image--preview {
@@ -1195,8 +1212,18 @@ a.entry-card__company:hover {
 
 @media (max-width: 640px) {
   .top-bar__inner {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
     padding: 10px 14px;
+  }
+
+  .top-bar__brand {
+    font-size: 0.85rem;
+  }
+
+  .get-in-touch__link.get-in-touch__link--bar {
+    padding: 0.35em 0.9em;
+    font-size: 0.9rem;
   }
 
   .top-bar__nav {
@@ -1240,5 +1267,21 @@ a.entry-card__company:hover {
   .button--primary:hover:not(:disabled) {
     transform: none;
     transition: background-color 0.2s ease;
+  }
+}
+
+/* Phones: the menu button shows only its icon; the label stays for screen readers. */
+@media (max-width: 480px) {
+  .mobile-menu__button {
+    padding: 0.5em 0.7em;
+  }
+
+  .mobile-menu__button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

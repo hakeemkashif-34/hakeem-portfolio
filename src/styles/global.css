@@ -13,7 +13,7 @@ body,
 
 /* Deep purple behind everything (page overscroll), the same as the top of the page background. */
 html {
-  background: #16123a;
+  background: #1b1644;
 }
 
 body {
@@ -74,10 +74,6 @@ body:has(.app--scene) {
   pointer-events: none;
 }
 
-.cloud-sprite {
-  will-change: transform;
-}
-
 /* Hidden tab: stop CSS animations too (GSAP is paused in usePauseWhenHidden). */
 .scene-root.is-paused,
 .scene-root.is-paused * {
@@ -90,7 +86,7 @@ body:has(.app--scene) {
 
 .intro-text {
   position: absolute;
-  top: 3.5vh;
+  top: 2.2vh;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -114,7 +110,6 @@ body:has(.app--scene) {
     text-shadow 1s ease;
 }
 
-/* "Hakeem": bold, a touch larger, filled with the island colours, with a soft glow. */
 /* "Hakeem's" only changes font (set inline by IntroText); it keeps the title's colour. */
 .intro-title__name {
   letter-spacing: 0;
@@ -162,31 +157,27 @@ body:has(.app--scene) {
 }
 
 .intro-prompt {
-  display: inline-block;
-  margin: 0.45em 0 0;
-  padding: 0.2em 0.9em 0.25em;
-  border-radius: 999px;
+  margin: 0.3em 0 0;
   white-space: nowrap;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-size: max(16px, min(clamp(19px, 1.95vw, 34px), calc(var(--title-max, 3.4rem) * 0.6)));
   font-weight: 600;
+  /* Plain text with a soft light glow, so it reads on the sky (unlike the labels, it has no pill). */
   color: var(--prompt-text);
-  /* Dark purple pill, so clouds or shelves behind never get in the way. */
-  background: var(--prompt-backing);
-  box-shadow: 0 0 18px 10px var(--prompt-backing);
+  text-shadow:
+    0 0 14px var(--prompt-glow),
+    0 1px 2px var(--prompt-glow);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
 
-/* "memory" stands out: bold, warm and glowing, with a soft underline. */
+/* "memory" stands out: bold and warm, with a golden glow. No underline. */
 .intro-prompt__memory {
   font-weight: 700;
   color: var(--memory-text);
-  text-shadow: 0 0 10px var(--memory-glow);
-  text-decoration: underline;
-  text-decoration-color: var(--memory-glow);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.2em;
+  text-shadow:
+    0 0 12px var(--memory-glow),
+    0 1px 2px var(--prompt-glow);
 }
 
 .intro-prompt--shown {
@@ -311,15 +302,9 @@ body:has(.app--scene) {
   opacity: 0.3;
 }
 
-.island-glow,
-.twinkle-light,
-.island-twinkles {
+.island-glow {
   position: absolute;
   pointer-events: none;
-}
-
-.island-twinkles {
-  inset: 0;
 }
 
 /* Moving pieces over the art (src/scene/islands/idle). Each is its own small layer. */
@@ -374,12 +359,6 @@ body:has(.app--scene) {
   opacity: 1;
 }
 
-.twinkle-light {
-  border-radius: 50%;
-  opacity: 0;
-  will-change: opacity;
-}
-
 /* Lines: a rotated strip from the platform to each tip. Following the island is a transform. */
 .island-line {
   position: absolute;
@@ -403,7 +382,8 @@ body:has(.app--scene) {
   top: calc(var(--s) * -8px);
   height: calc(var(--s) * 16px);
   background: linear-gradient(transparent, var(--line-glow-faint) 20%, var(--line-glow-soft) 40%, var(--line-glow-soft) 60%, var(--line-glow-faint) 80%, transparent);
-  will-change: opacity;
+  /* Steady: the lines no longer pulse. */
+  opacity: 0.75;
 }
 
 .island-line__core {
@@ -444,20 +424,8 @@ body:has(.app--scene) {
   height: 0;
 }
 
-.falling-pebble {
-  position: absolute;
-  left: calc(var(--s) * -4px);
-  top: calc(var(--s) * -4px);
-  width: calc(var(--s) * 8px);
-  height: calc(var(--s) * 8px);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-/* Shelf lights: tiny layers that only fade. */
-.shelf-glow,
-.shelf-twinkle {
+/* Shelf glow: a tiny layer that only fades, while its island is hovered. */
+.shelf-glow {
   position: absolute;
   pointer-events: none;
   opacity: 0;
@@ -470,12 +438,6 @@ body:has(.app--scene) {
 
 .shelf-glow.is-hovered {
   opacity: 1;
-}
-
-.shelf-twinkle {
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 45%, transparent);
-  will-change: opacity;
 }
 
 /* ---------------------------------------------------------------------------
@@ -670,8 +632,10 @@ body:has(.app--scene) {
 
 .get-in-touch {
   position: fixed;
-  right: clamp(14px, 2.5vw, 36px);
-  top: clamp(14px, 3vh, 32px);
+  right: clamp(10px, 1.5vw, 24px);
+  /* Its vertical centre lines up with the title's (GetInTouchButton sets --title-centre). */
+  top: var(--title-centre, clamp(14px, 3vh, 32px));
+  translate: 0 -50%;
   z-index: 5;
   opacity: 0;
   visibility: hidden;

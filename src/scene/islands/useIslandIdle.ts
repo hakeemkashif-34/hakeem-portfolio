@@ -241,23 +241,58 @@ function aboutAnimation(find: Find, s: number): IslandAnimation | null {
   }
 }
 
-/** Leadership: the megaphone's sound lines: line 1 appears, then line 2, then both fade out, and again. */
-function leadershipAnimation(find: Find): IslandAnimation | null {
+/** One sound-line round, in seconds (line 1, line 2, both fade), and the time from one round to the next. */
+const SOUND_ROUND = 0.15 + 0.35 + 0.15 + 0.45 + 0.25
+const SOUND_PERIOD = 1.7
+
+/**
+ * Leadership, on hover: the megaphone's sound lines (line 1, then line 2, then both fade out, every 1.7 s),
+ * the student waves the raised hand, and a mouse pointer moves to the video screen and clicks play.
+ * One loop is 2 sound rounds (3.4 s), so the sound lines keep their rhythm.
+ */
+function leadershipAnimation(find: Find, s: number): IslandAnimation | null {
   const [inner, outer] = find('sound-line')
+  const [arm] = find('student-arm')
+  const [cursor] = find('cursor')
+  const [pulse] = find('click-pulse')
   if (!inner || !outer) return null
-  const round = (speed = 1) =>
+  const sound = (speed = 1) =>
     gsap
       .timeline()
       .to(inner, { opacity: 1, duration: 0.15 })
       .to(outer, { opacity: 1, duration: 0.15 }, '+=0.35')
       .to([inner, outer], { opacity: 0, duration: 0.25 }, '+=0.45')
       .timeScale(speed)
+  // The hand swings out and back a few times from the shoulder.
+  const wave = () => gsap.to(arm, { keyframes: { rotation: [0, 22, -4, 22, -4, 0] }, duration: 1.2, ease: 'sine.inOut' })
+  // The pointer starts below and to the left of the play button (island units).
+  const from = { x: -24 * s, y: 22 * s }
+  const click = () =>
+    gsap
+      .timeline()
+      .to(cursor, { opacity: 1, duration: 0.2 })
+      .to(cursor, { x: 0, y: 0, duration: 0.9, ease: 'power2.inOut' }, '<')
+      .to(cursor, { scale: 0.8, duration: 0.08, ease: 'power1.in' }, '+=0.1')
+      .to(cursor, { scale: 1, duration: 0.12, ease: 'power1.out' })
+      .fromTo(pulse, { opacity: 0.9, scale: 0.5 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: 'power1.out', immediateRender: false }, '<')
+      .to(cursor, { opacity: 0, duration: 0.25 }, '+=0.7')
   return {
-    gap: 0.35,
-    build: () => round(),
-    // One quicker round, about 1 s.
-    intro: () => round(1.35),
-    settle: () => gsap.to([inner, outer], { opacity: 0, duration: 0.15, overwrite: true }),
+    gap: SOUND_PERIOD - SOUND_ROUND,
+    build: () => {
+      const tl = gsap.timeline().add(sound(), 0).add(sound(), SOUND_PERIOD)
+      if (arm) tl.add(wave(), 0.1).add(wave(), SOUND_PERIOD + 0.1)
+      // Start hidden on every loop, so nothing from the last click shows early.
+      if (cursor && pulse) tl.set(cursor, { ...from, opacity: 0, scale: 1 }, 0).set(pulse, { opacity: 0, scale: 0.5 }, 0).add(click(), 0.2)
+      return tl
+    },
+    // On waking: one quicker sound round, about 1 s.
+    intro: () => sound(1.35),
+    settle: () => {
+      gsap.to([inner, outer], { opacity: 0, duration: 0.15, overwrite: true })
+      if (arm) gsap.to(arm, { rotation: 0, duration: SETTLE, ease: 'power2.out', overwrite: true })
+      if (cursor) gsap.to(cursor, { opacity: 0, duration: 0.15, overwrite: true })
+      if (pulse) gsap.to(pulse, { opacity: 0, duration: 0.15, overwrite: true })
+    },
   }
 }
 

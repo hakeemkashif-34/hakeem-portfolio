@@ -51,7 +51,7 @@ const BLOCK_EMS = 2.6
  */
 function maxTitleSize(transform: SceneTransform) {
   const labelTop = viewBoxToScreen({ x: VIEW_WIDTH / 2, y: LABEL_Y - LABEL_ROOM }, transform).y
-  const top = window.innerHeight * 0.035
+  const top = window.innerHeight * 0.022
   return Math.max(16, (labelTop - top - 10) / BLOCK_EMS)
 }
 

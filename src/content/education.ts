@@ -3,13 +3,14 @@ import type { Certification, School } from './types'
 export const educationPage = {
   title: 'Education',
   courseworkTitle: 'Key Coursework',
-  certificationsTitle: 'Courses and Certifications',
+  certificationsTitle: 'Certifications',
 }
 
 export const schools: School[] = [
   {
     id: 'carleton',
     name: 'Carleton University',
+    logo: '/media/carleton-logo.png',
     degree: 'Bachelor of Computer Science Honours',
     stream: 'AI and Machine Learning stream',
     dates: 'August 2025 to April 2029 (expected)',

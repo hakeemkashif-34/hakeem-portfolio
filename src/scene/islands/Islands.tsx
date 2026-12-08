@@ -22,7 +22,7 @@ const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
 
 /**
  * One island as its own small layer. The wrapper is what bobs, lifts and scales (a cheap CSS transform).
- * Inside, back to front: hover glow, the art, twinkle lights (added by useIslandMotion),
+ * Inside, back to front: hover glow, the art,
  * a dark shade in the island's exact shape (fades in to dim it), the moving pieces (idle/, run by useIslandIdle,
  * dimmed with a matching brightness).
  */
@@ -55,7 +55,6 @@ function IslandSprite({ island, transform }: { island: IslandSpec; transform: Sc
           <Art island={island} />
         </g>
       </svg>
-      <div className="island-twinkles" data-island-twinkles={island.id} />
       <svg className="island-shade" viewBox={viewBox} aria-hidden="true" focusable="false">
         <mask id={`${artId}-mask`} style={{ maskType: 'alpha' }}>
           <use href={`#${artId}`} />

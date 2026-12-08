@@ -98,7 +98,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
         <rect x={15} y={-26} width={16} height={12} rx="1.5" fill={c.codeMint} />
         <rect x={15} y={-26} width={16} height={3} fill={c.projectsLight} />
         <rect x={6} y={-12} width={34} height={3} rx="1" fill={c.metal} />
-        <circle className="island-blink" cx={38} cy={-4} r="1.6" fill={c.codeMint} />
+        <circle cx={38} cy={-4} r="1.6" fill={c.codeMint} />
         <rect x={6} y={-6} width={22} height={3} rx="1.5" fill={c.screenGlow} opacity="0.7" />
         {/* Filament spool on top */}
         <circle cx={23} cy={-68} r="8" fill={c.codePink} />
@@ -140,7 +140,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
         <rect x={-6} y={-38} width={10} height={5} rx="1.5" fill={c.screen} />
         <circle cx={1} cy={-25.5} r={6} fill={c.metalLight} />
         <circle cx={1} cy={-25.5} r={3.4} fill={c.codeBlue} />
-        <circle className="island-blink" cx={-9} cy={-30} r={1.6} fill={c.signalRed} />
+        <circle cx={-9} cy={-30} r={1.6} fill={c.signalRed} />
       </g>
 
       {/* Loose blocks at the front */}

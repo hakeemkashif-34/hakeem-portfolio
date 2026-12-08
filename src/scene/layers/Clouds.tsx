@@ -10,7 +10,7 @@ const CLOUDS = [
   { x: 402, y: 206, scale: 0.42 },
 ]
 
-/** Each cloud is its own small layer, so drifting (useAmbientMotion) never redraws the sky. */
+/** The clouds stay still: after the intro, only the islands move. */
 function Clouds({ transform }: { transform: SceneTransform }) {
   return (
     <>

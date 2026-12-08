@@ -27,7 +27,7 @@ const FLOWERS = [
 
 const FENCE_XS = [-128, -120, -112, -104, -96, -88]
 
-/** Warm orange and gold island: house with a star pole, swing tree, kite, basketball hoop, mailbox, fence, picnic camera, garden and path. */
+/** Warm orange and gold island: house with a star pole, swing tree, basketball hoop, mailbox, fence, picnic camera, garden and path. */
 function AboutIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={37}>
@@ -35,18 +35,10 @@ function AboutIsland({ island }: { island: IslandSpec }) {
       <SmallTree x={-132} y={-8} size={40} kind="pine" />
       <SmallTree x={134} y={-6} size={42} kind="pine" />
 
-      {/* Kite */}
-      <g>
-        <path d="M118,-104 Q104,-60 94,-34" fill="none" stroke={c.metal} strokeWidth="0.9" />
-        <path d="M118,-124 L130,-108 L118,-96 L106,-108 Z" fill={c.codeBlue} />
-        <path d="M118,-124 L118,-96 M106,-108 L130,-108" stroke={c.cream} strokeWidth="1" />
-        <path d="M118,-96 q-4,6 0,10 q4,4 0,10" fill="none" stroke={c.signalRed} strokeWidth="1.4" />
-      </g>
-
       {/* Star on a tall pole */}
       <g>
         <rect x={-82} y={-108} width={4} height={96} rx="1.5" fill={c.metal} />
-        <circle className="island-twinkle" cx={-80} cy={-118} r={22} fill="url(#bulb-glow)" />
+        <circle cx={-80} cy={-118} r={22} fill="url(#bulb-glow)" />
         <path d={STAR} transform="translate(-80 -118)" fill={c.gold} stroke={c.goldDeep} strokeWidth="1.5" strokeLinejoin="round" />
       </g>
 

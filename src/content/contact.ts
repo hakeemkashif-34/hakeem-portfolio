@@ -2,7 +2,8 @@ import type { ContactLink } from './types'
 
 export const contact = {
   title: 'Get in Touch',
-  intro: "Feel free to reach out through any of the links below or send me a message. I'm always happy to connect.",
+  // The last sentence uses non-breaking spaces (\u00a0), so "I'm always happy to connect." stays on one line.
+  intro: "Feel free to reach out through any of the links below or send me a message. I'm\u00a0always\u00a0happy\u00a0to\u00a0connect.",
   status: {
     label: 'Status',
     text: 'Looking for late 2026 or anytime 2027 internship opportunities (open to any term).',

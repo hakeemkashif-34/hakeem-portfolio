@@ -2,10 +2,9 @@ import type { CSSProperties } from 'react'
 import { NavLink } from 'react-router'
 import { site } from '../../content/site'
 import { accentVars } from '../../styles/theme'
-import PeekingFigure from '../PeekingFigure'
 
-/** The pill nav. The current page is filled with its island's colour. With `peek`, a small figure peeks out beside Contact. */
-function MainNav({ className = '', onNavigate, peek = false }: { className?: string; onNavigate?: () => void; peek?: boolean }) {
+/** The pill nav. The current page is marked with its island's colour. Contact is a separate button (ContactButton). */
+function MainNav({ className = '', onNavigate }: { className?: string; onNavigate?: () => void }) {
   return (
     <ul className={`main-nav ${className}`.trim()}>
       {site.nav.map((item) => (
@@ -19,7 +18,6 @@ function MainNav({ className = '', onNavigate, peek = false }: { className?: str
           >
             {item.label}
           </NavLink>
-          {peek && item.path === '/contact' && <PeekingFigure side="right" size={30} />}
         </li>
       ))}
     </ul>

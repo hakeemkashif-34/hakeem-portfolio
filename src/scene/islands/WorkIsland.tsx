@@ -17,7 +17,7 @@ function Monitor({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** A server cabinet with blinking status lights. */
+/** A server cabinet with status lights. */
 function ServerRack({ x, base, height }: Rack) {
   return (
     <g>
@@ -26,7 +26,7 @@ function ServerRack({ x, base, height }: Rack) {
       {rackLeds({ x, base, height }).map(({ x: lx, y: ly, u }) => (
         <g key={u}>
           <rect x={x + 3} y={ly - 3.5} width={18} height={7} rx="1" fill={c.screenNight} />
-          <circle className={u % 2 ? 'island-blink' : undefined} cx={lx} cy={ly} r="1.4" fill={u % 3 === 1 ? c.codeGold : c.codeMint} />
+          <circle cx={lx} cy={ly} r="1.4" fill={u % 3 === 1 ? c.codeGold : c.codeMint} />
           <rect x={x + 10} y={ly - 1} width={9} height={2} rx="1" fill={c.workLight} opacity="0.55" />
         </g>
       ))}
@@ -34,7 +34,7 @@ function ServerRack({ x, base, height }: Rack) {
   )
 }
 
-/** A glass office tower with a shaded side, rows of windows (some flicker, idle/WorkIdle.tsx) and a blinking antenna. */
+/** A glass office tower with a shaded side, and rows of windows (some switch on and off, idle/WorkIdle.tsx). */
 function GlassTower({ x, base, width, height }: Tower) {
   const top = base - height
   return (
@@ -46,8 +46,6 @@ function GlassTower({ x, base, width, height }: Tower) {
         const w = towerWindow({ x, base, width, height }, i)
         return <rect key={i} x={w.x} y={w.y} width={w.width} height={w.height} rx="0.6" fill={w.lit ? c.windowLit : c.windowDark} />
       })}
-      <line x1={x + width / 2} y1={top} x2={x + width / 2} y2={top - 16} stroke={c.metal} strokeWidth="2.4" />
-      <circle className="island-blink" cx={x + width / 2} cy={top - 18} r="3.4" fill={c.signalRed} />
     </g>
   )
 }

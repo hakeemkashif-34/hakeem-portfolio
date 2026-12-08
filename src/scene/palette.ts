@@ -153,9 +153,9 @@ export const palette = {
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Prompt under the title
-  promptBacking: 'rgba(46, 42, 94, 0.9)',
-  promptText: '#f3f0ff',
-  memoryText: '#ffc861',
+  promptText: '#2b2350',
+  promptGlow: 'rgba(255, 255, 255, 0.75)',
+  memoryText: '#8a320a',
   memoryGlow: 'rgba(255, 196, 92, 0.85)',
 
   // Title
@@ -174,12 +174,12 @@ export const palette = {
   /** Dark text on a solid island colour (buttons, badges, the active tab). */
   pageOnAccent: '#1c1538',
   /** Page background: a deep purple sky, a soft glow at the bottom, faint clouds. */
-  pageBgTop: '#16123a',
-  pageBgMid: '#1d1745',
-  pageBgBottom: '#271d52',
+  pageBgTop: '#1b1644',
+  pageBgMid: '#221b50',
+  pageBgBottom: '#2b215b',
   pageGlow: '#46306e',
-  pageCloud: '#2b2660',
-  pageCloudShade: '#241f55',
+  pageCloud: '#312b69',
+  pageCloudShade: '#2a245f',
   /** The top-left name tag: teal brackets, light name. */
   tagBracket: '#5fd8c8',
   tagName: '#f3f0ff',

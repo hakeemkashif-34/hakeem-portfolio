@@ -121,7 +121,7 @@ function IslandBase({ id, width, depth, seed, children }: IslandBaseProps) {
       <g className="island-bulbs">
         <path d={`M${f(-rx - 2)},6 A${f(rx + 2)},${f(ry + 5)} 0 0 0 ${f(rx + 2)},6`} fill="none" stroke={c.wire} strokeWidth="1" opacity="0.7" />
         {bulbs.map((b, i) => (
-          <g key={i} className={i % 3 === 1 ? 'island-twinkle' : undefined}>
+          <g key={i}>
             <circle cx={b.x} cy={b.y} r="5.5" fill="url(#bulb-glow)" />
             <circle cx={b.x} cy={b.y} r="2.1" fill={b.fill} />
           </g>

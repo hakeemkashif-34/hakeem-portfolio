@@ -17,10 +17,12 @@ export const site = {
     { label: 'About Me', path: '/about', accent: 'about' },
     { label: 'Leadership', path: '/leadership', accent: 'leadership' },
     { label: 'Education', path: '/education', accent: 'education' },
-    { label: 'Contact', path: '/contact', accent: 'contact' },
   ] satisfies { label: string; path: string; accent: Accent }[],
 
-  /** PDFs live in public/docs/. A button stays disabled until its file is there. */
+  /** The Contact page has its own button on the right of the top bar, not a spot in the nav. */
+  contact: { label: 'Contact', path: '/contact' },
+
+  /** PDFs live in public/docs/. A button is hidden until its file is there. */
   documents: {
     resume: '/docs/resume.pdf',
     transcript: '/docs/transcript.pdf',

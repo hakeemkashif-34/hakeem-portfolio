@@ -4,7 +4,7 @@ import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
 import Bush from './Bush'
 import Figure from './Figure'
-import { MEGAPHONE, SOUND_LINES } from './idleSpots'
+import { MEGAPHONE, PLAY_BUTTON, SOUND_LINES, STUDENT, VIDEO_SCREEN } from './idleSpots'
 
 const ARCH_BULBS = Array.from({ length: 11 }, (_, i) => {
   const a = Math.PI + (Math.PI * i) / 10
@@ -45,7 +45,7 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         <path d="M-58,-8 V-66 A58,58 0 0 1 58,-66 V-8 H46 V-66 A46,46 0 0 0 -46,-66 V-8 Z" fill={c.leadershipMain} />
         <path d="M-58,-66 A58,58 0 0 1 58,-66" fill="none" stroke={c.leadershipLight} strokeWidth="2" opacity="0.8" />
         {ARCH_BULBS.map((b, i) => (
-          <circle key={i} className={i % 2 ? 'island-twinkle' : undefined} cx={b.x} cy={b.y + 2} r="2" fill={c.bulbWarm} />
+          <circle key={i} cx={b.x} cy={b.y + 2} r="2" fill={c.bulbWarm} />
         ))}
         <rect x={-46} y={-14} width={92} height={6} fill={c.leadershipDark} />
         {/* Spotlights on top, with soft beams */}
@@ -68,15 +68,15 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         ))}
         <rect x={-38} y={-62} width={14} height={2.2} rx="1" fill={c.workMain} opacity="0.8" />
         <Figure x={20} y={-8} fill={c.goldDeep} pose="point" size={1.2} />
-        <Figure x={40} y={-8} fill={c.workMain} pose="ask" size={0.95} />
+        <Figure x={STUDENT.x} y={STUDENT.y} fill={c.workMain} pose="ask" size={STUDENT.size} />
       </g>
 
-      {/* Screen on a stand with a play button */}
-      <g transform="translate(98 -8)">
+      {/* Screen on a stand with a play button (a cursor clicks it on hover, idle/LeadershipIdle.tsx) */}
+      <g transform={`translate(${VIDEO_SCREEN.x} ${VIDEO_SCREEN.y})`}>
         <path d="M-8,0 L0,-24 L8,0" fill="none" stroke={c.metal} strokeWidth="2.6" strokeLinecap="round" />
         <rect x={-24} y={-60} width={48} height={34} rx="4" fill={c.screen} />
         <rect x={-21} y={-57} width={42} height={28} rx="2" fill={c.screenSoft} />
-        <circle cx="0" cy="-43" r="10" fill="none" stroke={c.cream} strokeWidth="2" />
+        <circle cx={PLAY_BUTTON.x} cy={PLAY_BUTTON.y} r={PLAY_BUTTON.r} fill="none" stroke={c.cream} strokeWidth="2" />
         <path d="M-3,-48.5 L5,-43 L-3,-37.5 Z" fill={c.cream} />
       </g>
 
