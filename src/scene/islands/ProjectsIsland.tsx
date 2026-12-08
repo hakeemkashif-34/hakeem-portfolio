@@ -107,7 +107,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
 
       {/* Gear */}
       <g transform="translate(86 4)">
-        <g className="island-spin">
+        <g>
           <path d={GEAR} fill={c.projectsDark} />
           <circle r="6.5" fill={c.projectsLight} />
           <circle r="3" fill={c.projectsDark} />

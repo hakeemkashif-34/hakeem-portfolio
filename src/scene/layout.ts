@@ -47,19 +47,28 @@ export type IslandSpec = {
 
 /**
  * The 5 islands, left to right, in a gentle arc: About Me highest and largest in the centre.
- * Rims are at least 60 units apart, and the outer rims stay on screen at 1440x900 with full parallax.
+ * The 4 outer islands share one size; About Me is a little bigger. Rims are 50 units apart,
+ * the row is centred on 960, and the outer rims sit about 40 units in from the screen edges at 1440x900.
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 243, topY: 530, width: 252, depth: 112, labelY: 345 },
-  { id: 'projects', name: 'Projects', cx: 587, topY: 505, width: 295, depth: 130, labelY: 342 },
-  { id: 'about', name: 'About Me', cx: 960, topY: 482, width: 311, depth: 137, labelY: 314 },
-  { id: 'leadership', name: 'Leadership', cx: 1333, topY: 505, width: 295, depth: 130, labelY: 356 },
-  { id: 'education', name: 'Education', cx: 1677, topY: 530, width: 252, depth: 112, labelY: 374 },
+  { id: 'work', name: 'Work Experience', cx: 278, topY: 520, width: 276, depth: 122, labelY: 335 },
+  { id: 'projects', name: 'Projects', cx: 614, topY: 510, width: 276, depth: 122, labelY: 347 },
+  { id: 'about', name: 'About Me', cx: 960, topY: 494, width: 296, depth: 132, labelY: 326 },
+  { id: 'leadership', name: 'Leadership', cx: 1306, topY: 510, width: 276, depth: 122, labelY: 361 },
+  { id: 'education', name: 'Education', cx: 1642, topY: 520, width: 276, depth: 122, labelY: 364 },
 ]
 
 /** Objects on every island are drawn at this size, so they read clearly from a distance. */
 export const OBJECT_SCALE = 1.14
+
+/** Box (viewBox units) that holds an island's art, with room for its tallest objects and loose pebbles. */
+export const islandBox = (island: IslandSpec) => ({
+  x: island.cx - island.width / 2 - 45,
+  y: island.topY - 230,
+  w: island.width + 90,
+  h: island.depth + 270,
+})
 
 /** Bottom tip of the rock, where the island's line connects. */
 export const islandTip = (island: IslandSpec): Point => ({ x: island.cx, y: island.topY + island.depth })

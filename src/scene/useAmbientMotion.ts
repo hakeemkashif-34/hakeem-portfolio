@@ -1,18 +1,31 @@
 import { useEffect, type RefObject } from 'react'
 import gsap from 'gsap'
+import type { SceneTransform } from './viewport'
 
 /**
- * Background life: twinkling shelf balls, drifting mist and falling dust.
+ * Background life: drifting clouds, twinkling shelf balls and falling dust.
+ * Each moving thing is its own tiny layer and only its transform and opacity change, so nothing is redrawn.
  * Nothing runs when prefers-reduced-motion is on.
  */
-export function useAmbientMotion(root: RefObject<HTMLElement | null>) {
+export function useAmbientMotion(root: RefObject<HTMLElement | null>, transform: SceneTransform) {
   useEffect(() => {
     const el = root.current
     if (!el) return
+    const s = transform.scale
 
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      el.querySelectorAll<SVGElement>('.shelf-twinkle').forEach((ball) => {
+      el.querySelectorAll<HTMLElement>('.cloud-sprite').forEach((cloud, i) => {
+        const distance = (40 + ((i * 37) % 81)) * s // 40 to 120 units
+        const halfCycle = 20 + ((i * 13) % 26) // 20 to 45 s each way
+        gsap.fromTo(
+          cloud,
+          { x: -distance / 2 },
+          { x: distance / 2, duration: halfCycle, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -((i * 7) % halfCycle) },
+        )
+      })
+
+      el.querySelectorAll<HTMLElement>('.shelf-twinkle').forEach((ball) => {
         gsap.to(ball, {
           keyframes: { opacity: [0, 0.85, 0] },
           duration: gsap.utils.random(1.2, 2.4),
@@ -22,14 +35,15 @@ export function useAmbientMotion(root: RefObject<HTMLElement | null>) {
         })
       })
 
-      el.querySelectorAll<SVGElement>('.mist-band').forEach((band, i) => {
-        gsap.fromTo(band, { x: -70 }, { x: 70, duration: 26 + i * 7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -i * 9 })
-      })
-
-      el.querySelectorAll<SVGElement>('.dust-speck').forEach((speck) => {
+      el.querySelectorAll<HTMLElement>('.dust-speck').forEach((speck) => {
         const duration = gsap.utils.random(14, 22)
         gsap.to(speck, {
-          keyframes: { y: [0, 200, 420], x: [0, gsap.utils.random(-20, 20), gsap.utils.random(-30, 30)], opacity: [0, 0.7, 0], easeEach: 'none' },
+          keyframes: {
+            y: [0, 200 * s, 420 * s],
+            x: [0, gsap.utils.random(-20, 20) * s, gsap.utils.random(-30, 30) * s],
+            opacity: [0, 0.7, 0],
+            easeEach: 'none',
+          },
           duration,
           ease: 'none',
           repeat: -1,
@@ -39,5 +53,5 @@ export function useAmbientMotion(root: RefObject<HTMLElement | null>) {
     })
 
     return () => mm.revert()
-  }, [root])
+  }, [root, transform])
 }

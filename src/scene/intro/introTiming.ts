@@ -4,9 +4,9 @@ export const INTRO_TIMING = {
   /** Dark scene holds before the first light leaves the platform. */
   hold: 1.0,
   /** One light's trip from the platform to an island's tip. */
-  trip: 0.8,
+  trip: 1.5,
   /** Gap between one light starting and the next. Trips overlap. */
-  stagger: 0.4,
+  stagger: 0.6,
   /** How long an island takes to go from grey to full colour. */
   wake: 0.6,
   /** Pause after the last island wakes before night turns to day. */
@@ -21,5 +21,5 @@ export const TYPING = {
   /** Delay before the first letter. */
   start: 0.3,
   /** Time per letter. */
-  letter: 0.075,
+  letter: 0.14,
 } as const

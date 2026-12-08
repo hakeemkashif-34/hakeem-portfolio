@@ -1,7 +1,7 @@
-import { palette as c } from '../palette'
 import { VIEW_WIDTH } from '../layout'
 import { seededRandom } from '../random'
 import Pillar, { type PillarSpec } from './Pillar'
+import { viewBoxToScreen, type SceneTransform } from '../viewport'
 
 /** Pillars far below, smaller, hazier and darker the deeper they are. */
 function buildPillars(seed: number, count: number, [minTop, maxTop]: [number, number], [minW, maxW]: [number, number]): PillarSpec[] {
@@ -25,10 +25,10 @@ const MIST = [
 /** Falling dust specks: start positions only, motion is added by useAmbientMotion. */
 const DUST = (() => {
   const rand = seededRandom(88)
-  return Array.from({ length: 30 }, () => ({ x: 300 + rand() * (VIEW_WIDTH - 600), y: 540 + rand() * 80, r: 0.8 + rand() * 1.2 }))
+  return Array.from({ length: 14 }, () => ({ x: 300 + rand() * (VIEW_WIDTH - 600), y: 540 + rand() * 80, r: 0.8 + rand() * 1.2 }))
 })()
 
-/** The deepest part of the canyon: far pillars and slow mist. Drawn behind the back pillars. */
+/** The deepest part of the canyon: far pillars and a still mist. Drawn behind the back pillars. */
 export function CanyonDepths() {
   return (
     <g id="layer-canyon-depths">
@@ -39,7 +39,7 @@ export function CanyonDepths() {
       </g>
       <g className="canyon-mist" fill="url(#mist-gradient)">
         {MIST.map((m) => (
-          <ellipse key={m.y} className="mist-band" cx={m.x} cy={m.y} rx={m.rx} ry="46" />
+          <ellipse key={m.y} cx={m.x} cy={m.y} rx={m.rx} ry="46" />
         ))}
       </g>
       <g opacity="0.45">
@@ -51,13 +51,15 @@ export function CanyonDepths() {
   )
 }
 
-/** Tiny dust specks that drift down into the canyon. */
-export function CanyonDust() {
+/** Tiny dust specks that drift down into the canyon. Each is its own tiny layer, moved by useAmbientMotion. */
+export function CanyonDust({ transform }: { transform: SceneTransform }) {
   return (
-    <g id="layer-canyon-dust">
-      {DUST.map((d, i) => (
-        <circle key={i} className="dust-speck" cx={d.x} cy={d.y} r={d.r} fill={c.dust} opacity="0" />
-      ))}
-    </g>
+    <>
+      {DUST.map((d, i) => {
+        const p = viewBoxToScreen(d, transform)
+        const size = Math.max(1.5, d.r * 2 * transform.scale)
+        return <div key={i} className="dust-speck" style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size }} />
+      })}
+    </>
   )
 }

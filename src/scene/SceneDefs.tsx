@@ -7,23 +7,6 @@ import { ShelfDefs } from './layers/MemoryShelves'
 function SceneDefs() {
   return (
     <defs>
-      <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2={HORIZON_Y} gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor={c.skyTop} />
-        <stop offset="0.6" stopColor={c.skyMid} />
-        <stop offset="1" stopColor={c.skyHorizon} />
-      </linearGradient>
-
-      {/* Opening sequence: night sky, and the dark veil over everything behind the islands. */}
-      <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2={HORIZON_Y} gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor={c.nightSkyTop} />
-        <stop offset="1" stopColor={c.nightSkyHorizon} />
-      </linearGradient>
-      <linearGradient id="night-veil" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={c.nightVeil} stopOpacity="0.6" />
-        <stop offset="0.38" stopColor={c.nightVeil} stopOpacity="0.68" />
-        <stop offset="0.55" stopColor={c.nightVeil} stopOpacity="0.85" />
-        <stop offset="1" stopColor={c.nightVeil} stopOpacity="0.95" />
-      </linearGradient>
 
       {/* Clouds are drawn in local units: top near -80, flat base at 0. */}
       <linearGradient id="cloud-gradient" x1="0" y1="-80" x2="0" y2="10" gradientUnits="userSpaceOnUse">

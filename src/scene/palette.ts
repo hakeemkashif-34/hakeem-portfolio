@@ -129,6 +129,9 @@ export const palette = {
   backpack: '#ff7a59',
   blanketRed: '#f26b6b',
 
+  // Dims an island (other islands on hover, and sleeping islands at night)
+  islandShade: '#1d1a33',
+
   // Hover effects
   sparkle: '#fff6d6',
 
@@ -142,6 +145,11 @@ export const palette = {
   nightVeil: '#070a22',
   nightTitle: '#f3f1ff',
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
+
+  // Prompt under the title
+  promptBacking: 'rgba(255, 255, 255, 0.6)',
+  memoryText: '#c2501b',
+  memoryGlow: 'rgba(255, 196, 92, 0.85)',
 
   // Title
   titleText: '#2b2350',

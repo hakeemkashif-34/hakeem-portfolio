@@ -1,22 +1,26 @@
-import { palette as c } from '../palette'
-import { ISLANDS, ISLAND_POINTS, MEMORY_BALL_START } from '../layout'
+import { ISLANDS, ISLAND_POINTS } from '../layout'
+import type { SceneTransform } from '../viewport'
+import { lineFromStart } from '../islands/lineGeometry'
 
-/** For each island, a bright line that draws itself up to the island and an orb that leads it. Hidden until the sequence runs. */
-function IntroCharge() {
+/** For each island, a bright beam that grows up to the island and an orb that leads it. Hidden until the sequence runs. */
+function IntroCharge({ transform }: { transform: SceneTransform }) {
   return (
-    <g className="intro-charge" strokeLinecap="round">
+    <>
       {ISLANDS.map(({ id }) => {
-        const { tip } = ISLAND_POINTS[id]
-        const ends = { x1: MEMORY_BALL_START.x, y1: MEMORY_BALL_START.y, x2: tip.x, y2: tip.y }
+        const line = lineFromStart(ISLAND_POINTS[id].tip, transform)
         return (
-          <g key={id}>
-            <line data-charge-line={id} {...ends} stroke={c.lineGlow} strokeWidth="12" strokeOpacity="0.35" opacity="0" />
-            <line data-charge-line={id} {...ends} stroke={c.lineCore} strokeWidth="3.5" opacity="0" />
-            <circle data-charge-orb={id} cx={MEMORY_BALL_START.x} cy={MEMORY_BALL_START.y} r="12" fill="url(#sparkle-glow)" opacity="0" />
-          </g>
+          <div
+            key={id}
+            className="charge"
+            data-charge={id}
+            style={{ left: line.x, top: line.y, width: line.length, transform: `rotate(${line.angle}rad)` }}
+          >
+            <div className="charge__beam" data-charge-line={id} />
+            <div className="charge__orb" data-charge-orb={id} />
+          </div>
         )
       })}
-    </g>
+    </>
   )
 }
 

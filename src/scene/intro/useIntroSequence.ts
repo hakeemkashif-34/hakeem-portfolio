@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import gsap from 'gsap'
-import { ISLANDS, ISLAND_POINTS, MEMORY_BALL_START, type IslandId } from '../layout'
+import { ISLANDS, type IslandId } from '../layout'
 import type { IntroGate } from './introGate'
 import { INTRO_TIMING as T } from './introTiming'
 import { markIntroPlayed } from './introSession'
@@ -34,13 +34,13 @@ export function useIntroSequence(
 
     const wakeIsland = (id: IslandId, flash: boolean) => {
       for (const node of [
-        q(`[data-island-group="${id}"]`),
+        q(`[data-island-wrap="${id}"]`),
         q(`[data-island-line-group="${id}"]`),
         q(`[data-island-anchor="${id}"]`),
       ]) {
         node?.classList.add('is-awake')
       }
-      const glow = q<SVGElement>(`[data-island-group="${id}"] .island-glow`)
+      const glow = q<HTMLElement>(`[data-island-wrap="${id}"] .island-glow`)
       if (flash && glow) {
         gsap.fromTo(glow, { opacity: 0 }, { keyframes: { opacity: [0, 1, 0] }, duration: T.wake * 1.6, clearProps: 'opacity' })
       }
@@ -61,23 +61,17 @@ export function useIntroSequence(
     const tl = gsap.timeline()
     ISLANDS.forEach(({ id }, i) => {
       const start = T.hold + i * T.stagger
-      const tip = ISLAND_POINTS[id].tip
-      const line = q<SVGLineElement>(`[data-charge-line="${id}"]`)
-      const orb = q<SVGCircleElement>(`[data-charge-orb="${id}"]`)
-      if (line) {
-        const length = Math.hypot(tip.x - MEMORY_BALL_START.x, tip.y - MEMORY_BALL_START.y)
-        tl.set(line, { attr: { 'stroke-dasharray': length, 'stroke-dashoffset': length }, opacity: 1 }, start)
-        tl.to(line, { attr: { 'stroke-dashoffset': 0 }, duration: T.trip, ease: 'power1.in' }, start)
-        tl.to(line, { opacity: 0, duration: 0.6 }, start + T.trip + 0.1)
+      const beam = q<HTMLElement>(`[data-charge-line="${id}"]`)
+      const orb = q<HTMLElement>(`[data-charge-orb="${id}"]`)
+      const length = q<HTMLElement>(`[data-charge="${id}"]`)?.offsetWidth ?? 0
+      // Both only move and fade (transform and opacity), so the beam never redraws.
+      if (beam) {
+        tl.fromTo(beam, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: T.trip, ease: 'power1.in', immediateRender: false }, start)
+        tl.to(beam, { opacity: 0, duration: 0.6 }, start + T.trip + 0.1)
       }
       if (orb) {
-        tl.fromTo(
-          orb,
-          { attr: { cx: MEMORY_BALL_START.x, cy: MEMORY_BALL_START.y, r: 12 }, opacity: 1 },
-          { attr: { cx: tip.x, cy: tip.y }, duration: T.trip, ease: 'power1.in' },
-          start,
-        )
-        tl.to(orb, { attr: { r: 30 }, opacity: 0, duration: 0.4 }, start + T.trip)
+        tl.fromTo(orb, { x: 0, scale: 1, opacity: 1 }, { x: length, duration: T.trip, ease: 'power1.in', immediateRender: false }, start)
+        tl.to(orb, { scale: 2.5, opacity: 0, duration: 0.4 }, start + T.trip)
       }
       tl.call(() => wakeIsland(id, true), [], start + T.trip)
     })
@@ -92,7 +86,7 @@ export function useIntroSequence(
       tl.kill()
       // Jump straight to the end with no transitions, then turn them back on.
       el.classList.add('intro-skip')
-      el.querySelectorAll<SVGElement>('[data-charge-line], [data-charge-orb]').forEach((n) => gsap.set(n, { opacity: 0 }))
+      el.querySelectorAll<HTMLElement>('[data-charge-line], [data-charge-orb]').forEach((n) => gsap.set(n, { opacity: 0 }))
       ISLANDS.forEach(({ id }) => wakeIsland(id, false))
       toDay()
       finish(true)

@@ -31,12 +31,22 @@ body {
   white-space: nowrap;
 }
 
-/* Scene container: the SVG and the HTML overlays share this box. */
+/* Scene container: every layer and the HTML overlays share this box. Its background is the sky. */
 .scene-root {
   position: fixed;
   inset: 0;
+  overflow: hidden;
 }
 
+/* A full-screen group that shifts with the mouse. Moving it is a compositor-only shift. */
+.parallax-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Still, full-screen art. Drawn once. */
 .scene {
   position: absolute;
   inset: 0;
@@ -45,12 +55,24 @@ body {
   height: 100%;
   overflow: visible;
   pointer-events: none;
+}
+
+/* A small SVG for one moving thing. */
+.sprite {
+  position: absolute;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cloud-sprite {
   will-change: transform;
 }
 
-/* In the island layer, only the islands themselves catch the pointer. */
-.scene--interactive .island {
-  pointer-events: visiblePainted;
+/* Hidden tab: stop CSS animations too (GSAP is paused in usePauseWhenHidden). */
+.scene-root.is-paused,
+.scene-root.is-paused * {
+  animation-play-state: paused !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -59,7 +81,7 @@ body {
 
 .intro-text {
   position: absolute;
-  top: 6vh;
+  top: 3.5vh;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -124,17 +146,31 @@ body {
 }
 
 .intro-prompt {
-  margin: 0.35em 0 0;
+  display: inline-block;
+  margin: 0.45em 0 0;
+  padding: 0.2em 0.9em 0.25em;
+  border-radius: 999px;
   white-space: nowrap;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-size: max(14px, min(clamp(15px, 1.45vw, 25px), calc(var(--title-max, 3.4rem) * 0.46)));
-  font-weight: 500;
+  font-size: max(16px, min(clamp(19px, 1.95vw, 34px), calc(var(--title-max, 3.4rem) * 0.6)));
+  font-weight: 600;
   color: var(--title-text);
-  text-shadow:
-    0 0 14px var(--title-glow),
-    0 1px 2px var(--title-glow);
+  /* Soft light backing, so clouds or shelves behind never get in the way. */
+  background: var(--prompt-backing);
+  box-shadow: 0 0 18px 10px var(--prompt-backing);
   opacity: 0;
   transition: opacity 0.8s ease;
+}
+
+/* "memory" stands out: bold, warm and glowing, with a soft underline. */
+.intro-prompt__memory {
+  font-weight: 700;
+  color: var(--memory-text);
+  text-shadow: 0 0 10px var(--memory-glow);
+  text-decoration: underline;
+  text-decoration-color: var(--memory-glow);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
 }
 
 .intro-prompt--shown {
@@ -145,11 +181,6 @@ body {
    Opening sequence: the scene starts at night and each island wakes in turn.
    Removing .is-night fades everything to day.
    --------------------------------------------------------------------------- */
-
-.night-layer {
-  opacity: 0;
-  transition: opacity 1s ease;
-}
 
 .scene-root.is-night .night-layer {
   opacity: 1;
@@ -162,16 +193,17 @@ body {
     0 0 6px var(--night-title-glow);
 }
 
-.scene-root.is-night .island {
-  transition: filter 0.6s ease;
+/* Sleeping islands are covered by their dark shade, not a CSS filter, so waking is just a fade. */
+.scene-root.is-night .island-shade {
+  transition: opacity 0.6s ease;
 }
 
-.scene-root.is-night .island:not(.is-awake) {
-  filter: grayscale(1) brightness(0.45);
+.scene-root.is-night .island-wrap:not(.is-awake) .island-shade {
+  opacity: 0.86;
 }
 
-.scene-root.is-night .island-line:not(.is-awake) line {
-  stroke-opacity: 0.12;
+.scene-root.is-night .island-line:not(.is-awake) {
+  opacity: 0.12;
 }
 
 .island-label-anchor {
@@ -185,8 +217,51 @@ body {
   visibility: hidden;
 }
 
-.intro-charge {
+/* Night sky and veil: plain CSS gradients that fade out when day comes. */
+.night-layer {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+  will-change: opacity;
+}
+
+.night-layer--veil {
+  inset: -60px;
+}
+
+/* The light that travels up each line in the opening sequence. */
+.charge {
+  position: absolute;
+  height: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.charge__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--s) * -7px);
+  height: calc(var(--s) * 14px);
+  border-radius: 999px;
+  background: linear-gradient(transparent, var(--line-glow-soft) 25%, var(--line-core) 44%, var(--line-core) 56%, var(--line-glow-soft) 75%, transparent);
+  transform-origin: 0 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.charge__orb {
+  position: absolute;
+  left: calc(var(--s) * -14px);
+  top: calc(var(--s) * -14px);
+  width: calc(var(--s) * 28px);
+  height: calc(var(--s) * 28px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 /* Skipping jumps straight to the end, with no fades. */
@@ -199,68 +274,186 @@ body {
    Islands and lines
    --------------------------------------------------------------------------- */
 
-.island {
+/* One island: a small layer that bobs, lifts and scales with a CSS transform. */
+.island-wrap {
+  position: absolute;
+  will-change: transform;
+}
+
+.island-art,
+.island-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Only the painted island catches the pointer. */
+.island-art .island {
   cursor: pointer;
-  transition: filter 0.35s ease;
+  pointer-events: visiblePainted;
+}
+
+/* A dark copy of the island's exact shape, faded in to dim it. Cheaper than a CSS filter. */
+.island-shade {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.scene-root.has-hover .island-wrap:not(.is-hovered) .island-shade {
+  opacity: 0.3;
 }
 
 .island-glow,
-.island-particles {
+.island-particle,
+.twinkle-light,
+.island-twinkles {
+  position: absolute;
   pointer-events: none;
+}
+
+.island-twinkles {
+  inset: 0;
 }
 
 .island-glow {
   opacity: 0;
   transition: opacity 0.35s ease;
+  will-change: opacity;
 }
 
-.island.is-hovered .island-glow {
+.island-wrap.is-hovered .island-glow {
   opacity: 1;
 }
 
-/* The other islands dim a little while one is hovered. */
-.scene-root.has-hover .island:not(.is-hovered) {
-  filter: brightness(0.72) saturate(0.85);
+.island-particle,
+.line-sparkle {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
-/* Lines fade with stroke-opacity on each line, not group opacity, which is slow to repaint. */
-.island-line line {
-  transition:
-    stroke-opacity 0.35s ease,
-    stroke-width 0.35s ease;
+.twinkle-light {
+  border-radius: 50%;
+  opacity: 0;
+  will-change: opacity;
 }
 
-.scene-root.has-hover .island-line:not(.is-hovered) > line,
-.scene-root.has-hover .island-line:not(.is-hovered) .island-line__glow line {
-  stroke-opacity: 0.4;
+/* Lines: a rotated strip from the platform to each tip. Following the island is a transform. */
+.island-line {
+  position: absolute;
+  height: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.35s ease;
 }
 
-.island-line__highlight line {
-  stroke-opacity: 0;
+.island-line__glow,
+.island-line__core,
+.island-line__highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+}
+
+.island-line__glow {
+  top: calc(var(--s) * -8px);
+  height: calc(var(--s) * 16px);
+  background: linear-gradient(transparent, var(--line-glow-faint) 20%, var(--line-glow-soft) 40%, var(--line-glow-soft) 60%, var(--line-glow-faint) 80%, transparent);
+  will-change: opacity;
+}
+
+.island-line__core {
+  top: max(-0.75px, calc(var(--s) * -1.1px));
+  height: max(1.5px, calc(var(--s) * 2.2px));
+  background: var(--line-core);
+  opacity: 0.9;
+  transition: transform 0.35s ease;
+}
+
+.island-line__highlight {
+  top: calc(var(--s) * -11px);
+  height: calc(var(--s) * 22px);
+  background: linear-gradient(transparent, var(--line-glow-soft) 25%, var(--line-core) 45%, var(--line-core) 55%, var(--line-glow-soft) 75%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.island-line.is-hovered .island-line__highlight {
+  opacity: 0.8;
 }
 
 .island-line.is-hovered .island-line__core {
-  stroke-width: 4;
+  transform: scaleY(1.8);
 }
 
-.island-line.is-hovered .island-line__highlight line {
-  stroke-opacity: 1;
+.scene-root.has-hover .island-line:not(.is-hovered) {
+  opacity: 0.4;
 }
 
-.line-sparkle,
+.line-sparkle {
+  position: absolute;
+  left: calc(var(--s) * -7px);
+  top: calc(var(--s) * -7px);
+  width: calc(var(--s) * 14px);
+  height: calc(var(--s) * 14px);
+}
+
+/* Zero-size marker at the far end of each line, used by the alignment checks. */
+.island-line__end {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
 .falling-pebble {
+  position: absolute;
+  left: calc(var(--s) * -4px);
+  top: calc(var(--s) * -4px);
+  width: calc(var(--s) * 8px);
+  height: calc(var(--s) * 8px);
+  opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-/* Shelf section behind the hovered island glows brighter. */
-.shelf-glow {
-  opacity: 0;
-  transition: opacity 0.4s ease;
+/* Shelf lights and canyon dust: tiny layers that only fade or move. */
+.shelf-glow,
+.shelf-twinkle,
+.dust-speck {
+  position: absolute;
   pointer-events: none;
+  opacity: 0;
+}
+
+.shelf-glow {
+  transition: opacity 0.4s ease;
+  will-change: opacity;
 }
 
 .shelf-glow.is-hovered {
   opacity: 1;
+}
+
+.shelf-twinkle {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 45%, transparent);
+  will-change: opacity;
+}
+
+.dust-speck {
+  border-radius: 50%;
+  background: var(--dust);
+  will-change: transform, opacity;
 }
 
 /* ---------------------------------------------------------------------------

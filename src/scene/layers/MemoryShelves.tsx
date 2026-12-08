@@ -1,16 +1,15 @@
 import { palette as c } from '../palette'
-import { ISLANDS, SHELF_SECTIONS, SHELVES, VIEW_WIDTH, type IslandId } from '../layout'
+import { ISLANDS, SHELF_SECTIONS, VIEW_WIDTH, type IslandId } from '../layout'
+import { BALL_R, FAR_TOWERS, NEAR_TOWERS, ROW, SHELF_TOP, SPACING, base, type Tower } from './shelfData'
 import { ISLAND_COLOURS } from '../islands/islandColours'
 import { seededRandom } from '../random'
 
-const { base, rowHeight: ROW, ballSpacing: SPACING } = SHELVES
 const TILE_COLS = 6
 const TILE_ROWS = 4
 const TILE_W = TILE_COLS * SPACING
 const TILE_H = TILE_ROWS * ROW
 /** Pattern origin, so shelf rows end exactly at the base. */
 const ORIGIN_Y = base % TILE_H
-const BALL_R = 4.3
 
 /** Every ball colour used on the shelves, for the gradients. */
 const BALL_COLOURS = Array.from(
@@ -30,44 +29,6 @@ function buildTile(id: IslandId, seed: number) {
     return { x: (i % TILE_COLS) * SPACING + SPACING / 2, y: Math.floor(i / TILE_COLS) * ROW + ROW / 2 - 0.5, colour }
   })
 }
-
-type Tower = { x: number; w: number; top: number; section: IslandId }
-
-const sectionAt = (x: number): IslandId => (SHELF_SECTIONS.find((s) => x >= s.left && x < s.right) ?? SHELF_SECTIONS[0]).id
-
-/** A row of towers across the horizon. Widths are whole ball columns and heights whole shelf rows. */
-function buildTowers(seed: number, [minTop, maxTop]: readonly [number, number], minCols: number, maxCols: number, startX: number): Tower[] {
-  const rand = seededRandom(seed)
-  const towers: Tower[] = []
-  let x = startX
-  while (x < VIEW_WIDTH + 60) {
-    const cols = minCols + Math.floor(rand() * (maxCols - minCols + 1))
-    const w = cols * SPACING
-    const rows = Math.round((base - (minTop + rand() * (maxTop - minTop))) / ROW)
-    // Snap to the ball grid so balls sit neatly inside each tower.
-    const snapped = Math.round(x / SPACING) * SPACING
-    towers.push({ x: snapped, w, top: base - rows * ROW, section: sectionAt(snapped + w / 2) })
-    x = snapped + w + 10 + Math.floor(rand() * 3) * SPACING
-  }
-  return towers
-}
-
-const FAR_TOWERS = buildTowers(5, SHELVES.farTop, 4, 7, -70)
-const NEAR_TOWERS = buildTowers(9, SHELVES.nearTop, 6, 10, -40)
-
-/** About 40 ball positions that twinkle, picked on the ball grid inside near towers. */
-function buildTwinkles() {
-  const rand = seededRandom(77)
-  return Array.from({ length: 40 }, () => {
-    const t = NEAR_TOWERS[Math.floor(rand() * NEAR_TOWERS.length)]
-    const col = 1 + Math.floor(rand() * (t.w / SPACING - 2))
-    const rows = (base - t.top) / ROW
-    const row = Math.floor(rand() * (rows - 1))
-    return { x: t.x + col * SPACING + SPACING / 2, y: t.top + row * ROW + ROW / 2 - 0.5 }
-  })
-}
-
-const TWINKLES = buildTwinkles()
 
 /** Pattern tiles and gradients for the shelves. Rendered inside the scene's <defs>. */
 export function ShelfDefs() {
@@ -118,12 +79,6 @@ export function ShelfDefs() {
         <stop offset="0.6" stopColor={c.shelfHaze} stopOpacity="0.08" />
         <stop offset="1" stopColor={c.shelfHaze} stopOpacity="0.4" />
       </linearGradient>
-      {ISLANDS.map(({ id }) => (
-        <radialGradient key={id} id={`section-glow-${id}`} cx="0.5" cy="0.6" r="0.6">
-          <stop offset="0" stopColor={ISLAND_COLOURS[id].light} stopOpacity="0.6" />
-          <stop offset="1" stopColor={ISLAND_COLOURS[id].light} stopOpacity="0" />
-        </radialGradient>
-      ))}
     </>
   )
 }
@@ -146,7 +101,7 @@ function TowerShape({ t, far }: { t: Tower; far?: boolean }) {
 
 /** Rows of tall memory shelves along the horizon, grouped into one coloured section per island. */
 function MemoryShelves() {
-  const top = Math.min(...NEAR_TOWERS.map((t) => t.top)) - 10
+  const top = SHELF_TOP
   return (
     <g id="layer-shelves">
       <g opacity="0.75">
@@ -157,23 +112,6 @@ function MemoryShelves() {
       </g>
       {NEAR_TOWERS.map((t) => (
         <TowerShape key={t.x} t={t} />
-      ))}
-      <g className="shelf-twinkles">
-        {TWINKLES.map((p, i) => (
-          <circle key={i} className="shelf-twinkle" cx={p.x} cy={p.y} r={BALL_R * 0.9} fill={c.sparkle} opacity="0" />
-        ))}
-      </g>
-      {SHELF_SECTIONS.map((s) => (
-        <rect
-          key={s.id}
-          className="shelf-glow"
-          data-shelf-glow={s.id}
-          x={s.left}
-          y={top - 20}
-          width={s.right - s.left}
-          height={base - top + 20}
-          fill={`url(#section-glow-${s.id})`}
-        />
       ))}
       <rect x="-60" y={top} width={VIEW_WIDTH + 120} height={base - top} fill="url(#shelf-haze)" />
     </g>

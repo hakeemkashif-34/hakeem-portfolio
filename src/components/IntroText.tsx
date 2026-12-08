@@ -4,7 +4,6 @@ import { ISLANDS, VIEW_WIDTH } from '../scene/layout'
 import { viewBoxToScreen, type SceneTransform } from '../scene/viewport'
 
 const TITLE = "Welcome to Hakeem's World"
-const PROMPT = 'Which memory would you like to visit?'
 const REDUCE = '(prefers-reduced-motion: reduce)'
 
 /** Highest label bottom, in viewBox units. */
@@ -12,7 +11,7 @@ const LABEL_Y = Math.min(...ISLANDS.map((i) => i.labelY))
 /** Room kept above that label for its own height and its hover lift, in viewBox units. */
 const LABEL_ROOM = 70
 /** The title and prompt together are about this many title font sizes tall. */
-const BLOCK_EMS = 1.9
+const BLOCK_EMS = 2.6
 
 /**
  * Largest title size, in px, that keeps the title and prompt clear of the labels.
@@ -20,7 +19,7 @@ const BLOCK_EMS = 1.9
  */
 function maxTitleSize(transform: SceneTransform) {
   const labelTop = viewBoxToScreen({ x: VIEW_WIDTH / 2, y: LABEL_Y - LABEL_ROOM }, transform).y
-  const top = window.innerHeight * 0.06
+  const top = window.innerHeight * 0.035
   return Math.max(16, (labelTop - top - 10) / BLOCK_EMS)
 }
 
@@ -66,7 +65,9 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
           <span className="intro-title__rest">{TITLE.slice(shown)}</span>
         </span>
       </h1>
-      <p className={`intro-prompt${showPrompt ? ' intro-prompt--shown' : ''}`}>{PROMPT}</p>
+      <p className={`intro-prompt${showPrompt ? ' intro-prompt--shown' : ''}`}>
+        Which <span className="intro-prompt__memory">memory</span> would you like to visit?
+      </p>
     </div>
   )
 }
