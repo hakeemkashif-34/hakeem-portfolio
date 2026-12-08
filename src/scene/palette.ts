@@ -161,9 +161,13 @@ export const palette = {
   // Title
   titleText: '#2b2350',
   titleGlow: 'rgba(255, 255, 255, 0.7)',
+  /** Soft warm glow around "Hakeem's". */
+  nameGlow: 'rgba(255, 240, 190, 0.95)',
 
   // Island pages (top bar, cards, text)
   pageInk: '#f3f0ff',
+  /** Company names that link out (Work Experience): turquoise, bright but not neon. */
+  pageCompanyLink: '#5ad6c8',
   pageInkSoft: '#c9c3e8',
   /** Dark purple surfaces with light text. Tint is the deeper shade (inputs, tags, inner panels). */
   pageCard: '#2e2a5e',

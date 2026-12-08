@@ -11,11 +11,11 @@ export const leadership: Entry[] = [
     role: 'Founder',
     dates: 'July 2026 to present',
     tags: [],
-    bullets: [
-      'Founded a one-on-one mentorship program for boys ages 10 to 20.',
-      'Mentoring 5 boys across 100+ sessions.',
-      'Covers leadership, public speaking, discipline, goal-setting, healthy living and academic support.',
-    ],
+    bullets: ['Founded a 1-on-1 youth mentorship program, mentoring **5 boys** across **100+ sessions**, with excellent parent testimonials.'],
+    topics: {
+      title: 'What we cover',
+      items: ['Leadership', 'Initiative', 'Public speaking', 'Discipline', 'Confidence', 'Goal-setting', 'Healthy living', 'Academic support'],
+    },
     links: [{ label: 'Testimonials', href: 'https://a-clear-path.hakeemkashif34.workers.dev/testimonials/' }],
     photos: [{ src: '/media/leadership/a-clear-path-1.webp', alt: 'A Clear Path poster: a mentor and a boy looking at a map on a path toward a mosque' }],
   },
@@ -25,7 +25,14 @@ export const leadership: Entry[] = [
     role: 'Content Creator',
     dates: 'August 2024 to present',
     tags: [],
-    bullets: ['Motivational YouTube videos on self-improvement, discipline and student life, with 43,000+ views.'],
-    links: [{ label: 'Featured video', href: 'https://www.youtube.com/watch?v=wWQGASe8gv8' }],
+    bullets: [
+      'Creating motivational videos on self-improvement, discipline and health.',
+      'Reached **43,000+ views** and **300+ positive comments**.',
+    ],
+    video: {
+      href: 'https://www.youtube.com/watch?v=wWQGASe8gv8',
+      thumbnail: '/media/leadership/hakeem-productions-video.webp',
+      title: 'The Summer Grind',
+    },
   },
 ]

@@ -29,7 +29,18 @@ export function useActiveEntry(ids: string[]) {
       { rootMargin: '-90px 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
     )
     cards.forEach((card) => observer.observe(card))
-    return () => observer.disconnect()
+
+    // At the very bottom of the page the last card may never reach the reading area, so it wins there.
+    const onScroll = () => {
+      if (Date.now() < lockUntil.current) return
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      if (atBottom) setActive(cards[cards.length - 1].id)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [key])
 
   const jumpTo = useCallback((id: string) => {

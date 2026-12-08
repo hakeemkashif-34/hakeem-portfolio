@@ -32,6 +32,10 @@ export type Entry = {
   photos?: Photo[]
   /** Optional links under the bullets (each opens in a new tab). */
   links?: { label: string; href: string }[]
+  /** Optional heading with small pill blocks under the bullets ("What we cover"). */
+  topics?: { title: string; items: string[] }
+  /** Optional video thumbnail on the right of the card, with a play button. Opens the video in a new tab. */
+  video?: { href: string; thumbnail: string; title: string }
 }
 
 export type ExperienceCategory = 'industry' | 'research' | 'teaching'
@@ -46,13 +50,17 @@ export type Project = {
   subtitle: string
   /** Filter tab this project shows under. */
   category: string
-  /** Short description for the card. */
-  description: string
+  /** Short description for the card. **word** shows in bold. */
+  description: RichText
   tags: string[]
   /** Still image in /public/media/projects/. Also used as the video's poster. */
   image?: string
   /** H.264 MP4 in /public/media/projects/. Shows its still frame (image) with a play button; plays with sound on click. */
   video?: string
+  /** YouTube video id. Shows the thumbnail (image) with a play button; plays in the card (privacy-enhanced embed) on click. */
+  youtube?: string
+  /** Optional large photo gallery under the description. */
+  photos?: Photo[]
   /** GitHub repo. "Explore Project" opens it in a new tab. */
   repo: string
 }

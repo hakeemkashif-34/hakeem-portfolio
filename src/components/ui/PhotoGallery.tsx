@@ -4,10 +4,10 @@ import { site } from '../../content/site'
 import Icon from './Icon'
 
 /**
- * A row of small thumbnails. Clicking one opens it larger in a dialog.
+ * A row of thumbnails (small, or large ones that fill the width). Clicking one opens it larger in a dialog.
  * Arrow keys move between photos, Escape closes, and focus returns to the thumbnail.
  */
-function PhotoGallery({ photos, label }: { photos: Photo[]; label: string }) {
+function PhotoGallery({ photos, label, size = 'small' }: { photos: Photo[]; label: string; size?: 'small' | 'large' }) {
   const [open, setOpen] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -38,7 +38,7 @@ function PhotoGallery({ photos, label }: { photos: Photo[]; label: string }) {
 
   return (
     <>
-      <ul className="gallery" aria-label={label}>
+      <ul className={`gallery gallery--${size}`} aria-label={label}>
         {photos.map((photo, i) => (
           <li key={photo.src}>
             <button
@@ -72,10 +72,8 @@ function PhotoGallery({ photos, label }: { photos: Photo[]; label: string }) {
         {current && (
           <figure className="gallery-dialog__figure">
             <img src={current.src} alt={current.alt} />
-            <figcaption className="gallery-dialog__caption">
-              {current.alt}
-              {many && open !== null && <span className="gallery-dialog__count">{site.ui.photoCount(open + 1, photos.length)}</span>}
-            </figcaption>
+            {/* No visible caption: the alt text describes the photo for screen readers. */}
+            {many && open !== null && <p className="gallery-dialog__count">{site.ui.photoCount(open + 1, photos.length)}</p>}
           </figure>
         )}
         <div className="gallery-dialog__controls">

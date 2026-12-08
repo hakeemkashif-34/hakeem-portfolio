@@ -25,8 +25,7 @@ export const site = {
   /** Links the document buttons open in a new tab. Leave one empty to hide its button. */
   documents: {
     resume: 'https://drive.google.com/file/d/1ZllpRJP2RvmM-JaTND8-5EtTIaxpDBt5/view?usp=sharing',
-    // Hidden until the new transcript link is ready.
-    transcript: '',
+    transcript: 'https://drive.google.com/file/d/1YyQIbpxSRWcECq9GfjtH7lKXJzLqlcxq/view?usp=sharing',
   } as Record<'resume' | 'transcript', string>,
 
   ui: {
@@ -42,6 +41,7 @@ export const site = {
     opensInNewTab: '(opens in a new tab)',
     tagsLabel: 'Languages and tools',
     photosLabel: 'Photos',
+    watchVideo: 'Watch on YouTube',
     openPhoto: 'Open photo',
     closePhoto: 'Close',
     previousPhoto: 'Previous photo',

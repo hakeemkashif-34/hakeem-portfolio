@@ -6,19 +6,14 @@ import RichText from './RichText'
 import TagList from './TagList'
 import PhotoGallery from './PhotoGallery'
 import Icon from './Icon'
+import PlayIcon from './PlayIcon'
 
-/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, optional links and photos. */
+/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, and optional topics, links, photos and a video thumbnail on the right. */
 function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?: boolean }) {
   const headingId = `${entry.id}-title`
   const meta = [entry.team, entry.dates].filter(Boolean)
-  return (
-    <Card
-      as="article"
-      id={entry.id}
-      className={`entry-card${highlighted ? ' entry-card--highlighted' : ''}`}
-      aria-labelledby={headingId}
-      tabIndex={-1}
-    >
+  const body = (
+    <>
       <header className="entry-card__header">
         <PlaceholderImage src={entry.logo} name={entry.company} alt={`${entry.company} logo`} shape="logo" />
         <div className="entry-card__titles">
@@ -30,6 +25,7 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
             {entry.website ? (
               <a className="entry-card__company" href={entry.website} target="_blank" rel="noopener">
                 {entry.company}
+                <Icon name="external" />
                 <span className="visually-hidden"> {site.ui.opensInNewTab}</span>
               </a>
             ) : (
@@ -54,6 +50,14 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           ))}
         </ul>
       )}
+      {entry.topics && (
+        <section className="entry-card__topics" aria-labelledby={`${entry.id}-topics`}>
+          <h3 className="entry-card__topics-title" id={`${entry.id}-topics`}>
+            {entry.topics.title}
+          </h3>
+          <TagList tags={entry.topics.items} variant="soft" />
+        </section>
+      )}
       {entry.links && entry.links.length > 0 && (
         <div className="entry-card__links">
           {entry.links.map((link) => (
@@ -68,6 +72,32 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
         </div>
       )}
       {entry.photos && entry.photos.length > 0 && <PhotoGallery photos={entry.photos} label={`${entry.company} ${site.ui.photosLabel}`} />}
+    </>
+  )
+  return (
+    <Card
+      as="article"
+      id={entry.id}
+      className={`entry-card${entry.video ? ' entry-card--with-video' : ''}${highlighted ? ' entry-card--highlighted' : ''}`}
+      aria-labelledby={headingId}
+      tabIndex={-1}
+    >
+      {entry.video ? (
+        <>
+          <div className="entry-card__body">{body}</div>
+          <a className="entry-card__video" href={entry.video.href} target="_blank" rel="noopener">
+            <img src={entry.video.thumbnail} alt="" loading="lazy" />
+            <span className="play-button entry-card__play" aria-hidden="true">
+              <PlayIcon />
+            </span>
+            <span className="visually-hidden">
+              {site.ui.watchVideo}: {entry.video.title} {site.ui.opensInNewTab}
+            </span>
+          </a>
+        </>
+      ) : (
+        body
+      )}
     </Card>
   )
 }

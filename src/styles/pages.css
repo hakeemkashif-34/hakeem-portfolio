@@ -497,12 +497,37 @@ img.placeholder-image--logo {
   font-weight: 800;
 }
 
+/* Company names that link to their websites: turquoise, with an underline and a small external-link icon on hover. */
 a.entry-card__company {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--company-link);
   text-decoration: none;
+  text-underline-offset: 3px;
 }
 
-a.entry-card__company:hover {
+a.entry-card__company .icon {
+  width: 0.85em;
+  height: 0.85em;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+a.entry-card__company:hover,
+a.entry-card__company:focus-visible {
   text-decoration: underline;
+}
+
+a.entry-card__company:hover .icon,
+a.entry-card__company:focus-visible .icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.entry-card__company .icon {
+    transition: none;
+  }
 }
 
 .entry-card__summary {
@@ -541,6 +566,8 @@ a.entry-card__company:hover {
 .experience-sidebar {
   position: sticky;
   top: 96px;
+  /* Sits a little left of its column (desktop only). */
+  translate: -16px 0;
   display: grid;
   gap: 18px;
   padding: 18px;
@@ -704,11 +731,12 @@ a.entry-card__company:hover {
   object-fit: contain;
 }
 
-/* Large, high-contrast play button in the centre. */
-.project-video__play {
+/* Large, high-contrast play button, centred exactly on its parent (the preview or the thumbnail). */
+.play-button {
   position: absolute;
   top: 50%;
   left: 50%;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 76px;
@@ -719,36 +747,94 @@ a.entry-card__company:hover {
   background: #1b1644;
   color: #ffffff;
   cursor: pointer;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   box-shadow:
     0 6px 22px rgba(0, 0, 0, 0.45),
     0 0 0 6px rgba(255, 255, 255, 0.18);
-  transition: scale 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
-.project-video__play svg {
+/* The triangle is drawn with its optical centre in the middle (PlayIcon), so it needs no nudge here. */
+.play-button svg {
   width: 36px;
   height: 36px;
-  margin-left: 4px;
   fill: currentColor;
 }
 
-.project-video__play:hover {
-  scale: 1.06;
+.play-button:hover,
+.entry-card__video:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
-.project-video__play:focus-visible {
+.play-button:focus-visible {
   outline: 3px solid var(--accent-text);
   outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-video__play {
+  .play-button {
     transition: none;
   }
 }
 
+/* A YouTube thumbnail fills the preview; once playing, the embed does. */
+.project-video__thumb {
+  object-fit: cover;
+}
+
+iframe.project-video__media {
+  border: 0;
+}
+
 /* --- Entry links (Testimonials, Featured video) ------------------------------ */
+
+.entry-card__topics-title {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+/* A video thumbnail on the right of the card (Hakeem Productions). */
+.entry-card--with-video {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: 28px;
+  align-items: center;
+}
+
+.entry-card__body {
+  display: grid;
+  gap: 16px;
+}
+
+.entry-card__video {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--card-edge);
+  border-radius: 16px;
+}
+
+.entry-card__video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-card__video:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.entry-card__play {
+  width: 64px;
+  height: 64px;
+}
+
+.entry-card__play svg {
+  width: 30px;
+  height: 30px;
+}
 
 .entry-card__links {
   display: flex;
@@ -777,6 +863,22 @@ a.entry-card__company:hover {
   border-radius: 12px;
   background: var(--tint);
   cursor: zoom-in;
+}
+
+/* Large gallery: each photo fills the width at its own shape, big enough to see the details. */
+.gallery--large {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.gallery--large .gallery__thumb {
+  width: 100%;
+  height: auto;
+}
+
+.gallery--large .gallery__thumb img {
+  display: block;
+  height: auto;
 }
 
 .gallery__thumb img {
@@ -816,9 +918,9 @@ a.entry-card__company:hover {
   border-radius: 12px;
 }
 
-.gallery-dialog__caption {
+.gallery-dialog__count {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-top: 10px;
   color: var(--ink-soft);
@@ -920,6 +1022,10 @@ a.entry-card__company:hover {
   margin-top: 6px;
 }
 
+.terminal__session + .terminal__session {
+  margin-top: 26px;
+}
+
 .skills-group__title {
   margin-bottom: 6px;
   font-family: inherit;
@@ -972,7 +1078,7 @@ a.entry-card__company:hover {
 }
 
 .stat-tile__label {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1067,10 +1173,29 @@ a.entry-card__company:hover {
 }
 
 .status-box__dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--status-green);
+  box-shadow: 0 0 6px 1px var(--status-green);
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* A soft, slow glow in and out. */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px 1px var(--status-green);
+  }
+  50% {
+    box-shadow: 0 0 12px 4px var(--status-green);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-box__dot {
+    animation: none;
+  }
 }
 
 .status-box__text {
@@ -1250,6 +1375,10 @@ a.entry-card__company:hover {
 }
 
 @media (max-width: 860px) {
+  .entry-card--with-video {
+    grid-template-columns: 1fr;
+  }
+
   .experience-layout,
   .about-intro,
   .contact-grid {
@@ -1258,6 +1387,7 @@ a.entry-card__company:hover {
 
   .experience-sidebar {
     position: static;
+    translate: none;
   }
 
   .about-skills {

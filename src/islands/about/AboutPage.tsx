@@ -4,7 +4,7 @@ import { usePageTitle } from '../../navigation/usePageTitle'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
 import TerminalCard, { TerminalLine } from './TerminalCard'
 
-/** About Me: a short intro terminal with a photo beside it, then a Languages terminal. */
+/** About Me: a short intro terminal with a photo beside it, then a terminal listing skills, tools and hobbies. */
 function AboutPage() {
   usePageTitle(about.title)
   return (
@@ -21,21 +21,26 @@ function AboutPage() {
         </TerminalCard>
         <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
       </div>
-      <TerminalCard label={about.skillsFolder} className="about-skills">
-        <TerminalLine folder={about.prompt} command={about.skillsCommand} />
-        <TerminalLine folder={about.skillsFolder} command={about.listCommand} />
-        <div className="skills-grid">
-          {about.skills.map(({ group, items }) => (
-            <section key={group} className="skills-group">
-              <h2 className="skills-group__title">{group}</h2>
-              <ul className="skills-group__list">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <TerminalCard label={about.listsLabel} className="about-skills">
+        {about.sessions.map((session) => (
+          <div key={session.commands[0][1]} className="terminal__session">
+            {session.commands.map(([folder, command]) => (
+              <TerminalLine key={command + folder} folder={folder} command={command} />
+            ))}
+            <div className="skills-grid">
+              {session.groups.map(({ group, items }) => (
+                <section key={group} className="skills-group">
+                  <h2 className="skills-group__title">{group}</h2>
+                  <ul className="skills-group__list">
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        ))}
       </TerminalCard>
     </>
   )

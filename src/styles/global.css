@@ -116,6 +116,12 @@ body:has(.app--scene) {
   font-family: 'Caveat', 'Fredoka', cursive;
   font-weight: 700;
   letter-spacing: 0;
+  /* A soft glow around the name, a little stronger than the rest of the title's. */
+  text-shadow:
+    0 0 10px var(--name-glow),
+    0 0 24px var(--name-glow),
+    0 2px 2px var(--title-glow);
+  transition: text-shadow 1s ease;
 }
 
 /* Untyped letters keep their space, so the title doesn't shift while typing. */
@@ -208,6 +214,11 @@ body:has(.app--scene) {
   text-shadow:
     0 0 22px var(--night-title-glow),
     0 0 6px var(--night-title-glow);
+}
+
+/* At night the name glows like the rest of the title. */
+.scene-root.is-night .intro-title__name {
+  text-shadow: inherit;
 }
 
 /* Sleeping islands are covered by their dark shade, not a CSS filter, so waking is just a fade. */
