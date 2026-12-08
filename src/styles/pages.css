@@ -263,6 +263,13 @@
   margin-bottom: 12px;
 }
 
+/* An emoji before a heading: same size as the heading, with a small space after it. */
+.heading-icon {
+  margin-right: 0.3em;
+  font-size: 1em;
+  font-weight: 400;
+}
+
 /* --- Cards ----------------------------------------------------------------- */
 
 .card {

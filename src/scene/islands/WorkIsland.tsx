@@ -52,42 +52,40 @@ function GlassTower({ x, base, width, height }: Tower) {
 
 /**
  * Blue island, all about tech. Centrepiece: a desk with 2 monitors of code, a keyboard, a mouse and a chair.
- * Behind it: a server rack on the left and a glass office tower on the right. Front: a mug and a plant.
+ * Behind it: server racks on the left and a glass office tower on the right. Front: a plant, bushes and a small pine.
  */
 function WorkIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={11}>
-      {/* Back: server racks, glass office tower, trees */}
-      <SmallTree x={-126} y={-4} size={24} kind="pine" />
+      {/* Back: server racks and the glass office tower */}
       {RACKS.map((r) => (
         <ServerRack key={r.x} {...r} />
       ))}
       <GlassTower {...TOWER} />
-      <SmallTree x={118} y={-4} size={28} />
 
       {/* Desk with 2 monitors, keyboard and mouse (centrepiece) */}
-      <g>
-        <rect x={-46} y={-2} width={92} height={5} rx="2" fill={c.wood} />
-        <rect x={-46} y={3} width={92} height={3} fill={c.woodDark} />
-        <rect x={-42} y={6} width={4} height={16} fill={c.woodDark} />
-        <rect x={38} y={6} width={4} height={16} fill={c.woodDark} />
-        {MONITOR_XS.map((mx) => (
-          <Monitor key={mx} x={mx} y={DESK_Y} />
-        ))}
+      <g transform={`translate(0 ${DESK_Y})`}>
+        <rect x={-40} y={0} width={80} height={5} rx="2" fill={c.wood} />
+        <rect x={-40} y={5} width={80} height={3} fill={c.woodDark} />
+        <rect x={-37} y={8} width={4} height={16} fill={c.woodDark} />
+        <rect x={33} y={8} width={4} height={16} fill={c.woodDark} />
         {/* Keyboard and mouse */}
-        <rect x={-16} y={-6} width={30} height={5} rx="1.5" fill={c.metalLight} />
+        <rect x={-15} y={-4} width={28} height={5} rx="1.5" fill={c.metalLight} />
         {Array.from({ length: 6 }, (_, i) => (
-          <rect key={i} x={-14 + i * 4.6} y={-5} width={3.4} height={1.4} rx="0.5" fill={c.metal} opacity="0.6" />
+          <rect key={i} x={-13 + i * 4.3} y={-3} width={3.2} height={1.4} rx="0.5" fill={c.metal} opacity="0.6" />
         ))}
-        <ellipse cx={22} cy={-4} rx={3.6} ry={2.6} fill={c.metalLight} />
+        <ellipse cx={20} cy={-2} rx={3.6} ry={2.6} fill={c.metalLight} />
         {/* Mug with steam */}
-        <rect x={34} y={-11} width={8} height={9} rx="2" fill={c.cream} />
-        <path d="M42,-9 a3,3 0 1 1 0,5" fill="none" stroke={c.cream} strokeWidth="1.6" />
-        <path d="M37,-14 q-2,-4 0,-7 M40,-14 q-2,-4 0,-7" fill="none" stroke={c.cream} strokeWidth="1.3" strokeLinecap="round" opacity="0.8" />
+        <rect x={27} y={-9} width={8} height={9} rx="2" fill={c.cream} />
+        <path d="M35,-7 a3,3 0 1 1 0,5" fill="none" stroke={c.cream} strokeWidth="1.6" />
+        <path d="M30,-12 q-2,-4 0,-7 M33,-12 q-2,-4 0,-7" fill="none" stroke={c.cream} strokeWidth="1.3" strokeLinecap="round" opacity="0.8" />
       </g>
+      {MONITOR_XS.map((mx) => (
+        <Monitor key={mx} x={mx} y={DESK_Y} />
+      ))}
 
       {/* Desk chair, facing the desk */}
-      <g transform="translate(-2 22)">
+      <g transform="translate(-2 4)">
         <rect x={-11} y={-20} width={22} height={17} rx="5" fill={c.workDark} />
         <rect x={-9} y={-18} width={18} height={6} rx="3" fill={c.workMain} opacity="0.7" />
         <rect x={-12} y={-4} width={24} height={5} rx="2.5" fill={c.screen} />
@@ -96,16 +94,16 @@ function WorkIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Plant in a pot */}
-      <g transform="translate(84 18)">
+      <g transform="translate(66 3)">
         <path d="M-7,-8 L7,-8 L5,4 L-5,4 Z" fill={c.backpack} />
         <path d="M0,-8 C-10,-14 -12,-24 -4,-26 C-2,-20 -1,-14 0,-8 Z" fill={c.leaf} />
         <path d="M0,-8 C9,-15 12,-24 5,-27 C2,-20 1,-14 0,-8 Z" fill={c.leafLight} />
         <path d="M0,-8 C-2,-18 0,-26 2,-30 C4,-22 3,-14 0,-8 Z" fill={c.leafDark} />
       </g>
 
-      <Bush x={-70} y={20} size={10} />
-      <Bush x={56} y={22} size={9} />
-      <Bush x={110} y={16} size={10} />
+      <Bush x={-56} y={7} size={9} />
+      <Bush x={46} y={9} size={8} />
+      <SmallTree x={86} y={2} size={22} kind="pine" />
     </IslandBase>
   )
 }

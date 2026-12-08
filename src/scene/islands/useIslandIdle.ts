@@ -219,12 +219,12 @@ function aboutAnimation(find: Find, s: number): IslandAnimation | null {
       .timeline()
       .to(ball, {
         keyframes: [
-          { ...at(5, -108), rotation: 200, duration: 0.45, ease: 'power2.out' },
-          { ...at(8, -86), rotation: 250, duration: 0.15, ease: 'power2.in' },
-          { ...at(8, -62), rotation: 290, duration: 0.12, ease: 'none' },
-          { ...at(9, -6), rotation: 370, duration: 0.3, ease: 'power2.in' },
-          { ...at(10, -14), rotation: 400, duration: 0.12, ease: 'power2.out' },
-          { ...at(11, -6), rotation: 430, duration: 0.12, ease: 'power2.in' },
+          { ...at(5, -104), rotation: 200, duration: 0.45, ease: 'power2.out' },
+          { ...at(8, -82), rotation: 250, duration: 0.15, ease: 'power2.in' },
+          { ...at(8, -58), rotation: 290, duration: 0.12, ease: 'none' },
+          { ...at(9, -2), rotation: 370, duration: 0.3, ease: 'power2.in' },
+          { ...at(10, -10), rotation: 400, duration: 0.12, ease: 'power2.out' },
+          { ...at(11, -2), rotation: 430, duration: 0.12, ease: 'power2.in' },
           { ...at(0, 0), rotation: 720, duration: 0.5, ease: 'power1.inOut' },
         ],
       })

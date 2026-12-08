@@ -3,7 +3,9 @@ import type { Certification, School } from './types'
 export const educationPage = {
   title: 'Education',
   courseworkTitle: 'Key Coursework',
+  courseworkIcon: '📚',
   certificationsTitle: 'Certifications',
+  certificationsIcon: '🏅',
 }
 
 export const schools: School[] = [

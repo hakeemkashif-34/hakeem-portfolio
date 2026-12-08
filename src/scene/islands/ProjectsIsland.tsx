@@ -39,8 +39,9 @@ export function Block({ x, y, fill, size = 13 }: { x: number; y: number; fill: s
 function ProjectsIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={23}>
-      {/* Tool board with a hammer, wrench and saw */}
-      <g>
+      {/* Workbench with a tool board and an open laptop. One group, so it stands on the bench legs. */}
+      <g transform="translate(24 0)">
+        {/* Tool board with a hammer, wrench and saw */}
         <rect x={-124} y={-86} width={62} height={44} rx="3" fill={c.wood} />
         <rect x={-121} y={-83} width={56} height={38} rx="2" fill={c.woodDark} opacity="0.35" />
         {Array.from({ length: 12 }, (_, i) => (
@@ -58,10 +59,6 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
         <path d="M-82,-74 L-68,-74 L-68,-58 L-82,-62 Z" fill={c.metalLight} />
         <path d="M-82,-62 l2,2 l2,-1.5 l2,2 l2,-1.5 l2,2 l2,-1.5 l2,2 l2,-1.5" fill="none" stroke={c.metal} strokeWidth="1" />
         <rect x={-72} y={-80} width={7} height={10} rx="2" fill={c.signalRed} />
-      </g>
-
-      {/* Workbench with an open laptop */}
-      <g>
         <rect x={-128} y={-30} width={72} height={6} rx="2" fill={c.wood} />
         <rect x={-128} y={-24} width={72} height={3} fill={c.woodDark} />
         <rect x={-124} y={-21} width={4} height={20} fill={c.woodDark} />
@@ -89,7 +86,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* 3D printer printing a block */}
-      <g transform="translate(70 -8)">
+      <g transform="translate(58 -1) scale(0.83)">
         <rect x={0} y={-62} width={46} height={62} rx="3" fill={c.screen} />
         <rect x={4} y={-56} width={38} height={46} rx="2" fill={c.screenNight} />
         <rect x={4} y={-46} width={38} height={3} fill={c.metal} />
@@ -106,7 +103,7 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Phone with a small calendar and a crescent moon (PrayerFit), on a stand */}
-      <g transform="translate(96 -24) scale(0.78)">
+      <g transform="translate(-48 -37) scale(0.78)">
         <path d="M4,58 L15,48 L26,58" fill="none" stroke={c.metal} strokeWidth="3" strokeLinecap="round" />
         <rect x={0} y={0} width={30} height={52} rx="6" fill={c.screen} />
         <rect x={3} y={6} width={24} height={38} rx="2" fill={c.screenNight} />
@@ -127,14 +124,14 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Dumbbell beside a camera on a stand (spotr) */}
-      <g transform="translate(-106 20)">
+      <g transform="translate(-8 2) scale(0.8)">
         <rect x={-2} y={-2} width={34} height={4} rx="2" fill={c.metalLight} />
         <rect x={-4} y={-10} width={7} height={20} rx="2" fill={c.metal} />
         <rect x={3} y={-7} width={4} height={14} rx="1.5" fill={c.metal} />
         <rect x={23} y={-7} width={4} height={14} rx="1.5" fill={c.metal} />
         <rect x={27} y={-10} width={7} height={20} rx="2" fill={c.metal} />
       </g>
-      <g transform="translate(-56 20)">
+      <g transform="translate(-64 6)">
         <path d="M0,-18 L-9,0 M0,-18 L9,0 M0,-18 L0,0" stroke={c.metal} strokeWidth="2.2" strokeLinecap="round" />
         <rect x={-13} y={-34} width={26} height={17} rx="3" fill={c.screen} />
         <rect x={-6} y={-38} width={10} height={5} rx="1.5" fill={c.screen} />
@@ -144,10 +141,9 @@ function ProjectsIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Loose blocks at the front */}
-      <Block x={-16} y={12} fill={c.codeGold} size={11} />
-      <Block x={-2} y={14} fill={c.codeMint} size={11} />
-      <Bush x={30} y={20} size={10} />
-      <Bush x={64} y={18} size={9} />
+      <Block x={24} y={0} fill={c.codeGold} size={11} />
+      <Block x={37} y={1} fill={c.codeMint} size={11} />
+      <Bush x={54} y={9} size={8} />
     </IslandBase>
   )
 }

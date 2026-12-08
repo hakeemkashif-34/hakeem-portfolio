@@ -56,7 +56,7 @@ export type IslandSpec = {
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 260, topY: 520, width: 276, depth: 122, labelY: 340.8 },
+  { id: 'work', name: 'Work Experience', cx: 260, topY: 520, width: 276, depth: 122, labelY: 342 },
   { id: 'projects', name: 'Projects', cx: 605, topY: 510, width: 276, depth: 122, labelY: 358.8 },
   { id: 'about', name: 'About Me', cx: 960, topY: 494, width: 296, depth: 132, labelY: 357.6 },
   { id: 'leadership', name: 'Leadership', cx: 1315, topY: 510, width: 276, depth: 122, labelY: 343.2 },

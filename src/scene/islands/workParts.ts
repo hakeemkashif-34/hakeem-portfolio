@@ -7,14 +7,15 @@ import { palette as c } from '../palette'
 export type Rack = { x: number; base: number; height: number }
 export type Tower = { x: number; base: number; width: number; height: number }
 
+// Every object stands at least 12px (at 1440x900) inside the rim of the top surface.
 export const RACKS: Rack[] = [
-  { x: -112, base: -6, height: 62 },
-  { x: -82, base: -8, height: 50 },
+  { x: -100, base: 0, height: 56 },
+  { x: -72, base: -4, height: 44 },
 ]
-export const TOWER: Tower = { x: 48, base: -12, width: 42, height: 124 }
+export const TOWER: Tower = { x: 50, base: -1, width: 34, height: 134 }
 /** Monitor stand centres on the desk, and the desk top. */
-export const MONITOR_XS = [-20, 20]
-export const DESK_Y = -2
+export const MONITOR_XS = [-18, 18]
+export const DESK_Y = -13
 
 /** A monitor's screen, relative to the bottom of its stand. */
 export const SCREEN = { x: -16.5, y: -33.5, w: 33, h: 24 }

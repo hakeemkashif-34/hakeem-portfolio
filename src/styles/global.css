@@ -86,7 +86,8 @@ body:has(.app--scene) {
 
 .intro-text {
   position: absolute;
-  top: 2.2vh;
+  /* 2.2vh plus about 24px at 1440x900, scaling with the window height. */
+  top: 4.87vh;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;

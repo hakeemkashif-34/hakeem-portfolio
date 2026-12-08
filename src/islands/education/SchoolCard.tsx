@@ -1,5 +1,6 @@
 import type { School } from '../../content/types'
 import { educationPage } from '../../content/education'
+import HeadingIcon from './HeadingIcon'
 import { site } from '../../content/site'
 import Card from '../../components/ui/Card'
 import DocButton from '../../components/ui/DocButton'
@@ -40,7 +41,10 @@ function SchoolCard({ school }: { school: School }) {
 
       {school.coursework.length > 0 && (
         <section className="coursework">
-          <h3 className="section-title">{educationPage.courseworkTitle}</h3>
+          <h3 className="section-title">
+            <HeadingIcon icon={educationPage.courseworkIcon} />
+            {educationPage.courseworkTitle}
+          </h3>
           {school.coursework.map((group) => (
             <div key={group.category} className="coursework__group">
               <h4 className="coursework__category">{group.category}</h4>

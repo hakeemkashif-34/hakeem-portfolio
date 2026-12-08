@@ -1,7 +1,6 @@
 import { palette as c } from '../palette'
 import type { IslandSpec } from '../layout'
 import IslandBase from './IslandBase'
-import SmallTree from './SmallTree'
 import Bush from './Bush'
 import Figure from './Figure'
 import { MEGAPHONE, PLAY_BUTTON, SOUND_LINES, STUDENT, VIDEO_SCREEN } from './idleSpots'
@@ -25,11 +24,10 @@ const BUNTING = [
 function LeadershipIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={53}>
-      <SmallTree x={-126} y={-6} size={30} kind="pine" />
-      <SmallTree x={130} y={-4} size={26} />
+      {/* Every object stands at least 12px (at 1440x900) inside the rim of the top surface. */}
 
       {/* Flag on a pole, with bunting to the arch */}
-      <g>
+      <g transform="translate(18 6)">
         <rect x={-108} y={-110} width={3.5} height={102} rx="1.5" fill={c.metal} />
         <circle cx={-106.25} cy={-111} r="3" fill={c.gold} />
         <path d="M-104.5,-106 C-92,-112 -82,-100 -68,-106 L-68,-82 C-82,-76 -92,-88 -104.5,-82 Z" fill={c.leadershipDark} />
@@ -81,7 +79,7 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Microphone stand */}
-      <g transform="translate(68 14)">
+      <g transform="translate(62 8)">
         <path d="M-6,0 L0,-4 L6,0 M0,-4 V-30" stroke={c.metal} strokeWidth="2" fill="none" strokeLinecap="round" />
         <rect x={-3} y={-38} width={6} height={10} rx="3" fill={c.screen} />
       </g>
@@ -96,11 +94,11 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
       </g>
 
       {/* Front filler: small audience and bushes */}
-      <Figure x={-30} y={24} fill={c.workMain} size={0.7} />
-      <Figure x={-16} y={26} fill={c.projectsMain} size={0.7} />
-      <Figure x={-2} y={24} fill={c.educationMain} size={0.7} />
-      <Bush x={22} y={24} size={9} />
-      <Bush x={100} y={18} size={10} />
+      <Figure x={-30} y={10} fill={c.workMain} size={0.7} />
+      <Figure x={-16} y={12} fill={c.projectsMain} size={0.7} />
+      <Figure x={-2} y={10} fill={c.educationMain} size={0.7} />
+      <Bush x={20} y={11} size={9} />
+      <Bush x={44} y={10} size={8} />
     </IslandBase>
   )
 }
