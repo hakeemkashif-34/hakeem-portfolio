@@ -15,11 +15,14 @@ export const ISLAND_BAND = { top: 324, bottom: 648 } as const
 /** Bottom-centre area kept free of foreground pillars, for the memory ball. */
 export const CLEAR_ZONE = { left: 760, right: 1160, top: 800, bottom: 1080 } as const
 
-/** Where the memory ball starts: bottom centre, inside the clear zone. */
-export const MEMORY_BALL_START = { x: 960, y: 1000 } as const
+/** Where the memory ball starts: bottom centre, inside the clear zone, with room for the prompt below. */
+export const MEMORY_BALL_START = { x: 960, y: 950 } as const
 
-/** At 16:10 screens, "slice" crops about 160 units off each side. Keep key art inside this. */
-export const SAFE_X = { left: 160, right: 1760 } as const
+/** Where the "Which memory..." prompt is centred, under the platform. */
+export const PROMPT_Y = 1050
+
+/** At 16:10 (e.g. 1440x900), "slice" crops 96 units off each side. Keep key art inside this. */
+export const SAFE_X = { left: 110, right: 1810 } as const
 
 // ---------------------------------------------------------------------------
 // Islands
@@ -50,11 +53,11 @@ export type IslandSpec = {
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 295, topY: 498, width: 250, depth: 140, labelY: 366 },
-  { id: 'projects', name: 'Projects', cx: 605, topY: 470, width: 290, depth: 160, labelY: 372 },
-  { id: 'about', name: 'About Me', cx: 960, topY: 440, width: 340, depth: 180, labelY: 346 },
-  { id: 'leadership', name: 'Leadership', cx: 1315, topY: 470, width: 290, depth: 160, labelY: 384 },
-  { id: 'education', name: 'Education', cx: 1625, topY: 498, width: 250, depth: 140, labelY: 384 },
+  { id: 'work', name: 'Work Experience', cx: 245, topY: 525, width: 250, depth: 100, labelY: 361 },
+  { id: 'projects', name: 'Projects', cx: 590, topY: 500, width: 290, depth: 116, labelY: 356 },
+  { id: 'about', name: 'About Me', cx: 960, topY: 472, width: 306, depth: 122, labelY: 330 },
+  { id: 'leadership', name: 'Leadership', cx: 1330, topY: 500, width: 290, depth: 116, labelY: 368 },
+  { id: 'education', name: 'Education', cx: 1675, topY: 525, width: 250, depth: 100, labelY: 387 },
 ]
 
 /** Bottom tip of the rock, where the island's line connects. */
@@ -74,5 +77,37 @@ export const ISLAND_MOTION = {
   bobHalfCycleMin: 3.2,
   bobHalfCycleMax: 4.4,
   hoverLift: 8,
-  hoverDuration: 0.4,
+  hoverScale: 1.05,
+  hoverDuration: 0.35,
+  /** Seconds between falling pebbles (random in this range). */
+  pebbleEvery: [3, 5],
+} as const
+
+// ---------------------------------------------------------------------------
+// Background
+// ---------------------------------------------------------------------------
+
+/** Memory shelves along the horizon. Rows and ball spacing are a fixed grid so twinkles line up with balls. */
+export const SHELVES = {
+  base: HORIZON_Y + 12,
+  rowHeight: 14,
+  ballSpacing: 12,
+  nearTop: [262, 330],
+  farTop: [300, 352],
+} as const
+
+/** Where each island's shelf section starts and ends (midpoints between island centres). */
+export const SHELF_SECTIONS = ISLANDS.map((island, i) => ({
+  id: island.id,
+  left: i === 0 ? -60 : (ISLANDS[i - 1].cx + island.cx) / 2,
+  right: i === ISLANDS.length - 1 ? VIEW_WIDTH + 60 : (island.cx + ISLANDS[i + 1].cx) / 2,
+}))
+
+/** Maximum mouse parallax shift per layer, in viewBox units. Vertical shift is 60% of this. */
+export const PARALLAX = {
+  sky: 2,
+  shelves: 4,
+  canyon: 7,
+  islands: 10,
+  front: 14,
 } as const

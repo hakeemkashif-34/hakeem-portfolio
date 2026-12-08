@@ -13,84 +13,84 @@ type IslandBaseProps = {
   children: ReactNode
 }
 
-type Pt = [number, number]
+type Lobe = { x: number; y: number; w: number }
 
-const STEPS = 12
+// Puffy underside: [centre x, depth, half-width], as shares of the rim half-width and the depth.
+// The middle lobe is the deepest and its bottom is the island's tip.
+const LOBES: [number, number, number][] = [
+  [-0.7, 0.52, 0.34],
+  [-0.36, 0.82, 0.37],
+  [0, 1, 0.38],
+  [0.36, 0.8, 0.37],
+  [0.7, 0.5, 0.34],
+]
 
-/**
- * Half-width of the rock at depth fraction t (0 = rim, 1 = tip), as a share of the rim half-width.
- * Bulges out a little below the rim, then curves in to a point.
- */
-const profile = (t: number) => (1 + 0.09 * Math.sin(Math.PI * Math.min(t * 1.6, 1))) * Math.pow(1 - Math.pow(t, 1.7), 0.62)
+const BULB_COLOURS = [c.bulbWarm, c.bulbPink, c.bulbWarm, c.bulbMint]
 
-/** Smooth path through points, using midpoints as curve ends. First and last points are exact. */
-function smooth(pts: Pt[], start: 'M' | 'L' = 'M'): string {
-  let d = `${start}${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [x, y] = pts[i]
-    const mx = (x + pts[i + 1][0]) / 2
-    const my = (y + pts[i + 1][1]) / 2
-    d += ` Q${x.toFixed(1)},${y.toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`
-  }
-  const last = pts[pts.length - 1]
-  return `${d} L${last[0].toFixed(1)},${last[1].toFixed(1)}`
-}
+const f = (n: number) => n.toFixed(1)
 
-/** Builds every path for one rock, the same on every load. */
+/** Builds the rock outline and its shading, the same on every load. */
 function buildRock(width: number, depth: number, seed: number) {
   const rand = seededRandom(seed)
   const hw = width / 2
-  const lumps = Array.from({ length: STEPS + 1 }, (_, i) => (i === 0 || i === STEPS ? 1 : 0.95 + rand() * 0.1))
-
-  // Edge at a depth fraction, for a side (-1 left, 1 right) and a share of the half-width.
-  const edge = (i: number, side: number, share = 1): Pt => {
-    const t = i / STEPS
-    return [side * hw * profile(t) * lumps[i] * share, depth * t]
-  }
-
-  const down = (side: number, share = 1) => Array.from({ length: STEPS + 1 }, (_, i) => edge(i, side, share))
-  const left = down(-1)
-  const right = down(1)
-
-  // Two halves, so the tip at (0, depth) sits exactly on the outline.
-  const outline = `${smooth(left)} ${smooth([...right].reverse(), 'L')} Z`
-  const lit = `${smooth([...left.slice(0, -2), ...down(-1, 0.5).slice(0, -2).reverse()])} Z`
-  const shade = `${smooth([...down(1, 0.3).slice(0, -1), ...right.slice(0, -1).reverse()])} Z`
-
-  const streaks = Array.from({ length: 6 }, (_, k) => {
-    const share = -0.75 + (1.5 * (k + 0.5 + (rand() - 0.5) * 0.6)) / 6
-    const from = 1 + Math.floor(rand() * 2)
-    const to = 6 + Math.floor(rand() * 4)
-    const pts: Pt[] = []
-    for (let i = from; i <= to; i++) {
-      const t = i / STEPS
-      pts.push([hw * profile(t) * share, depth * t])
-    }
-    return { d: smooth(pts), light: k % 3 === 0, width: 1.6 + rand() * 1.6 }
+  const lobes: Lobe[] = LOBES.map(([x, y, w], i) => ({
+    x: x * hw,
+    // Keep the middle lobe exact so the tip is exactly (0, depth).
+    y: (i === 2 ? 1 : y + (rand() - 0.5) * 0.08) * depth,
+    w: w * hw,
+  }))
+  const creases = lobes.slice(0, -1).map((a, i) => {
+    const b = lobes[i + 1]
+    return { x: (a.x + a.w + b.x - b.w) / 2, y: Math.min(a.y, b.y) * 0.88 }
   })
 
-  // Two rocky ledges across the upper rock.
-  const ledges = [0.16, 0.34].map((t) => {
-    const w = hw * profile(t) * 0.85
-    const y = depth * t
-    return `M${(-w).toFixed(1)},${y.toFixed(1)} Q0,${(y + depth * 0.06).toFixed(1)} ${w.toFixed(1)},${y.toFixed(1)}`
+  const first = lobes[0]
+  const last = lobes[lobes.length - 1]
+  let d = `M${f(-hw)},0 C${f(-hw - 4)},${f(first.y * 0.5)} ${f(first.x - first.w * 0.6)},${f(first.y)} ${f(first.x)},${f(first.y)}`
+  creases.forEach((cr, i) => {
+    const a = lobes[i]
+    const b = lobes[i + 1]
+    d += ` C${f(a.x + a.w * 0.6)},${f(a.y)} ${f(cr.x - 2)},${f(cr.y + (a.y - cr.y) * 0.5)} ${f(cr.x)},${f(cr.y)}`
+    d += ` C${f(cr.x + 2)},${f(cr.y + (b.y - cr.y) * 0.5)} ${f(b.x - b.w * 0.6)},${f(b.y)} ${f(b.x)},${f(b.y)}`
   })
+  d += ` C${f(last.x + last.w * 0.6)},${f(last.y)} ${f(hw + 4)},${f(last.y * 0.5)} ${f(hw)},0 Z`
 
+  const highlights = lobes.map((l) => ({ cx: l.x - l.w * 0.3, cy: l.y * 0.55, rx: l.w * 0.4, ry: l.y * 0.22 }))
+  const creaseLines = creases.map((cr) => `M${f(cr.x)},${f(cr.y)} Q${f(cr.x + (rand() - 0.5) * 4)},${f(cr.y * 0.82)} ${f(cr.x + (rand() - 0.5) * 6)},${f(cr.y * 0.62)}`)
+  const streaks = lobes.flatMap((l) =>
+    Array.from({ length: 2 }, () => {
+      const x = l.x + (rand() - 0.5) * l.w
+      const y0 = l.y * (0.25 + rand() * 0.2)
+      const y1 = l.y * (0.6 + rand() * 0.25)
+      return `M${f(x)},${f(y0)} Q${f(x + (rand() - 0.5) * 6)},${f((y0 + y1) / 2)} ${f(x + (rand() - 0.5) * 4)},${f(y1)}`
+    }),
+  )
   const pebbles = [
-    { x: -hw * 0.3, y: depth * 0.9, r: Math.max(4, width * 0.022) },
-    { x: hw * 0.24, y: depth * 0.98, r: Math.max(3, width * 0.015) },
+    { x: lobes[1].x, y: lobes[1].y + 10, r: Math.max(3, width * 0.014) },
+    { x: lobes[3].x + 6, y: lobes[3].y + 16, r: Math.max(2.5, width * 0.011) },
   ]
 
-  return { outline, lit, shade, streaks, ledges, pebbles }
+  return { d, highlights, creaseLines, streaks, pebbles }
 }
 
-/** Small diamond-ish rock shape centred on (x, y). */
-const pebblePath = (x: number, y: number, r: number) =>
-  `M${x - r},${y} L${x - r * 0.3},${y - r * 0.8} L${x + r},${y - r * 0.3} L${x + r * 0.5},${y + r * 0.9} Z`
+/** Bulbs along the front of the rim, on an ellipse just outside the surface. */
+function buildBulbs(width: number) {
+  const rx = width / 2 + 2
+  const ry = width * 0.11 + 5
+  const count = Math.round(width / 22)
+  return Array.from({ length: count }, (_, i) => {
+    const a = (Math.PI * (0.06 + (0.88 * i) / (count - 1)))
+    return { x: Math.cos(a) * rx, y: 6 + Math.sin(a) * ry, fill: BULB_COLOURS[i % BULB_COLOURS.length] }
+  })
+}
 
-/** The floating rock underside plus the coloured top surface. Origin is the top surface centre. */
+const pebblePath = (x: number, y: number, r: number) =>
+  `M${f(x - r)},${f(y)} L${f(x - r * 0.3)},${f(y - r * 0.8)} L${f(x + r)},${f(y - r * 0.3)} L${f(x + r * 0.5)},${f(y + r * 0.9)} Z`
+
+/** The puffy floating rock underside, the coloured top surface and its rim lights. Origin is the top surface centre. */
 function IslandBase({ id, width, depth, seed, children }: IslandBaseProps) {
   const rock = buildRock(width, depth, seed)
+  const bulbs = buildBulbs(width)
   const colours = ISLAND_COLOURS[id]
   const rx = width / 2
   const ry = width * 0.11
@@ -98,34 +98,39 @@ function IslandBase({ id, width, depth, seed, children }: IslandBaseProps) {
   return (
     <g>
       <g className="island-rock">
-        <path d={rock.outline} fill="url(#rock-gradient)" />
-        <path d={rock.lit} fill={c.rockHighlight} opacity="0.35" />
-        <path d={rock.shade} fill={c.rockTip} opacity="0.3" />
-        {rock.ledges.map((d, i) => (
-          <path key={i} d={d} fill="none" stroke={c.rockDark} strokeWidth="2" opacity="0.35" strokeLinecap="round" />
+        <path d={rock.d} fill="url(#rock-gradient)" />
+        {rock.highlights.map((h, i) => (
+          <ellipse key={i} cx={h.cx} cy={h.cy} rx={h.rx} ry={h.ry} fill={c.rockHighlight} opacity="0.18" />
         ))}
-        {rock.streaks.map((s, i) => (
-          <path
-            key={i}
-            d={s.d}
-            fill="none"
-            stroke={s.light ? c.rockHighlight : c.rockStreak}
-            strokeWidth={s.width}
-            strokeLinecap="round"
-            opacity={s.light ? 0.45 : 0.5}
-          />
+        {rock.creaseLines.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke={c.rockTip} strokeWidth="2" strokeLinecap="round" opacity="0.35" />
+        ))}
+        {rock.streaks.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke={i % 3 === 0 ? c.rockHighlight : c.rockStreak} strokeWidth="1.6" strokeLinecap="round" opacity="0.4" />
         ))}
         {rock.pebbles.map((p, i) => (
           <path key={i} d={pebblePath(p.x, p.y, p.r)} fill={c.rockMid} stroke={c.rockDark} strokeWidth="1" />
         ))}
       </g>
 
-      {/* Soil lip, then the surface on top of it. */}
-      <ellipse cx="0" cy="7" rx={rx} ry={ry} fill={colours.dark} />
+      {/* Rock rim, soil lip, then the surface. */}
+      <ellipse cx="0" cy="8" rx={rx + 5} ry={ry + 2} fill={c.rockMid} />
+      <ellipse cx="0" cy="5" rx={rx} ry={ry} fill={colours.dark} />
       <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={`url(#surface-${id})`} />
       <ellipse cx={-rx * 0.12} cy={-ry * 0.2} rx={rx * 0.7} ry={ry * 0.55} fill={colours.light} opacity="0.35" />
 
       {children}
+
+      {/* String lights along the front rim. */}
+      <g className="island-bulbs">
+        <path d={`M${f(-rx - 2)},6 A${f(rx + 2)},${f(ry + 5)} 0 0 0 ${f(rx + 2)},6`} fill="none" stroke={c.wire} strokeWidth="1" opacity="0.7" />
+        {bulbs.map((b, i) => (
+          <g key={i} className={i % 3 === 1 ? 'island-twinkle' : undefined}>
+            <circle cx={b.x} cy={b.y} r="5.5" fill="url(#bulb-glow)" />
+            <circle cx={b.x} cy={b.y} r="2.1" fill={b.fill} />
+          </g>
+        ))}
+      </g>
     </g>
   )
 }

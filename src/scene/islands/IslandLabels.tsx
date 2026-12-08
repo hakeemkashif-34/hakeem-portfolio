@@ -13,7 +13,7 @@ function IslandLabels({ transform }: { transform: SceneTransform }) {
   } as CSSProperties
 
   return (
-    <div className="island-labels" style={style}>
+    <div className="island-labels" data-parallax="islands" style={style}>
       {ISLANDS.map((island) => {
         const anchor = viewBoxToScreen({ x: island.cx, y: island.labelY }, transform)
         return (

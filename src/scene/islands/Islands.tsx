@@ -5,6 +5,8 @@ import ProjectsIsland from './ProjectsIsland'
 import AboutIsland from './AboutIsland'
 import LeadershipIsland from './LeadershipIsland'
 import EducationIsland from './EducationIsland'
+import IslandGlow from './IslandGlow'
+import RisingParticles from './RisingParticles'
 
 const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
   work: WorkIsland,
@@ -14,7 +16,7 @@ const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
   education: EducationIsland,
 }
 
-/** All 5 islands in place. The inner group is the one that bobs and lifts. */
+/** All 5 islands in place. The inner group is the one that bobs, lifts and scales. */
 function Islands() {
   return (
     <g id="layer-islands">
@@ -23,7 +25,9 @@ function Islands() {
         return (
           <g key={island.id} transform={`translate(${island.cx} ${island.topY})`}>
             <g className="island" data-island-group={island.id}>
+              <IslandGlow island={island} />
               <Art island={island} />
+              <RisingParticles island={island} />
             </g>
           </g>
         )

@@ -1,27 +1,35 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import gsap from 'gsap'
-import { ISLANDS, ISLAND_MOTION, ISLAND_POINTS } from '../layout'
+import { ISLANDS, ISLAND_MOTION, MEMORY_BALL_START, type IslandSpec } from '../layout'
 
 const LEAVE_DELAY_MS = 60
 const MOTION_OK = '(prefers-reduced-motion: no-preference)'
 
 type IslandMotion = {
-  tipY: number
-  /** Bob and hover lift, in viewBox units. Their sum is the island's vertical offset. */
-  state: { bob: number; lift: number }
+  island: IslandSpec
+  /** Bob and lift in viewBox units; scale around the surface centre. */
+  state: { bob: number; lift: number; scale: number }
   group: SVGGElement | null
   lineGroup: SVGGElement | null
   lines: SVGLineElement[]
-  glow: SVGLineElement | null
+  glow: SVGLineElement[]
   label: HTMLElement | null
+  shelfGlow: SVGElement | null
+  sparkles: SVGCircleElement[]
+  particles: SVGCircleElement[]
   hovers: number
+  hoverTweens: gsap.core.Tween[]
   leaveTimer?: number
 }
 
+const offsetOf = (m: IslandMotion) => m.state.bob + m.state.lift
+/** Where the bottom tip is right now, in viewBox units. */
+const tipYOf = (m: IslandMotion) => m.island.topY + offsetOf(m) + m.island.depth * m.state.scale
+
 /**
- * Idle bob, line pulse and hover lift for every island.
- * One offset per island moves the island, the end of its line and its label together,
- * so the line always meets the bottom tip. With reduced motion on, only the hover brightening runs.
+ * Idle bob, line pulse, hover effects and falling pebbles for every island.
+ * One state per island moves the island, the end of its line and its label together,
+ * so the line always meets the bottom tip. With reduced motion on, hover only changes colour and brightness.
  */
 export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: number) {
   const scaleRef = useRef(scale)
@@ -35,64 +43,131 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
   useEffect(() => {
     const el = root.current
     if (!el) return
+    const motionOk = () => window.matchMedia(MOTION_OK).matches
 
-    const islands: IslandMotion[] = ISLANDS.map(({ id }) => ({
-      tipY: ISLAND_POINTS[id].tip.y,
-      state: { bob: 0, lift: 0 },
-      group: el.querySelector<SVGGElement>(`[data-island-group="${id}"]`),
-      lineGroup: el.querySelector<SVGGElement>(`[data-island-line-group="${id}"]`),
-      lines: Array.from(el.querySelectorAll<SVGLineElement>(`[data-island-line="${id}"]`)),
-      glow: el.querySelector<SVGLineElement>(`[data-island-line="${id}"].island-line__glow`),
-      label: el.querySelector<HTMLElement>(`[data-island-label="${id}"]`),
-      hovers: 0,
-    }))
+    const islands: IslandMotion[] = ISLANDS.map((island) => {
+      const { id } = island
+      return {
+        island,
+        state: { bob: 0, lift: 0, scale: 1 },
+        group: el.querySelector<SVGGElement>(`[data-island-group="${id}"]`),
+        lineGroup: el.querySelector<SVGGElement>(`[data-island-line-group="${id}"]`),
+        lines: Array.from(el.querySelectorAll<SVGLineElement>(`[data-island-line="${id}"]`)),
+        glow: Array.from(el.querySelectorAll<SVGLineElement>(`[data-island-line-group="${id}"] .island-line__glow line`)),
+        label: el.querySelector<HTMLElement>(`[data-island-label="${id}"]`),
+        shelfGlow: el.querySelector<SVGElement>(`[data-shelf-glow="${id}"]`),
+        sparkles: Array.from(el.querySelectorAll<SVGCircleElement>(`[data-line-sparkle="${id}"]`)),
+        particles: Array.from(el.querySelectorAll<SVGCircleElement>(`[data-island-particle="${id}"]`)),
+        hovers: 0,
+        hoverTweens: [],
+      }
+    })
 
     const apply = (m: IslandMotion) => {
-      const offset = m.state.bob + m.state.lift
-      m.group?.setAttribute('transform', `translate(0 ${offset.toFixed(2)})`)
-      const y2 = (m.tipY + offset).toFixed(2)
+      const { island, state } = m
+      const offset = offsetOf(m)
+      m.group?.setAttribute('transform', `translate(0 ${offset.toFixed(2)}) scale(${state.scale.toFixed(4)})`)
+      const y2 = tipYOf(m).toFixed(2)
       m.lines.forEach((line) => line.setAttribute('y2', y2))
-      if (m.label) m.label.style.transform = `translateY(${(offset * scaleRef.current).toFixed(2)}px)`
+      if (m.label) {
+        // Keep the label just above the art as it lifts and scales.
+        const labelShift = offset + (island.labelY - island.topY) * (state.scale - 1)
+        m.label.style.translate = `0 ${(labelShift * scaleRef.current).toFixed(2)}px`
+      }
     }
     applyAll.current = () => islands.forEach(apply)
     applyAll.current()
 
-    // Hover: island and label are one target.
+    // --- Hover and focus -------------------------------------------------
+    const startHoverMotion = (m: IslandMotion) => {
+      const { cx } = m.island
+      m.sparkles.forEach((sparkle, i) => {
+        const p = { t: 0 }
+        m.hoverTweens.push(
+          gsap.to(p, {
+            t: 1,
+            duration: 1.3,
+            ease: 'power1.in',
+            repeat: -1,
+            delay: i * 0.32,
+            onUpdate: () => {
+              const x = MEMORY_BALL_START.x + (cx - MEMORY_BALL_START.x) * p.t
+              const y = MEMORY_BALL_START.y + (tipYOf(m) - MEMORY_BALL_START.y) * p.t
+              sparkle.setAttribute('cx', x.toFixed(1))
+              sparkle.setAttribute('cy', y.toFixed(1))
+              sparkle.style.opacity = Math.sin(Math.PI * p.t).toFixed(2)
+            },
+          }),
+        )
+      })
+      m.particles.forEach((particle, i) => {
+        m.hoverTweens.push(
+          gsap.to(particle, {
+            keyframes: { y: [0, -36, -72], opacity: [0, 1, 0], easeEach: 'none' },
+            duration: 1.5 + (i % 3) * 0.3,
+            ease: 'sine.out',
+            repeat: -1,
+            delay: i * 0.18,
+          }),
+        )
+      })
+    }
+
+    const stopHoverMotion = (m: IslandMotion) => {
+      m.hoverTweens.forEach((t) => t.kill())
+      m.hoverTweens = []
+      gsap.to([...m.sparkles, ...m.particles], { opacity: 0, duration: 0.25, overwrite: 'auto' })
+    }
+
+    let hoveredCount = 0
     const setHovered = (m: IslandMotion, on: boolean) => {
-      for (const node of [m.group, m.lineGroup, m.label]) node?.classList.toggle('is-hovered', on)
-      const lift = on && window.matchMedia(MOTION_OK).matches ? -ISLAND_MOTION.hoverLift : 0
+      hoveredCount += on ? 1 : -1
+      el.classList.toggle('has-hover', hoveredCount > 0)
+      for (const node of [m.group, m.lineGroup, m.label, m.shelfGlow]) node?.classList.toggle('is-hovered', on)
+
+      const moving = on && motionOk()
       gsap.to(m.state, {
-        lift,
+        lift: moving ? -ISLAND_MOTION.hoverLift : 0,
+        scale: moving ? ISLAND_MOTION.hoverScale : 1,
         duration: ISLAND_MOTION.hoverDuration,
         ease: 'power2.out',
         overwrite: 'auto',
         onUpdate: () => apply(m),
       })
+      if (moving) startHoverMotion(m)
+      else stopHoverMotion(m)
     }
 
-    const listeners: [Element, string, () => void][] = []
+    const listeners: [EventTarget, string, () => void][] = []
     islands.forEach((m) => {
       const enter = () => {
         window.clearTimeout(m.leaveTimer)
         m.hovers += 1
-        if (m.hovers === 1) setHovered(m, true)
+        if (m.hovers === 1 && !m.group?.classList.contains('is-hovered')) setHovered(m, true)
       }
       const leave = () => {
         m.hovers = Math.max(0, m.hovers - 1)
         // Short wait, so moving between the island and its label doesn't drop the hover.
         m.leaveTimer = window.setTimeout(() => {
-          if (m.hovers === 0) setHovered(m, false)
+          if (m.hovers === 0 && m.group?.classList.contains('is-hovered')) setHovered(m, false)
         }, LEAVE_DELAY_MS)
       }
-      for (const target of [m.group, m.label]) {
+      const pairs: [EventTarget | null, string, () => void][] = [
+        [m.group, 'pointerenter', enter],
+        [m.group, 'pointerleave', leave],
+        [m.label, 'pointerenter', enter],
+        [m.label, 'pointerleave', leave],
+        [m.label, 'focus', enter],
+        [m.label, 'blur', leave],
+      ]
+      for (const [target, type, fn] of pairs) {
         if (!target) continue
-        target.addEventListener('pointerenter', enter)
-        target.addEventListener('pointerleave', leave)
-        listeners.push([target, 'pointerenter', enter], [target, 'pointerleave', leave])
+        target.addEventListener(type, fn)
+        listeners.push([target, type, fn])
       }
     })
 
-    // Idle motion: only when reduced motion is off.
+    // --- Idle motion (only when reduced motion is off) ----------------------
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
       const { bobAmplitude: amp, bobHalfCycleMin: min, bobHalfCycleMax: max } = ISLAND_MOTION
@@ -111,24 +186,53 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
             onUpdate: () => apply(m),
           },
         )
-        if (m.glow) {
-          gsap.fromTo(
-            m.glow,
-            { opacity: 0.35 },
-            { opacity: 0.9, duration: 2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -i * 0.7 },
-          )
-        }
+        // Pulse each glow stroke on its own (no group opacity, which is slow to repaint).
+        gsap.fromTo(
+          m.glow,
+          { attr: { 'stroke-opacity': 0.45 } },
+          { attr: { 'stroke-opacity': 1 }, duration: 2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -i * 0.7 },
+        )
       })
 
       gsap.to(el.querySelectorAll('.island-spin'), { rotation: 360, transformOrigin: '50% 50%', duration: 10, ease: 'none', repeat: -1 })
       gsap.to(el.querySelectorAll('.island-blink'), { opacity: 0.2, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-      gsap.to(el.querySelectorAll('.island-twinkle'), { opacity: 0.25, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 })
+      gsap.to(el.querySelectorAll('.island-twinkle'), {
+        opacity: 0.3,
+        duration: 1.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        stagger: { each: 0.23, from: 'random' },
+      })
+
+      // A pebble drops from under a random island every few seconds.
+      const pebbles = Array.from(el.querySelectorAll<SVGPathElement>('.falling-pebble'))
+      let next = 0
+      let timer: gsap.core.Tween | null = null
+      const [minGap, maxGap] = ISLAND_MOTION.pebbleEvery
+      const dropPebble = () => {
+        const m = islands[Math.floor(Math.random() * islands.length)]
+        const pebble = pebbles[next++ % pebbles.length]
+        if (pebble) {
+          const { cx, width, depth, topY } = m.island
+          const x = cx + (Math.random() - 0.5) * width * 0.35
+          const y = topY + offsetOf(m) + depth * (0.6 + Math.random() * 0.25)
+          gsap.set(pebble, { x, y, rotation: 0, opacity: 1, scale: 0.8 + Math.random() * 0.6, transformOrigin: '50% 50%' })
+          gsap.to(pebble, { y: y + 240 + Math.random() * 60, rotation: 200, duration: 2.6, ease: 'power2.in' })
+          gsap.to(pebble, { opacity: 0, duration: 1, delay: 1.6 })
+        }
+        timer = gsap.delayedCall(gsap.utils.random(minGap, maxGap), dropPebble)
+      }
+      timer = gsap.delayedCall(1.5, dropPebble)
 
       return () => {
+        timer?.kill()
         islands.forEach((m) => {
           gsap.killTweensOf(m.state)
+          stopHoverMotion(m)
           m.state.bob = 0
           m.state.lift = 0
+          m.state.scale = 1
           apply(m)
         })
       }
@@ -139,8 +243,10 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
       listeners.forEach(([target, type, fn]) => target.removeEventListener(type, fn))
       islands.forEach((m) => {
         window.clearTimeout(m.leaveTimer)
+        m.hoverTweens.forEach((t) => t.kill())
         gsap.killTweensOf(m.state)
       })
+      el.classList.remove('has-hover')
       applyAll.current = () => {}
     }
   }, [root])

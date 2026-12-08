@@ -13,7 +13,7 @@ body,
 
 body {
   overflow: hidden;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 .app {
@@ -22,59 +22,192 @@ body {
   background: var(--sky-top);
 }
 
-.scene {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Scene container: the SVG and the HTML overlays share this box. */
+.scene-root {
   position: fixed;
+  inset: 0;
+}
+
+.scene {
+  position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
 }
 
-.app__title {
+/* In the island layer, only the islands themselves catch the pointer. */
+.scene--interactive .island {
+  pointer-events: visiblePainted;
+}
+
+/* ---------------------------------------------------------------------------
+   Intro text
+   --------------------------------------------------------------------------- */
+
+.intro-title {
   position: absolute;
   top: 6vh;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
   white-space: nowrap;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(1.6rem, 3.3vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--title-text);
   text-shadow:
     0 0 18px var(--title-glow),
     0 2px 2px var(--title-glow);
+  pointer-events: none;
 }
 
-/* Scene container: the SVG and the HTML label overlay share this box. */
-.scene-root {
-  position: fixed;
-  inset: 0;
+/* Untyped letters keep their space, so the title doesn't shift while typing. */
+.intro-title__rest {
+  visibility: hidden;
 }
 
-/* Islands */
-.island {
-  cursor: pointer;
+.intro-cursor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.12em;
 }
 
-.island-line__core {
-  transition: stroke-width 0.3s ease;
+.intro-cursor::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  top: 0.05em;
+  bottom: 0;
+  width: 0.08em;
+  border-radius: 0.04em;
+  background: currentColor;
+  animation: cursor-blink 1s steps(1) infinite;
 }
 
-.island-line__highlight {
+.intro-cursor--done::after {
+  animation: cursor-blink 1s steps(1) 3, cursor-hide 0s 3s forwards;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro-prompt {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(15px, 1.5vw, 26px);
+  font-weight: 500;
+  color: var(--prompt-text);
+  text-shadow: 0 0 12px rgba(20, 10, 34, 0.9);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 1s ease;
+  pointer-events: none;
 }
 
-.island-line.is-hovered .island-line__core {
-  stroke-width: 3;
-}
-
-.island-line.is-hovered .island-line__highlight {
+.intro-prompt--shown {
   opacity: 1;
 }
 
-/* Island labels: real HTML, positioned over the SVG. */
+/* ---------------------------------------------------------------------------
+   Islands and lines
+   --------------------------------------------------------------------------- */
+
+.island {
+  cursor: pointer;
+  transition: filter 0.35s ease;
+}
+
+.island-glow,
+.island-particles {
+  pointer-events: none;
+}
+
+.island-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.island.is-hovered .island-glow {
+  opacity: 1;
+}
+
+/* The other islands dim a little while one is hovered. */
+.scene-root.has-hover .island:not(.is-hovered) {
+  filter: brightness(0.72) saturate(0.85);
+}
+
+/* Lines fade with stroke-opacity on each line, not group opacity, which is slow to repaint. */
+.island-line line {
+  transition:
+    stroke-opacity 0.35s ease,
+    stroke-width 0.35s ease;
+}
+
+.scene-root.has-hover .island-line:not(.is-hovered) > line,
+.scene-root.has-hover .island-line:not(.is-hovered) .island-line__glow line {
+  stroke-opacity: 0.4;
+}
+
+.island-line__highlight line {
+  stroke-opacity: 0;
+}
+
+.island-line.is-hovered .island-line__core {
+  stroke-width: 4;
+}
+
+.island-line.is-hovered .island-line__highlight line {
+  stroke-opacity: 1;
+}
+
+.line-sparkle,
+.falling-pebble {
+  pointer-events: none;
+}
+
+/* Shelf section behind the hovered island glows brighter. */
+.shelf-glow {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.shelf-glow.is-hovered {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Island labels: real buttons, positioned over the SVG
+   --------------------------------------------------------------------------- */
+
 .island-labels {
   position: absolute;
   inset: 0;
@@ -88,6 +221,7 @@ body {
 
 .island-label {
   display: inline-block;
+  margin: 0;
   pointer-events: auto;
   cursor: pointer;
   padding: 0.3em 0.95em;
@@ -95,24 +229,64 @@ body {
   border-radius: 999px;
   background: var(--label-bg);
   color: var(--title-text);
+  font-family: 'Nunito', system-ui, sans-serif;
   font-size: clamp(11px, calc(var(--scene-scale) * 18px), 20px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(43, 35, 80, 0.18);
-  transition: box-shadow 0.3s ease;
+  transform-origin: 50% 100%;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
 }
 
 .island-label.is-hovered {
+  background: var(--island-colour-dark);
+  border-color: var(--island-colour);
+  color: #fff;
+  transform: scale(1.08);
   box-shadow:
-    0 2px 8px rgba(43, 35, 80, 0.18),
-    0 0 14px 2px var(--label-glow);
+    0 2px 10px rgba(43, 35, 80, 0.25),
+    0 0 16px 2px var(--island-colour);
 }
 
+.island-label:focus-visible {
+  outline: 3px solid var(--label-glow);
+  outline-offset: 3px;
+}
+
+.scene-root.has-hover .island-label:not(.is-hovered) {
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: no movement. Colour and brightness changes still fade.
+   --------------------------------------------------------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .island-line__core,
-  .island-line__highlight,
   .island-label {
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .island-label.is-hovered {
+    transform: none;
+  }
+
+  .intro-cursor::after {
+    animation: none;
+  }
+
+  .intro-prompt {
     transition: none;
   }
 }

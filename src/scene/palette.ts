@@ -9,10 +9,6 @@ export const palette = {
   cloudLight: '#ffffff',
   cloudShade: '#e4dcf5',
 
-  // Distant hills
-  hillFar: '#c4bce6',
-  hillNear: '#a59dd8',
-
   // Plateau
   plateauFar: '#f7c9a8',
   plateauNear: '#f0a284',
@@ -41,6 +37,23 @@ export const palette = {
 
   // Haze
   haze: '#b9a3d9',
+
+  // Canyon depths
+  canyonAbyss: '#140a22',
+  mist: '#8a78bf',
+  dust: '#f3dcc8',
+  pebble: '#7d68b8',
+  islandShadow: '#1c0f2e',
+
+  // Memory shelves
+  shelfBody: '#3a2866',
+  shelfFrame: '#6a55a8',
+  shelfCap: '#8b77c9',
+  shelfLedge: '#43336f',
+  shelfHaze: '#e7c3dc',
+  ballExtraA: '#c99bff',
+  ballExtraB: '#ff9e7a',
+  ballExtraC: '#9fe7ff',
 
   // Island rock (shared by every island)
   rockHighlight: '#ece4ff',
@@ -101,6 +114,24 @@ export const palette = {
   platformSide: '#b7a2e3',
   platformShade: '#6d58a8',
   platformGlow: '#ffe4a0',
+
+  // Island string lights
+  bulbWarm: '#ffe08a',
+  bulbPink: '#ffb3d1',
+  bulbMint: '#b8ffe0',
+  wire: '#4a3a7a',
+
+  // Extra object accents
+  glass: '#d8ecff',
+  roofRed: '#ef5b5b',
+  carYellow: '#ffcc4d',
+  stageLight: '#fff3c4',
+  chalk: '#2f5d50',
+  backpack: '#ff7a59',
+  blanketRed: '#f26b6b',
+
+  // Hover effects
+  sparkle: '#fff6d6',
 
   // Island labels
   labelBg: 'rgba(255, 255, 255, 0.88)',
