@@ -1,10 +1,11 @@
 import { useEffect, useState, type CSSProperties } from 'react'
+import '@fontsource/caveat/latin-700.css'
 import { TYPING } from '../scene/intro/introTiming'
 import { ISLANDS, VIEW_WIDTH } from '../scene/layout'
 import { viewBoxToScreen, type SceneTransform } from '../scene/viewport'
 
 const TITLE = "Welcome to Hakeem's World"
-/** The title in parts. "Hakeem's" gets its own font (see NAME_FONTS), in the same colour. */
+/** The title in parts. "Hakeem's" is in Caveat 700, in the same colour. */
 const PARTS = [
   { text: 'Welcome to ', name: false },
   { text: "Hakeem's", name: true },
@@ -12,29 +13,12 @@ const PARTS = [
 ] as const
 const REDUCE = '(prefers-reduced-motion: reduce)'
 
-/**
- * TEMPORARY: 4 fonts for "Hakeem's" to compare, picked with ?title=1 to ?title=4 (default 1).
- * Only the chosen font is downloaded. Once one is picked, keep it and remove the rest.
- */
-const NAME_FONTS = [
-  { family: 'Caveat', weight: 700, load: () => import('@fontsource/caveat/latin-700.css') },
-  { family: 'Pacifico', weight: 400, load: () => import('@fontsource/pacifico/latin-400.css') },
-  { family: 'Baloo 2', weight: 800, load: () => import('@fontsource/baloo-2/latin-800.css') },
-  { family: 'Permanent Marker', weight: 400, load: () => import('@fontsource/permanent-marker/latin-400.css') },
-] as const
-const NAME_STYLE = (() => {
-  const n = Number(new URLSearchParams(window.location.search).get('title'))
-  return n >= 1 && n <= NAME_FONTS.length ? n : 1
-})()
-const NAME_FONT = NAME_FONTS[NAME_STYLE - 1]
 /** The longest the title waits for the name's font before it shows anyway, in ms. */
 const FONT_WAIT_MS = 2000
 
 /** Resolves once the name's font has downloaded (or after FONT_WAIT_MS), so it never swaps in mid-title. */
 const nameFontReady: Promise<void> = Promise.race([
-  NAME_FONT.load()
-    .then(() => document.fonts.load(`${NAME_FONT.weight} 1em "${NAME_FONT.family}"`, "Hakeem's"))
-    .then(() => undefined),
+  document.fonts.load('700 1em "Caveat"', "Hakeem's").then(() => undefined),
   new Promise<void>((resolve) => window.setTimeout(resolve, FONT_WAIT_MS)),
 ]).catch(() => undefined)
 
@@ -111,7 +95,6 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
               <span
                 key={part.text}
                 className={part.name ? 'intro-title__name' : undefined}
-                style={part.name ? { fontFamily: `'${NAME_FONT.family}', 'Fredoka', cursive`, fontWeight: NAME_FONT.weight } : undefined}
               >
                 {part.text.slice(0, count)}
                 {hasCursor && <span className={`intro-cursor${finished ? ' intro-cursor--done' : ''}`} />}

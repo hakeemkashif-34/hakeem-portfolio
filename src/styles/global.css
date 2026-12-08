@@ -112,6 +112,8 @@ body:has(.app--scene) {
 
 /* "Hakeem's" only changes font (set inline by IntroText); it keeps the title's colour. */
 .intro-title__name {
+  font-family: 'Caveat', 'Fredoka', cursive;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -171,13 +173,20 @@ body:has(.app--scene) {
   transition: opacity 0.8s ease;
 }
 
-/* "memory" stands out: bold and warm, with a golden glow. No underline. */
+/* "memory" stands out: bold, bright yellow, with a thin dark outline and a soft dark shadow. No underline. */
 .intro-prompt__memory {
   font-weight: 700;
   color: var(--memory-text);
   text-shadow:
-    0 0 12px var(--memory-glow),
-    0 1px 2px var(--prompt-glow);
+    1px 0 0 var(--memory-glow),
+    -1px 0 0 var(--memory-glow),
+    0 1px 0 var(--memory-glow),
+    0 -1px 0 var(--memory-glow),
+    1px 1px 0 var(--memory-glow),
+    -1px 1px 0 var(--memory-glow),
+    1px -1px 0 var(--memory-glow),
+    -1px -1px 0 var(--memory-glow),
+    0 2px 6px var(--memory-glow);
 }
 
 .intro-prompt--shown {

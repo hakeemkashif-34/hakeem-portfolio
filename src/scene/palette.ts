@@ -155,8 +155,8 @@ export const palette = {
   // Prompt under the title
   promptText: '#2b2350',
   promptGlow: 'rgba(255, 255, 255, 0.75)',
-  memoryText: '#8a320a',
-  memoryGlow: 'rgba(255, 196, 92, 0.85)',
+  memoryText: '#ffe14d',
+  memoryGlow: 'rgba(36, 24, 70, 0.9)',
 
   // Title
   titleText: '#2b2350',

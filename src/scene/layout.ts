@@ -41,7 +41,11 @@ export type IslandSpec = {
   readonly width: number
   /** Rock height, from the top surface down to the bottom tip. */
   readonly depth: number
-  /** Where the bottom edge of the label sits (just above the objects under it). */
+  /**
+   * Where the bottom edge of the label sits. Every label is the same distance (24 units, 20px at 1440x900)
+   * above its island's tallest art: the glass tower, robot arm, house and hoop, arch, and bell tower.
+   * Measured from the rendered art; re-measure if the art changes.
+   */
   readonly labelY: number
 }
 
@@ -52,11 +56,11 @@ export type IslandSpec = {
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 260, topY: 520, width: 276, depth: 122, labelY: 335 },
-  { id: 'projects', name: 'Projects', cx: 605, topY: 510, width: 276, depth: 122, labelY: 347 },
-  { id: 'about', name: 'About Me', cx: 960, topY: 494, width: 296, depth: 132, labelY: 326 },
-  { id: 'leadership', name: 'Leadership', cx: 1315, topY: 510, width: 276, depth: 122, labelY: 361 },
-  { id: 'education', name: 'Education', cx: 1660, topY: 520, width: 276, depth: 122, labelY: 364 },
+  { id: 'work', name: 'Work Experience', cx: 260, topY: 520, width: 276, depth: 122, labelY: 340.8 },
+  { id: 'projects', name: 'Projects', cx: 605, topY: 510, width: 276, depth: 122, labelY: 358.8 },
+  { id: 'about', name: 'About Me', cx: 960, topY: 494, width: 296, depth: 132, labelY: 357.6 },
+  { id: 'leadership', name: 'Leadership', cx: 1315, topY: 510, width: 276, depth: 122, labelY: 343.2 },
+  { id: 'education', name: 'Education', cx: 1660, topY: 520, width: 276, depth: 122, labelY: 349.2 },
 ]
 
 /** Objects on every island are drawn at this size, so they read clearly from a distance. */
