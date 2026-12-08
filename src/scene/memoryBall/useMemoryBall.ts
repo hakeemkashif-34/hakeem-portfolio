@@ -5,7 +5,7 @@ import { viewBoxToScreen, type SceneTransform } from '../viewport'
 import { ISLAND_COLOURS } from '../islands/islandColours'
 import { setTravel } from '../../navigation/travel'
 import { prefersReducedMotion } from '../../navigation/motion'
-import { BALL_SIZE, BALL_TIMING as T, TUBE_WIDTH } from './memoryBallTiming'
+import { BALL_SIZE, BALL_TIMING as T } from './memoryBallTiming'
 
 type Ball = { x: number; y: number; sx: number; sy: number; opacity: number }
 
@@ -40,9 +40,9 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
         const end = host.querySelector<HTMLElement>(`[data-island-line-end="${id}"]`)
         const wrap = host.querySelector<HTMLElement>(`[data-island-wrap="${id}"]`)
         const line = host.querySelector<HTMLElement>(`[data-island-line-group="${id}"]`)
-        const lineTube = layer?.querySelector<HTMLElement>('[data-line-tube]')
-        const lineTubeFront = layer?.querySelector<HTMLElement>('[data-line-tube-front]')
-        if (!layer || !tubeLayer || !ballEl || !tube || !flash || !end || !lineTube || !lineTubeFront) return resolve(true)
+        // The island's own line, which widens into a glass tube for the ball to travel in.
+        const lineTube = line?.querySelector<HTMLElement>('.island-line__tube')
+        if (!layer || !tubeLayer || !ballEl || !tube || !flash || !end || !lineTube) return resolve(true)
         const trail = [...layer.querySelectorAll<HTMLElement>('[data-ball-trail]')]
 
         const t = transformRef.current
@@ -70,28 +70,6 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
           return { x: a.left - b.left, y: a.top - b.top }
         }
 
-        // The line tube runs from the ball's resting point to the island's line end. It is sized once,
-        // then follows the bobbing island with a transform (a slight stretch, never a resize).
-        const tw = TUBE_WIDTH * s
-        const start = target()
-        const baseLength = Math.hypot(start.x - rest.x, start.y - rest.y) + tw
-        const tubes = [lineTube, lineTubeFront]
-        tubes.forEach((el) => {
-          el.style.width = `${baseLength.toFixed(1)}px`
-          el.style.transformOrigin = `${(tw / 2).toFixed(1)}px 50%`
-        })
-        const tubeState = { grow: 0, opacity: 0 }
-        const drawTube = () => {
-          const to = target()
-          const length = Math.hypot(to.x - rest.x, to.y - rest.y) + tw
-          const angle = Math.atan2(to.y - rest.y, to.x - rest.x)
-          const transform = `translate3d(${(rest.x - tw / 2).toFixed(1)}px, ${(rest.y - tw / 2).toFixed(1)}px, 0) rotate(${angle.toFixed(4)}rad) scale(${(length / baseLength).toFixed(4)}, ${Math.max(tubeState.grow, 0.02).toFixed(3)})`
-          tubes.forEach((el) => {
-            el.style.transform = transform
-            el.style.opacity = tubeState.opacity.toFixed(2)
-          })
-        }
-
         let finished = false
         const finish = (open: boolean) => {
           if (finished) return
@@ -106,6 +84,7 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
             tubeLayer.classList.remove('is-active')
             wrap?.classList.remove('is-arriving')
             line?.classList.remove('is-travelling')
+            gsap.set(lineTube, { scaleY: 0, opacity: 0 })
           }
           resolve(open)
         }
@@ -129,7 +108,7 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
         gsap.set(tube, { scaleY: 0, opacity: 1 })
         gsap.set(flash, { opacity: 0, scale: 0.6 })
         gsap.set(trail, { opacity: 0 })
-        drawTube()
+        gsap.set(lineTube, { scaleY: 0, opacity: 0 })
 
         const tl = gsap.timeline({ onComplete: () => finish(true) })
         // 1. Tube grows up from the platform.
@@ -143,10 +122,10 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
         tl.to(ball, { y: rest.y, duration: T.bounceDown, ease: 'power2.in', onUpdate: draw }, land + T.bounceUp)
         tl.to(flash, { keyframes: { opacity: [0, 1, 0], scale: [0.6, 1.2, 1.5] }, duration: 0.45, ease: 'power1.out' }, land)
         tl.to(tube, { opacity: 0, duration: 0.3 }, land + 0.05)
-        // 4. The island's line brightens and widens into a glass tube.
+        // 4. The island's line brightens and widens into a glass tube (it starts as thin as the line).
         const widen = land + T.bounceUp + T.bounceDown
         tl.call(() => line?.classList.add('is-travelling'), [], widen)
-        tl.to(tubeState, { grow: 1, opacity: 1, duration: T.lineTube, ease: 'back.out(1.4)', onUpdate: drawTube }, widen)
+        tl.fromTo(lineTube, { scaleY: 0.04, opacity: 0.4 }, { scaleY: 1, opacity: 1, duration: T.lineTube, ease: 'back.out(1.4)' }, widen)
         // 5. Through the tube to the island: speeds up out of the platform, slows into the island.
         const leave = widen + T.lineTube
         const progress = { p: 0 }
@@ -158,11 +137,13 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
             ease: 'power2.inOut',
             onStart: () => gsap.set(trail, { opacity: 1 }),
             onUpdate: () => {
+              // Along the tube's middle (from the platform to the line end), easing in from where the ball sits.
               const to = target()
-              ball.x = rest.x + (to.x - rest.x) * progress.p
-              ball.y = rest.y + (to.y - rest.y) * progress.p
+              const p = progress.p
+              const settle = (1 - p) ** 3
+              ball.x = platform.x + (to.x - platform.x) * p + (rest.x - platform.x) * settle
+              ball.y = platform.y + (to.y - platform.y) * p + (rest.y - platform.y) * settle
               draw()
-              drawTube()
               history.unshift({ x: ball.x, y: ball.y })
               history.length = Math.min(history.length, trail.length * 2 + 1)
               trail.forEach((dot, i) => {
@@ -173,12 +154,14 @@ export function useMemoryBall(root: RefObject<HTMLElement | null>, transform: Sc
           },
           leave,
         )
-        // 6. Arrives: the island glows, the ball melts into it and the tube fades.
+        // 6. Arrives: the island glows, the ball melts into it and the tube shrinks back into the line.
         const arrive = leave + T.travel
         tl.call(() => wrap?.classList.add('is-arriving'), [], arrive)
         tl.to(trail, { opacity: 0, duration: 0.2 }, arrive)
         tl.to(ball, { sx: 0.4, sy: 0.4, opacity: 0, duration: T.arrive, ease: 'power1.in', onUpdate: draw }, arrive)
-        tl.to(tubeState, { opacity: 0, duration: T.arrive, ease: 'power1.in', onUpdate: drawTube }, arrive)
+        tl.to(lineTube, { scaleY: 0.04, duration: T.arrive, ease: 'power2.in' }, arrive)
+        tl.to(lineTube, { opacity: 0, duration: 0.12 }, arrive + T.arrive - 0.12)
+        tl.call(() => line?.classList.remove('is-travelling'), [], arrive + T.arrive)
 
         // Skip on any click or key press. Added after this click has finished, so it doesn't skip itself.
         window.setTimeout(() => {

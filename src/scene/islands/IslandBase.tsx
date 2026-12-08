@@ -55,7 +55,6 @@ function buildRock(width: number, depth: number, seed: number) {
   })
   d += ` C${f(last.x + last.w * 0.6)},${f(last.y)} ${f(hw + 4)},${f(last.y * 0.5)} ${f(hw)},0 Z`
 
-  const highlights = lobes.map((l) => ({ cx: l.x - l.w * 0.3, cy: l.y * 0.55, rx: l.w * 0.4, ry: l.y * 0.22 }))
   const creaseLines = creases.map((cr) => `M${f(cr.x)},${f(cr.y)} Q${f(cr.x + (rand() - 0.5) * 4)},${f(cr.y * 0.82)} ${f(cr.x + (rand() - 0.5) * 6)},${f(cr.y * 0.62)}`)
   const streaks = lobes.flatMap((l) =>
     Array.from({ length: 2 }, () => {
@@ -70,7 +69,7 @@ function buildRock(width: number, depth: number, seed: number) {
     { x: lobes[3].x + 6, y: lobes[3].y + 16, r: Math.max(2.5, width * 0.011) },
   ]
 
-  return { d, highlights, creaseLines, streaks, pebbles }
+  return { d, creaseLines, streaks, pebbles }
 }
 
 /** Bulbs along the front of the rim, on an ellipse just outside the surface. */
@@ -99,9 +98,6 @@ function IslandBase({ id, width, depth, seed, children }: IslandBaseProps) {
     <g>
       <g className="island-rock">
         <path d={rock.d} fill="url(#rock-gradient)" />
-        {rock.highlights.map((h, i) => (
-          <ellipse key={i} cx={h.cx} cy={h.cy} rx={h.rx} ry={h.ry} fill={c.rockHighlight} opacity="0.18" />
-        ))}
         {rock.creaseLines.map((d, i) => (
           <path key={i} d={d} fill="none" stroke={c.rockTip} strokeWidth="2" strokeLinecap="round" opacity="0.35" />
         ))}

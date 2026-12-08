@@ -143,7 +143,7 @@ export const palette = {
   sparkle: '#fff6d6',
 
   // Island labels
-  labelBg: '#eef1f6',
+  labelBg: '#c9d1e0',
   labelText: '#1c1538',
 
   // Opening sequence (night)
@@ -154,30 +154,28 @@ export const palette = {
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Prompt under the title
-  promptBacking: 'rgba(238, 241, 246, 0.62)',
+  promptBacking: 'rgba(201, 209, 224, 0.72)',
   memoryText: '#c2501b',
   memoryGlow: 'rgba(255, 196, 92, 0.85)',
 
   // Title
   titleText: '#2b2350',
   titleGlow: 'rgba(255, 255, 255, 0.7)',
-  titleNavy: '#15307a',
-  highlighter: 'rgba(255, 220, 90, 0.9)',
 
   // Island pages (top bar, cards, text)
   pageInk: '#2b2350',
-  pageInkSoft: '#5a5078',
-  /** Soft grey-blue surfaces (never pure white behind text). */
-  pageCard: '#eef1f6',
-  pageCardEdge: '#d5dbe8',
-  pageTint: '#e2e7f0',
+  pageInkSoft: '#52496d',
+  /** Muted slate blue-grey surfaces (mid-tone, never white behind text). */
+  pageCard: '#c9d1e0',
+  pageCardEdge: '#a4aec4',
+  pageTint: '#bcc5d7',
   pageShadow: 'rgba(62, 36, 80, 0.14)',
-  pageBarBg: 'rgba(232, 236, 244, 0.9)',
+  pageBarBg: 'rgba(196, 205, 222, 0.94)',
   pageFocus: '#f0a830',
   statusGreen: '#2f9e6a',
-  statusGreenSoft: '#dff5ea',
-  statusGreenText: '#1b6e47',
-  errorRed: '#ad3326',
+  statusGreenSoft: '#b4d9c5',
+  statusGreenText: '#165a3a',
+  errorRed: '#902a20',
   terminalBody: '#2b2350',
   terminalBar: '#3b3270',
   terminalText: '#f6eedd',
@@ -187,12 +185,12 @@ export const palette = {
   contactDark: '#b86e12',
   contactLight: '#ffe2a6',
   /** Darker island shades: accent text on the cards, and behind white text (WCAG AA on every surface). */
-  workText: '#2d5bb0',
-  projectsText: '#17705f',
-  aboutText: '#94500e',
-  leadershipText: '#ad3a43',
-  educationText: '#454aad',
-  contactText: '#8f550b',
+  workText: '#264c94',
+  projectsText: '#12594b',
+  aboutText: '#78410b',
+  leadershipText: '#8b2e36',
+  educationText: '#3f449e',
+  contactText: '#734409',
 
   // Dev-only debug overlay
   debugBand: '#00c2ff',

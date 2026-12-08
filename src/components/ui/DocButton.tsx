@@ -5,19 +5,11 @@ type DocKey = keyof typeof site.documents
 
 /**
  * Opens a PDF from public/docs/ in a new tab.
- * Until the file is added, it shows as a disabled button with "Coming soon".
+ * If the file is not there at build time, the button is not shown.
  */
 function DocButton({ doc, label, className = '' }: { doc: DocKey; label: string; className?: string }) {
+  if (!__DOCS_AVAILABLE__[doc]) return null
   const classes = `button button--primary ${className}`.trim()
-  if (!__DOCS_AVAILABLE__[doc]) {
-    return (
-      <button type="button" className={classes} disabled title={site.ui.comingSoon}>
-        <Icon name="document" />
-        <span>{label}</span>
-        <span className="button__note">{site.ui.comingSoon}</span>
-      </button>
-    )
-  }
   return (
     <a className={classes} href={site.documents[doc]} target="_blank" rel="noopener">
       <Icon name="document" />

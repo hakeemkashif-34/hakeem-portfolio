@@ -4,41 +4,39 @@ import { ISLANDS, VIEW_WIDTH } from '../scene/layout'
 import { viewBoxToScreen, type SceneTransform } from '../scene/viewport'
 
 const TITLE = "Welcome to Hakeem's World"
-/** The title in parts. The name part gets its own style (see TITLE_STYLE). */
+/** The title in parts. "Hakeem's" gets its own font (see NAME_FONTS), in the same colour. */
 const PARTS = [
   { text: 'Welcome to ', name: false },
-  { text: 'Hakeem', name: true },
-  { text: "'s World", name: false },
+  { text: "Hakeem's", name: true },
+  { text: ' World', name: false },
 ] as const
 const REDUCE = '(prefers-reduced-motion: reduce)'
 
 /**
- * TEMPORARY: 4 looks for "Hakeem" to compare, picked with ?title=1 to ?title=4 (default 1).
- * 1 solid navy, 2 highlighter swipe, 3 handwritten, 4 hand-drawn underline.
- * Once one is chosen, keep it and remove the rest.
+ * TEMPORARY: 4 fonts for "Hakeem's" to compare, picked with ?title=1 to ?title=4 (default 1).
+ * Only the chosen font is downloaded. Once one is picked, keep it and remove the rest.
  */
-const TITLE_STYLE = (() => {
+const NAME_FONTS = [
+  { family: 'Caveat', weight: 700, load: () => import('@fontsource/caveat/latin-700.css') },
+  { family: 'Pacifico', weight: 400, load: () => import('@fontsource/pacifico/latin-400.css') },
+  { family: 'Baloo 2', weight: 800, load: () => import('@fontsource/baloo-2/latin-800.css') },
+  { family: 'Permanent Marker', weight: 400, load: () => import('@fontsource/permanent-marker/latin-400.css') },
+] as const
+const NAME_STYLE = (() => {
   const n = Number(new URLSearchParams(window.location.search).get('title'))
-  return n >= 1 && n <= 4 ? n : 1
+  return n >= 1 && n <= NAME_FONTS.length ? n : 1
 })()
-if (TITLE_STYLE === 3) void import('@fontsource/caveat/latin-700.css')
+const NAME_FONT = NAME_FONTS[NAME_STYLE - 1]
+/** The longest the title waits for the name's font before it shows anyway, in ms. */
+const FONT_WAIT_MS = 2000
 
-/** Highlighter swipe (style 2) and underline (style 4), drawn by hand in a 100 x 20 box and stretched to the word. */
-function NameMark() {
-  if (TITLE_STYLE === 2)
-    return (
-      <svg className="intro-title__mark intro-title__mark--swipe" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 6 C 20 3, 45 4, 70 3 S 96 4, 98 5 L 97 15 C 80 17, 55 16, 30 17 S 6 16, 3 15 Z" />
-      </svg>
-    )
-  if (TITLE_STYLE === 4)
-    return (
-      <svg className="intro-title__mark intro-title__mark--underline" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M3 12 C 22 7, 48 9, 70 8 S 92 7, 97 9" />
-      </svg>
-    )
-  return null
-}
+/** Resolves once the name's font has downloaded (or after FONT_WAIT_MS), so it never swaps in mid-title. */
+const nameFontReady: Promise<void> = Promise.race([
+  NAME_FONT.load()
+    .then(() => document.fonts.load(`${NAME_FONT.weight} 1em "${NAME_FONT.family}"`, "Hakeem's"))
+    .then(() => undefined),
+  new Promise<void>((resolve) => window.setTimeout(resolve, FONT_WAIT_MS)),
+]).catch(() => undefined)
 
 /** Highest label bottom, in viewBox units. */
 const LABEL_Y = Math.min(...ISLANDS.map((i) => i.labelY))
@@ -74,9 +72,19 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
   const [reduce] = useState(() => window.matchMedia(REDUCE).matches)
   const [typed, setTyped] = useState(reduce ? TITLE.length : 0)
   const finished = skipped || typed >= TITLE.length
+  // Typing waits for the name's font, so "Hakeem's" is in its font from the first letter.
+  const [fontReady, setFontReady] = useState(false)
 
   useEffect(() => {
-    if (reduce || skipped) return
+    let live = true
+    void nameFontReady.then(() => live && setFontReady(true))
+    return () => {
+      live = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (reduce || skipped || !fontReady) return
     let count = 0
     let timer = window.setTimeout(function step() {
       count += 1
@@ -84,14 +92,14 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
       if (count < TITLE.length) timer = window.setTimeout(step, TYPING.letter * 1000)
     }, TYPING.start * 1000)
     return () => window.clearTimeout(timer)
-  }, [reduce, skipped])
+  }, [reduce, skipped, fontReady])
 
   const shown = finished ? TITLE.length : typed
   const showPrompt = finished && introDone
 
   return (
     <div className="intro-text" style={{ '--title-max': `${maxTitleSize(transform).toFixed(1)}px` } as CSSProperties}>
-      <h1 className="intro-title" data-title-style={TITLE_STYLE}>
+      <h1 className="intro-title" style={{ visibility: fontReady ? undefined : 'hidden' }}>
         <span className="visually-hidden">{TITLE}</span>
         <span aria-hidden="true">
           {PARTS.map((part, i) => {
@@ -102,9 +110,9 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
             return (
               <span
                 key={part.text}
-                className={part.name ? `intro-title__name${count === part.text.length ? ' intro-title__name--done' : ''}` : undefined}
+                className={part.name ? 'intro-title__name' : undefined}
+                style={part.name ? { fontFamily: `'${NAME_FONT.family}', 'Fredoka', cursive`, fontWeight: NAME_FONT.weight } : undefined}
               >
-                {part.name && <NameMark />}
                 {part.text.slice(0, count)}
                 {hasCursor && <span className={`intro-cursor${finished ? ' intro-cursor--done' : ''}`} />}
                 {count < part.text.length && <span className="intro-title__rest">{part.text.slice(count)}</span>}

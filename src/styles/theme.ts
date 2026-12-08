@@ -19,10 +19,6 @@ export const sceneThemeVars = {
   '--label-bg': c.labelBg,
   '--label-text': c.labelText,
   '--label-glow': c.lineGlow,
-  // "Hakeem" in the title
-  '--title-navy': c.titleNavy,
-  '--highlighter': c.highlighter,
-  '--name-underline': c.workMain,
   // Memory ball tube
   '--tube-edge': c.tubeEdge,
   '--tube-side': c.tubeSide,

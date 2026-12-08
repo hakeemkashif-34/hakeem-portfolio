@@ -318,7 +318,12 @@
 }
 
 .button--block {
+  box-sizing: border-box;
   width: 100%;
+  min-width: 0;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
 }
 
 .button:disabled {
@@ -327,17 +332,6 @@
   box-shadow: none;
   border-color: var(--card-edge);
   cursor: not-allowed;
-}
-
-.button__note {
-  font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.85;
-}
-
-.button__note::before {
-  content: '·';
-  margin-right: 6px;
 }
 
 .icon {

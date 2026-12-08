@@ -34,11 +34,15 @@ function ConnectCard() {
           )
         })}
       </ul>
-      <h3 className="connect-card__docs-title">{contact.documentsTitle}</h3>
-      <div className="doc-row">
-        <DocButton doc="resume" label={site.ui.viewResume} />
-        <DocButton doc="transcript" label={site.ui.viewTranscript} />
-      </div>
+      {(__DOCS_AVAILABLE__.resume || __DOCS_AVAILABLE__.transcript) && (
+        <>
+          <h3 className="connect-card__docs-title">{contact.documentsTitle}</h3>
+          <div className="doc-row">
+            <DocButton doc="resume" label={site.ui.viewResume} />
+            <DocButton doc="transcript" label={site.ui.viewTranscript} />
+          </div>
+        </>
+      )}
     </Card>
   )
 }

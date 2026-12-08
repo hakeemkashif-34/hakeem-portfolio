@@ -13,6 +13,17 @@ export const experiencePage = {
 
 export const experience: ExperienceEntry[] = [
   {
+    id: 'fullscript',
+    category: 'industry',
+    company: 'Fullscript',
+    website: 'https://fullscript.com',
+    role: 'Software Engineer Intern',
+    incoming: true,
+    dates: 'Placeholder: dates',
+    tags: [],
+    bullets: ['Placeholder: what you will work on.'],
+  },
+  {
     id: 'shopify',
     category: 'industry',
     company: 'Shopify',
@@ -26,17 +37,6 @@ export const experience: ExperienceEntry[] = [
       'Migrated **14 deprecated Polaris text instances** across **11 React components**, keeping accessible headings, layouts and typography.',
       'Expanded **Playwright** end-to-end coverage across **4 custom-data areas**, restored **3 skipped metaobject tests** in CI, and stabilized flaky tests with precise selectors and **GraphQL**-based setup and cleanup.',
     ],
-  },
-  {
-    id: 'fullscript',
-    category: 'industry',
-    company: 'Fullscript',
-    website: 'https://fullscript.com',
-    role: 'Software Engineer Intern',
-    incoming: true,
-    dates: 'Placeholder: dates',
-    tags: [],
-    bullets: ['Placeholder: what you will work on.'],
   },
   {
     id: 'kma-tri-star',

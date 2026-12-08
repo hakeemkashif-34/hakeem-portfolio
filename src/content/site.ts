@@ -32,7 +32,6 @@ export const site = {
     viewResume: 'View Resume',
     viewFullResume: 'View Full Resume',
     viewTranscript: 'View Transcript',
-    comingSoon: 'Coming soon',
     getInTouch: 'Get in touch',
     incoming: 'Incoming',
     opensInNewTab: '(opens in a new tab)',
