@@ -9,10 +9,6 @@ export const palette = {
   cloudLight: '#ffffff',
   cloudShade: '#e4dcf5',
 
-  // Distant hills
-  hillFar: '#c4bce6',
-  hillNear: '#a59dd8',
-
   // Plateau
   plateauFar: '#f7c9a8',
   plateauNear: '#f0a284',
@@ -42,6 +38,119 @@ export const palette = {
   // Haze
   haze: '#b9a3d9',
 
+  // Canyon depths
+  canyonAbyss: '#140a22',
+  mist: '#8a78bf',
+  dust: '#f3dcc8',
+  pebble: '#7d68b8',
+  islandShadow: '#1c0f2e',
+
+  // Memory shelves
+  shelfBody: '#3a2866',
+  shelfFrame: '#6a55a8',
+  shelfCap: '#8b77c9',
+  shelfLedge: '#43336f',
+  shelfHaze: '#e7c3dc',
+  /** Soft grey wash that tones the shelves down so the islands stand out. */
+  shelfGrey: '#c9c3d8',
+
+  // Island rock (shared by every island)
+  rockHighlight: '#ece4ff',
+  rockLight: '#cdbdf2',
+  rockMid: '#9f88d8',
+  rockDark: '#634e9e',
+  rockTip: '#3f3070',
+  rockStreak: '#5a4692',
+
+  // Island surfaces: light, main, dark
+  workLight: '#b4d5fc',
+  workMain: '#5b9bf0',
+  workDark: '#3567c4',
+  projectsLight: '#aef0da',
+  projectsMain: '#4cc3a0',
+  projectsDark: '#22897d',
+  aboutLight: '#ffe2a6',
+  aboutMain: '#ffb454',
+  aboutDark: '#e0822a',
+  leadershipLight: '#ffc9d0',
+  leadershipMain: '#ff8b9a',
+  leadershipDark: '#e8615a',
+  educationLight: '#c6c9fa',
+  educationMain: '#7f84e2',
+  educationDark: '#5257bf',
+
+  // Shared object accents
+  windowLit: '#ffe58a',
+  windowDark: '#2f4f99',
+  screen: '#2b2350',
+  screenGlow: '#8fd3ff',
+  screenInner: '#1e1a3d',
+  screenNight: '#2e2a5a',
+  screenSoft: '#3b3270',
+  wood: '#a8704a',
+  woodDark: '#7a4c32',
+  metal: '#5b5f7a',
+  metalLight: '#b9bdd4',
+  cream: '#fff6e8',
+  leafLight: '#7fd88a',
+  leaf: '#3fae6a',
+  leafDark: '#2b7f55',
+  trunk: '#8a5a3c',
+  gold: '#ffd166',
+  goldDeep: '#f0a830',
+  signalRed: '#ff4d5e',
+  codePink: '#ff8fc7',
+  codeBlue: '#7cc4ff',
+  codeGold: '#ffd166',
+  codeMint: '#9bf2c8',
+
+  // Lines to the islands
+  lineCore: '#fff0c2',
+  lineGlow: '#ffc861',
+
+  // Memory ball platform
+  platformTop: '#f3e6ff',
+  platformSide: '#b7a2e3',
+  platformShade: '#6d58a8',
+  platformGlow: '#ffe4a0',
+
+  // Island string lights
+  bulbWarm: '#ffe08a',
+  bulbPink: '#ffb3d1',
+  bulbMint: '#b8ffe0',
+  wire: '#4a3a7a',
+
+  // Extra object accents
+  glass: '#d8ecff',
+  roofRed: '#ef5b5b',
+  carYellow: '#ffcc4d',
+  stageLight: '#fff3c4',
+  chalk: '#2f5d50',
+  backpack: '#ff7a59',
+  blanketRed: '#f26b6b',
+
+  // Dims an island (other islands on hover, and sleeping islands at night)
+  islandShade: '#1d1a33',
+
+  // Hover effects
+  sparkle: '#fff6d6',
+
+  // Island labels
+  labelBg: '#ffffff',
+  labelText: '#1c1538',
+
+  // Opening sequence (night)
+  nightSkyTop: '#0b1033',
+  nightSkyHorizon: '#24245a',
+  nightVeil: '#070a22',
+  nightTitle: '#f3f1ff',
+  nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
+
+  // Prompt under the title
+  promptBacking: 'rgba(255, 255, 255, 0.6)',
+  memoryText: '#c2501b',
+  memoryGlow: 'rgba(255, 196, 92, 0.85)',
+
   // Title
   titleText: '#2b2350',
   titleGlow: 'rgba(255, 255, 255, 0.7)',
@@ -49,4 +158,5 @@ export const palette = {
   // Dev-only debug overlay
   debugBand: '#00c2ff',
   debugClear: '#ff3d7f',
+  debugPoint: '#00ff9c',
 } as const

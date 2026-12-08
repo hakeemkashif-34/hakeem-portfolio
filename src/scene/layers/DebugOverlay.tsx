@@ -1,5 +1,5 @@
 import { palette as c } from '../palette'
-import { CLEAR_ZONE, ISLAND_BAND, MEMORY_BALL_START, VIEW_WIDTH, SAFE_X } from '../layout'
+import { CLEAR_ZONE, ISLAND_BAND, ISLAND_POINTS, MEMORY_BALL_START, VIEW_WIDTH, SAFE_X } from '../layout'
 
 /** Dev-only outlines of the island band, clear zone and memory ball start. */
 function DebugOverlay() {
@@ -16,6 +16,13 @@ function DebugOverlay() {
       <line x1={SAFE_X.left} y1="0" x2={SAFE_X.left} y2="1080" stroke={c.debugBand} opacity="0.5" />
       <line x1={SAFE_X.right} y1="0" x2={SAFE_X.right} y2="1080" stroke={c.debugBand} opacity="0.5" />
       <circle cx={MEMORY_BALL_START.x} cy={MEMORY_BALL_START.y} r="14" stroke={c.debugClear} strokeDasharray="none" />
+      {/* Resting island key points (they don't bob): tip and top surface centre. */}
+      {Object.entries(ISLAND_POINTS).map(([id, { tip, surfaceCentre }]) => (
+        <g key={id} stroke={c.debugPoint} strokeDasharray="none" strokeWidth="2">
+          <circle cx={tip.x} cy={tip.y} r="6" />
+          <path d={`M${surfaceCentre.x - 8},${surfaceCentre.y} h16 M${surfaceCentre.x},${surfaceCentre.y - 8} v16`} />
+        </g>
+      ))}
     </g>
   )
 }

@@ -13,7 +13,7 @@ body,
 
 body {
   overflow: hidden;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 .app {
@@ -22,26 +22,526 @@ body {
   background: var(--sky-top);
 }
 
-.scene {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Scene container: every layer and the HTML overlays share this box. Its background is the sky. */
+.scene-root {
   position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* A full-screen group that shifts with the mouse. Moving it is a compositor-only shift. */
+.parallax-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Still, full-screen art. Drawn once. */
+.scene {
+  position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.app__title {
+/* A small SVG for one moving thing. */
+.sprite {
   position: absolute;
-  top: 6vh;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cloud-sprite {
+  will-change: transform;
+}
+
+/* Hidden tab: stop CSS animations too (GSAP is paused in usePauseWhenHidden). */
+.scene-root.is-paused,
+.scene-root.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Intro text
+   --------------------------------------------------------------------------- */
+
+.intro-text {
+  position: absolute;
+  top: 3.5vh;
   left: 50%;
   transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-title {
   margin: 0;
   white-space: nowrap;
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: min(clamp(1.6rem, 3.3vw, 3.4rem), var(--title-max, 3.4rem));
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--title-text);
   text-shadow:
     0 0 18px var(--title-glow),
     0 2px 2px var(--title-glow);
+  transition:
+    color 1s ease,
+    text-shadow 1s ease;
+}
+
+/* Untyped letters keep their space, so the title doesn't shift while typing. */
+.intro-title__rest {
+  visibility: hidden;
+}
+
+.intro-cursor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+
+.intro-cursor::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  top: 0.05em;
+  bottom: 0;
+  width: 0.08em;
+  border-radius: 0.04em;
+  background: currentColor;
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+.intro-cursor--done::after {
+  animation: cursor-blink 1s steps(1) 3, cursor-hide 0s 3s forwards;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro-prompt {
+  display: inline-block;
+  margin: 0.45em 0 0;
+  padding: 0.2em 0.9em 0.25em;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: max(16px, min(clamp(19px, 1.95vw, 34px), calc(var(--title-max, 3.4rem) * 0.6)));
+  font-weight: 600;
+  color: var(--title-text);
+  /* Soft light backing, so clouds or shelves behind never get in the way. */
+  background: var(--prompt-backing);
+  box-shadow: 0 0 18px 10px var(--prompt-backing);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* "memory" stands out: bold, warm and glowing, with a soft underline. */
+.intro-prompt__memory {
+  font-weight: 700;
+  color: var(--memory-text);
+  text-shadow: 0 0 10px var(--memory-glow);
+  text-decoration: underline;
+  text-decoration-color: var(--memory-glow);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
+}
+
+.intro-prompt--shown {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Opening sequence: the scene starts at night and each island wakes in turn.
+   Removing .is-night fades everything to day.
+   --------------------------------------------------------------------------- */
+
+.scene-root.is-night .night-layer {
+  opacity: 1;
+}
+
+.scene-root.is-night .intro-title {
+  color: var(--night-title);
+  text-shadow:
+    0 0 22px var(--night-title-glow),
+    0 0 6px var(--night-title-glow);
+}
+
+/* Sleeping islands are covered by their dark shade, not a CSS filter, so waking is just a fade. */
+.scene-root.is-night .island-shade {
+  transition: opacity 0.6s ease;
+}
+
+.scene-root.is-night .island-wrap:not(.is-awake) .island-shade {
+  opacity: 0.86;
+}
+
+.scene-root.is-night .island-line:not(.is-awake) {
+  opacity: 0.12;
+}
+
+.island-label-anchor {
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+
+.scene-root.is-night .island-label-anchor:not(.is-awake) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Night sky and veil: plain CSS gradients that fade out when day comes. */
+.night-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+  will-change: opacity;
+}
+
+.night-layer--veil {
+  inset: -60px;
+}
+
+/* The light that travels up each line in the opening sequence. */
+.charge {
+  position: absolute;
+  height: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.charge__beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--s) * -7px);
+  height: calc(var(--s) * 14px);
+  border-radius: 999px;
+  background: linear-gradient(transparent, var(--line-glow-soft) 25%, var(--line-core) 44%, var(--line-core) 56%, var(--line-glow-soft) 75%, transparent);
+  transform-origin: 0 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.charge__orb {
+  position: absolute;
+  left: calc(var(--s) * -14px);
+  top: calc(var(--s) * -14px);
+  width: calc(var(--s) * 28px);
+  height: calc(var(--s) * 28px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Skipping jumps straight to the end, with no fades. */
+.scene-root.intro-skip,
+.scene-root.intro-skip * {
+  transition: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Islands and lines
+   --------------------------------------------------------------------------- */
+
+/* One island: a small layer that bobs, lifts and scales with a CSS transform. */
+.island-wrap {
+  position: absolute;
+  will-change: transform;
+}
+
+.island-art,
+.island-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Only the painted island catches the pointer. */
+.island-art .island {
+  cursor: pointer;
+  pointer-events: visiblePainted;
+}
+
+/* A dark copy of the island's exact shape, faded in to dim it. Cheaper than a CSS filter. */
+.island-shade {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.scene-root.has-hover .island-wrap:not(.is-hovered) .island-shade {
+  opacity: 0.3;
+}
+
+.island-glow,
+.island-particle,
+.twinkle-light,
+.island-twinkles {
+  position: absolute;
+  pointer-events: none;
+}
+
+.island-twinkles {
+  inset: 0;
+}
+
+.island-glow {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.island-wrap.is-hovered .island-glow {
+  opacity: 1;
+}
+
+.island-particle,
+.line-sparkle {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.twinkle-light {
+  border-radius: 50%;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Lines: a rotated strip from the platform to each tip. Following the island is a transform. */
+.island-line {
+  position: absolute;
+  height: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.35s ease;
+}
+
+.island-line__glow,
+.island-line__core,
+.island-line__highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+}
+
+.island-line__glow {
+  top: calc(var(--s) * -8px);
+  height: calc(var(--s) * 16px);
+  background: linear-gradient(transparent, var(--line-glow-faint) 20%, var(--line-glow-soft) 40%, var(--line-glow-soft) 60%, var(--line-glow-faint) 80%, transparent);
+  will-change: opacity;
+}
+
+.island-line__core {
+  top: max(-0.75px, calc(var(--s) * -1.1px));
+  height: max(1.5px, calc(var(--s) * 2.2px));
+  background: var(--line-core);
+  opacity: 0.9;
+  transition: transform 0.35s ease;
+}
+
+.island-line__highlight {
+  top: calc(var(--s) * -11px);
+  height: calc(var(--s) * 22px);
+  background: linear-gradient(transparent, var(--line-glow-soft) 25%, var(--line-core) 45%, var(--line-core) 55%, var(--line-glow-soft) 75%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: opacity;
+}
+
+.island-line.is-hovered .island-line__highlight {
+  opacity: 0.8;
+}
+
+.island-line.is-hovered .island-line__core {
+  transform: scaleY(1.8);
+}
+
+.scene-root.has-hover .island-line:not(.is-hovered) {
+  opacity: 0.4;
+}
+
+.line-sparkle {
+  position: absolute;
+  left: calc(var(--s) * -7px);
+  top: calc(var(--s) * -7px);
+  width: calc(var(--s) * 14px);
+  height: calc(var(--s) * 14px);
+}
+
+/* Zero-size marker at the far end of each line, used by the alignment checks. */
+.island-line__end {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.falling-pebble {
+  position: absolute;
+  left: calc(var(--s) * -4px);
+  top: calc(var(--s) * -4px);
+  width: calc(var(--s) * 8px);
+  height: calc(var(--s) * 8px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Shelf lights and canyon dust: tiny layers that only fade or move. */
+.shelf-glow,
+.shelf-twinkle,
+.dust-speck {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.shelf-glow {
+  transition: opacity 0.4s ease;
+  will-change: opacity;
+}
+
+.shelf-glow.is-hovered {
+  opacity: 1;
+}
+
+.shelf-twinkle {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--sparkle) 45%, transparent);
+  will-change: opacity;
+}
+
+.dust-speck {
+  border-radius: 50%;
+  background: var(--dust);
+  will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------------------
+   Island labels: real buttons, positioned over the SVG
+   --------------------------------------------------------------------------- */
+
+.island-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.island-label-anchor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.island-label {
+  display: inline-block;
+  margin: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0.28em 0.9em;
+  border: 3px solid var(--island-colour);
+  border-radius: 999px;
+  background: var(--label-bg);
+  color: var(--label-text);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: clamp(13px, calc(var(--scene-scale) * 23px), 26px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow:
+    0 3px 0 var(--island-colour-dark),
+    0 6px 16px rgba(20, 12, 45, 0.35);
+  transform-origin: 50% 100%;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.island-label.is-hovered {
+  background: var(--island-colour-dark);
+  border-color: var(--island-colour);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow:
+    0 2px 10px rgba(43, 35, 80, 0.25),
+    0 0 16px 2px var(--island-colour);
+}
+
+.island-label:focus-visible {
+  outline: 3px solid var(--label-glow);
+  outline-offset: 3px;
+}
+
+.scene-root.has-hover .island-label:not(.is-hovered) {
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: no movement. Colour and brightness changes still fade.
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .island-label {
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      opacity 0.35s ease;
+  }
+
+  .island-label.is-hovered {
+    transform: none;
+  }
+
+  .intro-cursor::after {
+    animation: none;
+  }
+
+  .intro-prompt,
+  .intro-title {
+    transition: none;
+  }
 }
