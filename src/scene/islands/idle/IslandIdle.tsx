@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { IslandId, IslandSpec } from '../../layout'
+import { OBJECT_SCALE, type IslandId, type IslandSpec } from '../../layout'
 import type { Box } from '../../box'
 import WorkIdle from './WorkIdle'
 import ProjectsIdle from './ProjectsIdle'
@@ -23,7 +23,8 @@ function IslandIdle({ island, box, s }: { island: IslandSpec; box: Box; s: numbe
   const Idle = IDLE[island.id]
   return (
     <div className="island-idle" data-island-idle={island.id} style={{ left: (island.cx - box.x) * s, top: (island.topY - box.y) * s }}>
-      <Idle s={s} />
+      {/* The art's objects are drawn OBJECT_SCALE larger than island units (IslandBase), so these are too. */}
+      <Idle s={s * OBJECT_SCALE} />
     </div>
   )
 }

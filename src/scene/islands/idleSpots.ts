@@ -3,8 +3,9 @@
 /** About Me: where the basketball rests on the grass. */
 export const BALL_REST = { x: 40, y: 10 }
 
-/** Leadership: the student at the whiteboard. */
-export const STUDENT = { x: 34, y: -8, size: 0.82 }
+/** Leadership: the megaphone, and its 2 sound lines (inner, outer) in the megaphone's own units. */
+export const MEGAPHONE = { x: -96, y: 16 }
+export const SOUND_LINES = ['M30,-18 q5,9 0,18', 'M36,-22 q7,13 0,26']
 
 /** Education: where the bell hangs from its post. */
 export const BELL_PIVOT = { x: -58, y: -42 }

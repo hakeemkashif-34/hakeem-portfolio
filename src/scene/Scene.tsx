@@ -99,7 +99,7 @@ function Scene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }
   useIslandMotion(rootRef, transform, gate)
   useParallax(rootRef, transform.scale, gate)
   useAmbientMotion(rootRef, transform)
-  useIslandIdle(rootRef, transform)
+  useIslandIdle(rootRef, transform, gate)
   useIntroSequence(rootRef, gate, playIntro, onIntroDone)
   usePauseWhenHidden(rootRef)
   useMemoryBall(rootRef, transform)

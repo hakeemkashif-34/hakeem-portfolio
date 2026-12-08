@@ -5,19 +5,43 @@ import SmallTree from './SmallTree'
 import Bush from './Bush'
 import { RACKS, TOWER, TOWER_ROWS, MONITOR_XS, rackLeds, towerWindow, type Rack, type Tower } from './workParts'
 
-/** A monitor on a stand. (x, y) is the bottom of the stand, on the desk. The code on it scrolls (idle/WorkIdle.tsx). */
-function Monitor({ x, y }: { x: number; y: number }) {
+// Rows of "code" on a monitor: indent, length, colour.
+type CodeRow = [number, number, string]
+
+const LEFT_CODE: CodeRow[] = [
+  [0, 16, c.codePink],
+  [4, 20, c.codeBlue],
+  [4, 12, c.codeGold],
+  [8, 16, c.codeMint],
+  [4, 10, c.codeBlue],
+  [0, 8, c.codePink],
+]
+
+const RIGHT_CODE: CodeRow[] = [
+  [0, 12, c.codeGold],
+  [4, 22, c.codeMint],
+  [8, 14, c.codePink],
+  [8, 18, c.codeBlue],
+  [4, 8, c.codeGold],
+  [0, 14, c.codeMint],
+]
+
+/** A monitor on a stand, with code on the screen. (x, y) is the bottom of the stand, on the desk. */
+function Monitor({ x, y, code }: { x: number; y: number; code: CodeRow[] }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect x={-3} y={-8} width={6} height={8} fill={c.metal} />
       <rect x={-9} y={-2} width={18} height={2.5} rx="1" fill={c.metal} />
       <rect x={-19} y={-36} width={38} height={29} rx="3" fill={c.screen} />
       <rect x={-16.5} y={-33.5} width={33} height={24} rx="1.5" fill={c.screenInner} />
+      {code.map(([indent, len, colour], i) => (
+        <rect key={i} x={-14 + indent} y={-31 + i * 3.6} width={len} height={2} rx="1" fill={colour} />
+      ))}
     </g>
   )
 }
 
-/** A server cabinet. Its status lights flicker (idle/WorkIdle.tsx). */
+/** A server cabinet with blinking status lights. */
 function ServerRack({ x, base, height }: Rack) {
   return (
     <g>
@@ -26,7 +50,7 @@ function ServerRack({ x, base, height }: Rack) {
       {rackLeds({ x, base, height }).map(({ x: lx, y: ly, u }) => (
         <g key={u}>
           <rect x={x + 3} y={ly - 3.5} width={18} height={7} rx="1" fill={c.screenNight} />
-          <circle cx={lx} cy={ly} r="1.4" fill={u % 3 === 1 ? c.codeGold : c.codeMint} />
+          <circle className={u % 2 ? 'island-blink' : undefined} cx={lx} cy={ly} r="1.4" fill={u % 3 === 1 ? c.codeGold : c.codeMint} />
           <rect x={x + 10} y={ly - 1} width={9} height={2} rx="1" fill={c.workLight} opacity="0.55" />
         </g>
       ))}
@@ -34,7 +58,7 @@ function ServerRack({ x, base, height }: Rack) {
   )
 }
 
-/** A glass office tower with a shaded side, rows of windows and a blinking antenna. */
+/** A glass office tower with a shaded side, rows of windows (some flicker, idle/WorkIdle.tsx) and a blinking antenna. */
 function GlassTower({ x, base, width, height }: Tower) {
   const top = base - height
   return (
@@ -73,8 +97,8 @@ function WorkIsland({ island }: { island: IslandSpec }) {
         <rect x={-46} y={3} width={92} height={3} fill={c.woodDark} />
         <rect x={-42} y={6} width={4} height={16} fill={c.woodDark} />
         <rect x={38} y={6} width={4} height={16} fill={c.woodDark} />
-        {MONITOR_XS.map((mx) => (
-          <Monitor key={mx} x={mx} y={-2} />
+        {MONITOR_XS.map((mx, i) => (
+          <Monitor key={mx} x={mx} y={-2} code={i ? RIGHT_CODE : LEFT_CODE} />
         ))}
         {/* Keyboard and mouse */}
         <rect x={-16} y={-6} width={30} height={5} rx="1.5" fill={c.metalLight} />

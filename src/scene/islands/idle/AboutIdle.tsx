@@ -2,20 +2,11 @@ import { palette as c } from '../../palette'
 import IdlePart from './IdlePart'
 import { BALL_REST } from '../idleSpots'
 
-/** About Me: a basketball goes through the hoop now and then, and the house lights switch on and off (useIslandIdle). */
+/** About Me: one basketball shot through the hoop (useIslandIdle). */
 function AboutIdle({ s }: { s: number }) {
   const r = 6.5
   return (
     <>
-      {/* Covers that switch the right window and the attic window off. */}
-      <IdlePart s={s} box={{ x: 13, y: -45, w: 18, h: 16 }} name="house-light" hidden>
-        <rect x={14} y={-44} width={16} height={14} rx="1" fill={c.windowDark} stroke={c.woodDark} strokeWidth="1.5" />
-        <path d="M22,-44 V-30 M14,-37 H30" stroke={c.woodDark} strokeWidth="1.2" />
-      </IdlePart>
-      <IdlePart s={s} box={{ x: -13, y: -75, w: 14, h: 14 }} name="house-light" hidden>
-        <circle cx={-6} cy={-68} r={6} fill={c.windowDark} stroke={c.woodDark} strokeWidth="1.5" />
-      </IdlePart>
-
       <IdlePart s={s} box={{ x: BALL_REST.x - r, y: BALL_REST.y - r, w: r * 2, h: r * 2 }} name="basketball">
         <circle cx={BALL_REST.x} cy={BALL_REST.y} r={r} fill={c.backpack} />
         <g transform={`translate(${BALL_REST.x} ${BALL_REST.y})`}>

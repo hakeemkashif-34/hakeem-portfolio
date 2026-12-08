@@ -27,7 +27,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 
 ## Folder structure
 - `src/scene/`: background and islands
-- `src/scene/islands/idle/`: each island's small looping animations, as layers over the art (run by `useIslandIdle`)
+- `src/scene/islands/idle/`: each island's small animation, as layers over the art (run by `useIslandIdle`): once as the island wakes, then only while it is hovered
 - `src/islands/`: one folder per island page
 - `src/pages/`: the home page, Contact and Not Found
 - `src/components/`: shared UI (`layout/` for the top bar and page frame, `ui/` for cards, tags, tabs, buttons)

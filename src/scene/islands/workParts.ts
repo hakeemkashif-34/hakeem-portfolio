@@ -15,11 +15,9 @@ export const MONITOR_XS = [-20, 20]
 
 export const TOWER_ROWS = 10
 
-export const rackUnits = (r: Rack) => Math.floor((r.height - 6) / 9)
-
 /** Status light centres down a rack, one per unit. */
 export const rackLeds = (r: Rack) =>
-  Array.from({ length: rackUnits(r) }, (_, u) => ({ x: r.x + 6.5, y: r.base - r.height + 7.5 + u * 9, u }))
+  Array.from({ length: Math.floor((r.height - 6) / 9) }, (_, u) => ({ x: r.x + 6.5, y: r.base - r.height + 7.5 + u * 9, u }))
 
 /** One tower window (row * 3 + column): position, size and whether it is lit. */
 export function towerWindow(t: Tower, i: number) {

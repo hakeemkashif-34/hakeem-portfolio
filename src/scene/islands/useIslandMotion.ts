@@ -7,6 +7,10 @@ import type { IntroGate } from '../intro/introGate'
 import { lineFromStart } from './lineGeometry'
 
 const LEAVE_DELAY_MS = 60
+
+/** Fired on the scene root when an island's hover (or keyboard focus) starts or ends. */
+export const ISLAND_HOVER = 'islandhover'
+export type IslandHover = { id: IslandId; on: boolean }
 const MOTION_OK = '(prefers-reduced-motion: no-preference)'
 
 type IslandMotion = {
@@ -156,6 +160,8 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
       hoveredCount += on ? 1 : -1
       el.classList.toggle('has-hover', hoveredCount > 0)
       for (const node of [m.wrap, m.line, m.label, m.shelfGlow]) node?.classList.toggle('is-hovered', on)
+      // useIslandIdle plays this island's own animation while it is hovered.
+      el.dispatchEvent(new CustomEvent<IslandHover>(ISLAND_HOVER, { detail: { id: m.island.id, on } }))
 
       const moving = on && motionOk()
       gsap.to(m.state, {
@@ -249,7 +255,7 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
         }
       })
 
-      gate.onWake((id) => idle.get(id)?.forEach((t) => t.play()))
+      const stopWake = gate.onWake((id) => idle.get(id)?.forEach((t) => t.play()))
 
       // A pebble drops from under a random awake island every few seconds.
       const pebbles = Array.from(el.querySelectorAll<HTMLElement>('.falling-pebble'))
@@ -276,7 +282,7 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, transform: 
 
       return () => {
         timer?.kill()
-        gate.onWake(null)
+        stopWake()
         islands.forEach((m) => {
           gsap.killTweensOf(m.state)
           stopHoverMotion(m)

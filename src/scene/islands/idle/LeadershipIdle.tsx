@@ -1,16 +1,29 @@
 import { palette as c } from '../../palette'
 import IdlePart from './IdlePart'
-import { STUDENT } from '../idleSpots'
+import { MEGAPHONE, SOUND_LINES } from '../idleSpots'
 
-/** Leadership: the student raises a hand now and then (useIslandIdle). Their right arm is drawn here, not in the art. */
+// Boxes around each sound line, in the megaphone's own units.
+const BOXES = [
+  { x: 28, y: -20, w: 9, h: 22 },
+  { x: 34, y: -24, w: 11, h: 30 },
+]
+
+/** Leadership: the megaphone's 2 sound lines light up one at a time (useIslandIdle). */
 function LeadershipIdle({ s }: { s: number }) {
-  const { x, y, size } = STUDENT
-  const shoulder = { x: x + 5 * size, y: y - 13 * size }
-  const hand = { x: x + 8 * size, y: y - 4 * size }
   return (
-    <IdlePart s={s} box={{ x: shoulder.x - 2, y: shoulder.y - 2, w: 6, h: 11 }} origin={shoulder} name="student-arm">
-      <path d={`M${shoulder.x},${shoulder.y} L${hand.x},${hand.y}`} stroke={c.workMain} strokeWidth={3 * size} strokeLinecap="round" />
-    </IdlePart>
+    <>
+      {SOUND_LINES.map((d, i) => {
+        const b = BOXES[i]
+        return (
+          <IdlePart key={d} s={s} box={{ x: MEGAPHONE.x + b.x, y: MEGAPHONE.y + b.y, w: b.w, h: b.h }} name="sound-line" hidden>
+            <g transform={`translate(${MEGAPHONE.x} ${MEGAPHONE.y})`}>
+              <path d={d} fill="none" stroke={c.gold} strokeWidth="4.5" strokeLinecap="round" opacity="0.45" />
+              <path d={d} fill="none" stroke={c.stageLight} strokeWidth="2.4" strokeLinecap="round" />
+            </g>
+          </IdlePart>
+        )
+      })}
+    </>
   )
 }
 

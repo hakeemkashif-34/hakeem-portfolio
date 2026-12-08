@@ -4,7 +4,7 @@ import IslandBase from './IslandBase'
 import SmallTree from './SmallTree'
 import Bush from './Bush'
 import Figure from './Figure'
-import { STUDENT } from './idleSpots'
+import { MEGAPHONE, SOUND_LINES } from './idleSpots'
 
 const ARCH_BULBS = Array.from({ length: 11 }, (_, i) => {
   const a = Math.PI + (Math.PI * i) / 10
@@ -68,8 +68,7 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         ))}
         <rect x={-38} y={-62} width={14} height={2.2} rx="1" fill={c.workMain} opacity="0.8" />
         <Figure x={14} y={-8} fill={c.goldDeep} pose="point" size={1.05} />
-        {/* The student's right arm is drawn over the art, so it can be raised (idle/LeadershipIdle.tsx). */}
-        <Figure {...STUDENT} fill={c.workMain} pose="left-arm" />
+        <Figure x={34} y={-8} fill={c.workMain} size={0.82} />
       </g>
 
       {/* Screen on a stand with a play button */}
@@ -87,13 +86,13 @@ function LeadershipIsland({ island }: { island: IslandSpec }) {
         <rect x={-3} y={-38} width={6} height={10} rx="3" fill={c.screen} />
       </g>
 
-      {/* Megaphone with sound waves */}
-      <g transform="translate(-96 16)">
+      {/* Megaphone with sound waves (they light up in turn, idle/LeadershipIdle.tsx) */}
+      <g transform={`translate(${MEGAPHONE.x} ${MEGAPHONE.y})`}>
         <rect x={-4} y={-6} width={7} height={10} rx="2" fill={c.metal} />
         <path d="M0,-12 L22,-22 L22,4 L0,-4 Z" fill={c.leadershipDark} />
         <rect x={-6} y={-13} width={8} height={10} rx="2" fill={c.cream} />
         <ellipse cx={22} cy={-9} rx="3" ry="13" fill={c.cream} />
-        <path d="M30,-18 q5,9 0,18 M36,-22 q7,13 0,26" fill="none" stroke={c.cream} strokeWidth="2" strokeLinecap="round" />
+        <path d={SOUND_LINES.join(' ')} fill="none" stroke={c.cream} strokeWidth="2" strokeLinecap="round" />
       </g>
 
       {/* Front filler: small audience and bushes */}
