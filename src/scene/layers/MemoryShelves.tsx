@@ -10,25 +10,23 @@ const TILE_W = TILE_COLS * SPACING
 const TILE_H = TILE_ROWS * ROW
 /** Pattern origin, so shelf rows end exactly at the base. */
 const ORIGIN_Y = base % TILE_H
-const BALL_R = 5.3
-
-const EXTRAS = [c.ballExtraA, c.ballExtraB, c.ballExtraC]
+const BALL_R = 4.3
 
 /** Every ball colour used on the shelves, for the gradients. */
 const BALL_COLOURS = Array.from(
-  new Set([...ISLANDS.flatMap(({ id }) => [ISLAND_COLOURS[id].main, ISLAND_COLOURS[id].light]), ...EXTRAS]),
+  new Set(ISLANDS.flatMap(({ id }) => [ISLAND_COLOURS[id].main, ISLAND_COLOURS[id].light])),
 )
 
 const ballGradientId = (colour: string) => `ball-${colour.slice(1)}`
 const ballGlowId = (colour: string) => `ball-glow-${colour.slice(1)}`
 
-/** One pattern tile per section: mostly the island's colour, with a few others mixed in. */
+/** One pattern tile per section, in the island's own main and light colours only. */
 function buildTile(id: IslandId, seed: number) {
   const rand = seededRandom(seed)
   const { main, light } = ISLAND_COLOURS[id]
   return Array.from({ length: TILE_COLS * TILE_ROWS }, (_, i) => {
     const roll = rand()
-    const colour = roll < 0.62 ? main : roll < 0.78 ? light : EXTRAS[Math.floor(rand() * EXTRAS.length)]
+    const colour = roll < 0.7 ? main : light
     return { x: (i % TILE_COLS) * SPACING + SPACING / 2, y: Math.floor(i / TILE_COLS) * ROW + ROW / 2 - 0.5, colour }
   })
 }
@@ -109,6 +107,12 @@ export function ShelfDefs() {
         <stop offset="0.65" stopColor={c.shelfBody} stopOpacity="0" />
         <stop offset="1" stopColor={c.shelfBody} stopOpacity="0.85" />
       </linearGradient>
+      {/* Fades in from the top, so it never shows a hard edge against the sky. */}
+      <linearGradient id="far-shelf-haze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={c.shelfHaze} stopOpacity="0" />
+        <stop offset="0.35" stopColor={c.shelfHaze} stopOpacity="0.35" />
+        <stop offset="1" stopColor={c.shelfHaze} stopOpacity="0.4" />
+      </linearGradient>
       <linearGradient id="shelf-haze" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor={c.shelfHaze} stopOpacity="0" />
         <stop offset="0.6" stopColor={c.shelfHaze} stopOpacity="0.08" />
@@ -130,6 +134,8 @@ function TowerShape({ t, far }: { t: Tower; far?: boolean }) {
     <g>
       <rect x={t.x} y={t.top} width={t.w} height={h} fill={`url(#shelf-${t.section})`} />
       <rect x={t.x} y={t.top} width={t.w} height={h} fill="url(#shelf-shade)" />
+      {/* Greyed out a little, so the shelves stay faintly coloured but sit behind the islands. */}
+      <rect x={t.x} y={t.top} width={t.w} height={h} fill={c.shelfGrey} opacity="0.4" />
       <rect x={t.x - 3} y={t.top} width={4} height={h} fill={c.shelfFrame} />
       <rect x={t.x + t.w - 1} y={t.top} width={4} height={h} fill={c.shelfFrame} />
       <ellipse cx={t.x + t.w / 2} cy={t.top} rx={t.w / 2 + 4} ry={far ? 5 : 7} fill={c.shelfCap} />
@@ -147,7 +153,7 @@ function MemoryShelves() {
         {FAR_TOWERS.map((t) => (
           <TowerShape key={t.x} t={t} far />
         ))}
-        <rect x="-60" y={top} width={VIEW_WIDTH + 120} height={base - top} fill={c.shelfHaze} opacity="0.35" />
+        <rect x="-60" y={top} width={VIEW_WIDTH + 120} height={base - top} fill="url(#far-shelf-haze)" />
       </g>
       {NEAR_TOWERS.map((t) => (
         <TowerShape key={t.x} t={t} />

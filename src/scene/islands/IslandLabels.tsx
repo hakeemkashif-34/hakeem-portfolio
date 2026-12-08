@@ -9,6 +9,7 @@ function IslandLabels({ transform }: { transform: SceneTransform }) {
   const style = {
     '--scene-scale': transform.scale,
     '--label-bg': c.labelBg,
+    '--label-text': c.labelText,
     '--label-glow': c.lineGlow,
   } as CSSProperties
 
@@ -17,7 +18,7 @@ function IslandLabels({ transform }: { transform: SceneTransform }) {
       {ISLANDS.map((island) => {
         const anchor = viewBoxToScreen({ x: island.cx, y: island.labelY }, transform)
         return (
-          <div key={island.id} className="island-label-anchor" style={{ left: anchor.x, top: anchor.y }}>
+          <div key={island.id} className="island-label-anchor" data-island-anchor={island.id} style={{ left: anchor.x, top: anchor.y }}>
             <IslandLabel island={island} />
           </div>
         )

@@ -1,15 +1,17 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import gsap from 'gsap'
 import { PARALLAX } from './layout'
+import type { IntroGate } from './intro/introGate'
 
 /** Vertical parallax is this share of the horizontal. */
 const VERTICAL_SHARE = 0.6
 
 /**
  * Shifts each `[data-parallax]` layer a little with the mouse, by its own amount (in viewBox units).
- * The HTML labels carry the island amount, so they move with their islands. Off with reduced motion.
+ * The HTML labels carry the island amount, so they move with their islands.
+ * Off with reduced motion, and until the opening sequence is done.
  */
-export function useParallax(root: RefObject<HTMLElement | null>, scale: number) {
+export function useParallax(root: RefObject<HTMLElement | null>, scale: number, gate: IntroGate) {
   const scaleRef = useRef(scale)
   const renderRef = useRef<() => void>(() => {})
 
@@ -41,6 +43,7 @@ export function useParallax(root: RefObject<HTMLElement | null>, scale: number) 
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const onMove = (e: PointerEvent) => {
+        if (!gate.isReady()) return
         gsap.to(pos, {
           x: -((e.clientX / window.innerWidth) * 2 - 1),
           y: -((e.clientY / window.innerHeight) * 2 - 1),
@@ -64,5 +67,5 @@ export function useParallax(root: RefObject<HTMLElement | null>, scale: number) 
       mm.revert()
       renderRef.current = () => {}
     }
-  }, [root])
+  }, [root, gate])
 }

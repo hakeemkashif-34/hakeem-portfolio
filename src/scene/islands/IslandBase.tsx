@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { palette as c } from '../palette'
-import type { IslandId } from '../layout'
+import { OBJECT_SCALE, type IslandId } from '../layout'
 import { seededRandom } from '../random'
 import { ISLAND_COLOURS } from './islandColours'
 
@@ -119,7 +119,7 @@ function IslandBase({ id, width, depth, seed, children }: IslandBaseProps) {
       <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={`url(#surface-${id})`} />
       <ellipse cx={-rx * 0.12} cy={-ry * 0.2} rx={rx * 0.7} ry={ry * 0.55} fill={colours.light} opacity="0.35" />
 
-      {children}
+      <g transform={`scale(${OBJECT_SCALE})`}>{children}</g>
 
       {/* String lights along the front rim. */}
       <g className="island-bulbs">

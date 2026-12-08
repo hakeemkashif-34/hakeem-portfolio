@@ -7,7 +7,8 @@ const themeVars = {
   '--sky-top': palette.skyTop,
   '--title-text': palette.titleText,
   '--title-glow': palette.titleGlow,
-  '--prompt-text': palette.cream,
+  '--night-title': palette.nightTitle,
+  '--night-title-glow': palette.nightTitleGlow,
 } as CSSProperties
 
 function App() {

@@ -57,22 +57,29 @@ body {
    Intro text
    --------------------------------------------------------------------------- */
 
-.intro-title {
+.intro-text {
   position: absolute;
   top: 6vh;
   left: 50%;
   transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.intro-title {
   margin: 0;
   white-space: nowrap;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-size: clamp(1.6rem, 3.3vw, 3.4rem);
+  font-size: min(clamp(1.6rem, 3.3vw, 3.4rem), var(--title-max, 3.4rem));
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--title-text);
   text-shadow:
     0 0 18px var(--title-glow),
     0 2px 2px var(--title-glow);
-  pointer-events: none;
+  transition:
+    color 1s ease,
+    text-shadow 1s ease;
 }
 
 /* Untyped letters keep their space, so the title doesn't shift while typing. */
@@ -117,23 +124,75 @@ body {
 }
 
 .intro-prompt {
-  position: absolute;
-  left: 50%;
-  margin: 0;
-  transform: translate(-50%, -50%);
+  margin: 0.35em 0 0;
   white-space: nowrap;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
-  font-size: clamp(15px, 1.5vw, 26px);
+  font-size: max(14px, min(clamp(15px, 1.45vw, 25px), calc(var(--title-max, 3.4rem) * 0.46)));
   font-weight: 500;
-  color: var(--prompt-text);
-  text-shadow: 0 0 12px rgba(20, 10, 34, 0.9);
+  color: var(--title-text);
+  text-shadow:
+    0 0 14px var(--title-glow),
+    0 1px 2px var(--title-glow);
   opacity: 0;
-  transition: opacity 1s ease;
-  pointer-events: none;
+  transition: opacity 0.8s ease;
 }
 
 .intro-prompt--shown {
   opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Opening sequence: the scene starts at night and each island wakes in turn.
+   Removing .is-night fades everything to day.
+   --------------------------------------------------------------------------- */
+
+.night-layer {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.scene-root.is-night .night-layer {
+  opacity: 1;
+}
+
+.scene-root.is-night .intro-title {
+  color: var(--night-title);
+  text-shadow:
+    0 0 22px var(--night-title-glow),
+    0 0 6px var(--night-title-glow);
+}
+
+.scene-root.is-night .island {
+  transition: filter 0.6s ease;
+}
+
+.scene-root.is-night .island:not(.is-awake) {
+  filter: grayscale(1) brightness(0.45);
+}
+
+.scene-root.is-night .island-line:not(.is-awake) line {
+  stroke-opacity: 0.12;
+}
+
+.island-label-anchor {
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s;
+}
+
+.scene-root.is-night .island-label-anchor:not(.is-awake) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-charge {
+  pointer-events: none;
+}
+
+/* Skipping jumps straight to the end, with no fades. */
+.scene-root.intro-skip,
+.scene-root.intro-skip * {
+  transition: none !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -224,17 +283,19 @@ body {
   margin: 0;
   pointer-events: auto;
   cursor: pointer;
-  padding: 0.3em 0.95em;
-  border: 2px solid var(--island-colour);
+  padding: 0.28em 0.9em;
+  border: 3px solid var(--island-colour);
   border-radius: 999px;
   background: var(--label-bg);
-  color: var(--title-text);
+  color: var(--label-text);
   font-family: 'Nunito', system-ui, sans-serif;
-  font-size: clamp(11px, calc(var(--scene-scale) * 18px), 20px);
-  font-weight: 700;
+  font-size: clamp(13px, calc(var(--scene-scale) * 23px), 26px);
+  font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(43, 35, 80, 0.18);
+  box-shadow:
+    0 3px 0 var(--island-colour-dark),
+    0 6px 16px rgba(20, 12, 45, 0.35);
   transform-origin: 50% 100%;
   transition:
     background-color 0.35s ease,
@@ -286,7 +347,8 @@ body {
     animation: none;
   }
 
-  .intro-prompt {
+  .intro-prompt,
+  .intro-title {
     transition: none;
   }
 }

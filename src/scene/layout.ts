@@ -15,11 +15,8 @@ export const ISLAND_BAND = { top: 324, bottom: 648 } as const
 /** Bottom-centre area kept free of foreground pillars, for the memory ball. */
 export const CLEAR_ZONE = { left: 760, right: 1160, top: 800, bottom: 1080 } as const
 
-/** Where the memory ball starts: bottom centre, inside the clear zone, with room for the prompt below. */
+/** Where the memory ball starts: bottom centre, inside the clear zone. */
 export const MEMORY_BALL_START = { x: 960, y: 950 } as const
-
-/** Where the "Which memory..." prompt is centred, under the platform. */
-export const PROMPT_Y = 1050
 
 /** At 16:10 (e.g. 1440x900), "slice" crops 96 units off each side. Keep key art inside this. */
 export const SAFE_X = { left: 110, right: 1810 } as const
@@ -50,15 +47,19 @@ export type IslandSpec = {
 
 /**
  * The 5 islands, left to right, in a gentle arc: About Me highest and largest in the centre.
+ * Rims are at least 60 units apart, and the outer rims stay on screen at 1440x900 with full parallax.
  * Art and labels may rise above ISLAND_BAND.top (to about y 280), but must stay clear of the clouds.
  */
 export const ISLANDS: readonly IslandSpec[] = [
-  { id: 'work', name: 'Work Experience', cx: 245, topY: 525, width: 250, depth: 100, labelY: 361 },
-  { id: 'projects', name: 'Projects', cx: 590, topY: 500, width: 290, depth: 116, labelY: 356 },
-  { id: 'about', name: 'About Me', cx: 960, topY: 472, width: 306, depth: 122, labelY: 330 },
-  { id: 'leadership', name: 'Leadership', cx: 1330, topY: 500, width: 290, depth: 116, labelY: 368 },
-  { id: 'education', name: 'Education', cx: 1675, topY: 525, width: 250, depth: 100, labelY: 387 },
+  { id: 'work', name: 'Work Experience', cx: 243, topY: 530, width: 252, depth: 112, labelY: 345 },
+  { id: 'projects', name: 'Projects', cx: 587, topY: 505, width: 295, depth: 130, labelY: 342 },
+  { id: 'about', name: 'About Me', cx: 960, topY: 482, width: 311, depth: 137, labelY: 314 },
+  { id: 'leadership', name: 'Leadership', cx: 1333, topY: 505, width: 295, depth: 130, labelY: 356 },
+  { id: 'education', name: 'Education', cx: 1677, topY: 530, width: 252, depth: 112, labelY: 374 },
 ]
+
+/** Objects on every island are drawn at this size, so they read clearly from a distance. */
+export const OBJECT_SCALE = 1.14
 
 /** Bottom tip of the rock, where the island's line connects. */
 export const islandTip = (island: IslandSpec): Point => ({ x: island.cx, y: island.topY + island.depth })
@@ -90,10 +91,10 @@ export const ISLAND_MOTION = {
 /** Memory shelves along the horizon. Rows and ball spacing are a fixed grid so twinkles line up with balls. */
 export const SHELVES = {
   base: HORIZON_Y + 12,
-  rowHeight: 14,
-  ballSpacing: 12,
-  nearTop: [262, 330],
-  farTop: [300, 352],
+  rowHeight: 12,
+  ballSpacing: 10,
+  nearTop: [302, 370],
+  farTop: [340, 392],
 } as const
 
 /** Where each island's shelf section starts and ends (midpoints between island centres). */

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import gsap from 'gsap'
-import { ISLANDS, ISLAND_MOTION, MEMORY_BALL_START, type IslandSpec } from '../layout'
+import { ISLANDS, ISLAND_MOTION, MEMORY_BALL_START, type IslandId, type IslandSpec } from '../layout'
+import type { IntroGate } from '../intro/introGate'
 
 const LEAVE_DELAY_MS = 60
 const MOTION_OK = '(prefers-reduced-motion: no-preference)'
@@ -30,8 +31,9 @@ const tipYOf = (m: IslandMotion) => m.island.topY + offsetOf(m) + m.island.depth
  * Idle bob, line pulse, hover effects and falling pebbles for every island.
  * One state per island moves the island, the end of its line and its label together,
  * so the line always meets the bottom tip. With reduced motion on, hover only changes colour and brightness.
+ * During the opening sequence, an island stays still until the gate wakes it, and hover waits for `gate.isReady()`.
  */
-export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: number) {
+export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: number, gate: IntroGate) {
   const scaleRef = useRef(scale)
   const applyAll = useRef<() => void>(() => {})
 
@@ -141,6 +143,7 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
     const listeners: [EventTarget, string, () => void][] = []
     islands.forEach((m) => {
       const enter = () => {
+        if (!gate.isReady()) return
         window.clearTimeout(m.leaveTimer)
         m.hovers += 1
         if (m.hovers === 1 && !m.group?.classList.contains('is-hovered')) setHovered(m, true)
@@ -168,52 +171,73 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
     })
 
     // --- Idle motion (only when reduced motion is off) ----------------------
+    // Without motion, waking only records the island as awake.
+
     const mm = gsap.matchMedia()
     mm.add(MOTION_OK, () => {
       const { bobAmplitude: amp, bobHalfCycleMin: min, bobHalfCycleMax: max } = ISLAND_MOTION
+      const idle = new Map<IslandId, gsap.core.Tween[]>()
+
       islands.forEach((m, i) => {
+        const { id } = m.island
         const halfCycle = min + ((i * 0.37 + 0.2) % 1) * (max - min)
-        gsap.fromTo(
+        const scope = m.group
+        const tweens = [
+          gsap.fromTo(
+            m.state,
+            { bob: 0 },
+            { bob: amp, duration: halfCycle / 2, ease: 'sine.out', paused: true, immediateRender: false, onUpdate: () => apply(m) },
+          ),
+          // Pulse each glow stroke on its own (no group opacity, which is slow to repaint).
+          gsap.fromTo(
+            m.glow,
+            { attr: { 'stroke-opacity': 0.45 } },
+            { attr: { 'stroke-opacity': 1 }, duration: 2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true },
+          ),
+        ]
+        // After the first easing out, bob back and forth forever, starting where the first tween ends.
+        const bob = gsap.fromTo(
           m.state,
-          { bob: -amp },
-          {
-            bob: amp,
-            duration: halfCycle,
-            ease: 'sine.inOut',
-            yoyo: true,
-            repeat: -1,
-            delay: -((i * 1.7) % halfCycle), // start out of step with each other
-            onUpdate: () => apply(m),
-          },
+          { bob: amp },
+          { bob: -amp, duration: halfCycle, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true, immediateRender: false, onUpdate: () => apply(m) },
         )
-        // Pulse each glow stroke on its own (no group opacity, which is slow to repaint).
-        gsap.fromTo(
-          m.glow,
-          { attr: { 'stroke-opacity': 0.45 } },
-          { attr: { 'stroke-opacity': 1 }, duration: 2 + (i % 3) * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -i * 0.7 },
-        )
+        tweens[0].eventCallback('onComplete', () => void bob.play())
+        if (scope) {
+          tweens.push(
+            gsap.to(scope.querySelectorAll('.island-spin'), { rotation: 360, transformOrigin: '50% 50%', duration: 10, ease: 'none', repeat: -1, paused: true }),
+            gsap.to(scope.querySelectorAll('.island-blink'), { opacity: 0.2, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true }),
+            gsap.to(scope.querySelectorAll('.island-twinkle'), {
+              opacity: 0.3,
+              duration: 1.6,
+              ease: 'sine.inOut',
+              yoyo: true,
+              repeat: -1,
+              stagger: { each: 0.23, from: 'random' },
+              paused: true,
+            }),
+          )
+        }
+        idle.set(id, tweens)
+        if (gate.isAwake(id)) {
+          // Already awake (no intro): start mid-cycle so islands are out of step.
+          tweens.forEach((t) => t.play())
+          tweens[0].progress(1)
+          bob.progress(((i * 0.29) % 1) * 0.5).play()
+        }
       })
 
-      gsap.to(el.querySelectorAll('.island-spin'), { rotation: 360, transformOrigin: '50% 50%', duration: 10, ease: 'none', repeat: -1 })
-      gsap.to(el.querySelectorAll('.island-blink'), { opacity: 0.2, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 })
-      gsap.to(el.querySelectorAll('.island-twinkle'), {
-        opacity: 0.3,
-        duration: 1.6,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-        stagger: { each: 0.23, from: 'random' },
-      })
+      gate.onWake((id) => idle.get(id)?.forEach((t) => t.play()))
 
-      // A pebble drops from under a random island every few seconds.
+      // A pebble drops from under a random awake island every few seconds.
       const pebbles = Array.from(el.querySelectorAll<SVGPathElement>('.falling-pebble'))
       let next = 0
       let timer: gsap.core.Tween | null = null
       const [minGap, maxGap] = ISLAND_MOTION.pebbleEvery
       const dropPebble = () => {
-        const m = islands[Math.floor(Math.random() * islands.length)]
+        const awake = islands.filter((m) => gate.isAwake(m.island.id))
+        const m = awake[Math.floor(Math.random() * awake.length)]
         const pebble = pebbles[next++ % pebbles.length]
-        if (pebble) {
+        if (m && pebble) {
           const { cx, width, depth, topY } = m.island
           const x = cx + (Math.random() - 0.5) * width * 0.35
           const y = topY + offsetOf(m) + depth * (0.6 + Math.random() * 0.25)
@@ -227,6 +251,7 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
 
       return () => {
         timer?.kill()
+        gate.onWake(null)
         islands.forEach((m) => {
           gsap.killTweensOf(m.state)
           stopHoverMotion(m)
@@ -249,5 +274,5 @@ export function useIslandMotion(root: RefObject<HTMLElement | null>, scale: numb
       el.classList.remove('has-hover')
       applyAll.current = () => {}
     }
-  }, [root])
+  }, [root, gate])
 }

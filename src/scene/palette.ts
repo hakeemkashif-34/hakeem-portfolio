@@ -51,9 +51,8 @@ export const palette = {
   shelfCap: '#8b77c9',
   shelfLedge: '#43336f',
   shelfHaze: '#e7c3dc',
-  ballExtraA: '#c99bff',
-  ballExtraB: '#ff9e7a',
-  ballExtraC: '#9fe7ff',
+  /** Soft grey wash that tones the shelves down so the islands stand out. */
+  shelfGrey: '#c9c3d8',
 
   // Island rock (shared by every island)
   rockHighlight: '#ece4ff',
@@ -134,7 +133,15 @@ export const palette = {
   sparkle: '#fff6d6',
 
   // Island labels
-  labelBg: 'rgba(255, 255, 255, 0.88)',
+  labelBg: '#ffffff',
+  labelText: '#1c1538',
+
+  // Opening sequence (night)
+  nightSkyTop: '#0b1033',
+  nightSkyHorizon: '#24245a',
+  nightVeil: '#070a22',
+  nightTitle: '#f3f1ff',
+  nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Title
   titleText: '#2b2350',
