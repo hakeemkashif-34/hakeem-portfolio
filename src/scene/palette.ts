@@ -171,7 +171,9 @@ export const palette = {
   /** About Me intro links, each in a brand-like colour that stays readable on the dark terminal card. */
   linkFullscript: '#7fdc9c',
   linkShopify: '#bfe07a',
-  linkCarleton: '#ff7a7a',
+  linkKma: '#9ec2ff',
+  linkClearPath: '#f0d58c',
+  linkYoutube: '#ff7a7a',
   linkWoba: '#ffab66',
   pageInkSoft: '#c9c3e8',
   /** Dark purple surfaces with light text. Tint is the deeper shade (inputs, tags, inner panels). */

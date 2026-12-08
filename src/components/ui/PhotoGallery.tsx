@@ -40,7 +40,7 @@ function PhotoGallery({ photos, label, size = 'small' }: { photos: Photo[]; labe
     <>
       <ul className={`gallery gallery--${size}`} aria-label={label}>
         {photos.map((photo, i) => (
-          <li key={photo.src}>
+          <li key={photo.src} className={photo.wide ? 'gallery__item--wide' : undefined}>
             <button
               type="button"
               className="gallery__thumb"

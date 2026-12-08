@@ -4,7 +4,12 @@
 export type RichText = string
 
 /** A photo in /public/media/. `alt` describes it for screen readers. */
-export type Photo = { src: string; alt: string }
+export type Photo = {
+  src: string
+  alt: string
+  /** In a collage, the photo spans the full width. */
+  wide?: boolean
+}
 
 /** Up to 4 bullets per role. Keeps each card short. */
 export type Bullets = [] | [RichText] | [RichText, RichText] | [RichText, RichText, RichText] | [RichText, RichText, RichText, RichText]
@@ -36,6 +41,8 @@ export type Entry = {
   links?: { label: string; href: string }[]
   /** Optional heading with small pill blocks under the bullets ("What we cover"). Each pill has an emoji before its word. */
   topics?: { title: string; items: { emoji: string; label: string }[] }
+  /** Optional quote cards under the bullets ("What viewers say"), each with a small label and no names. */
+  quotes?: { title: string; label: string; items: string[] }
   /**
    * Optional thumbnail on the right of the card. Opens `href` in a new tab.
    * kind 'video': a play button in the middle. kind 'link': a label with an external-link icon over the image.

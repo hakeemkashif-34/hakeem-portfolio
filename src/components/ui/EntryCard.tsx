@@ -51,6 +51,21 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           ))}
         </ul>
       )}
+      {entry.quotes && (
+        <section className="entry-card__quotes" aria-labelledby={`${entry.id}-quotes`}>
+          <h3 className="entry-card__topics-title" id={`${entry.id}-quotes`}>
+            {entry.quotes.title}
+          </h3>
+          <div className="quote-list">
+            {entry.quotes.items.map((quote) => (
+              <figure key={quote} className="quote-card">
+                <blockquote className="quote-card__text">{quote}</blockquote>
+                <figcaption className="quote-card__label">{entry.quotes?.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       {entry.topics && (
         <section className="entry-card__topics" aria-labelledby={`${entry.id}-topics`}>
           <h3 className="entry-card__topics-title" id={`${entry.id}-topics`}>

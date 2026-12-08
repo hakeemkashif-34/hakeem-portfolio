@@ -833,6 +833,49 @@ a.entry-card__company:focus-visible .icon {
   font-size: 1rem;
 }
 
+/* Quote cards ("What viewers say"): a large quotation mark, the quote, and a small label. No names. */
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quote-card {
+  position: relative;
+  margin: 0;
+  padding: 16px 18px 14px 46px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.quote-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  color: var(--accent-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.quote-card__text {
+  margin: 0;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.quote-card__label {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* A thumbnail on the right of the card: a video (Hakeem Productions) or a link (A Clear Path testimonials). */
 .entry-card--with-feature {
   grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
@@ -955,8 +998,7 @@ a.entry-card__company:focus-visible .icon {
 }
 
 .gallery--strip {
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .gallery--medium .gallery__thumb,
@@ -983,6 +1025,14 @@ a.entry-card__company:focus-visible .icon {
   aspect-ratio: 1;
   border: 0;
   border-radius: 0;
+}
+
+.gallery--collage .gallery__item--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery--collage .gallery__item--wide .gallery__thumb {
+  aspect-ratio: 16 / 9;
 }
 
 .gallery--collage .gallery__thumb:focus-visible {
@@ -1059,7 +1109,7 @@ a.entry-card__company:focus-visible .icon {
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
@@ -1072,14 +1122,14 @@ a.entry-card__company:focus-visible .icon {
 /* The main photo, then the smaller photos below it at the same width. */
 .about-photos {
   display: grid;
-  gap: 20px;
-  max-width: 380px;
+  gap: 24px;
+  max-width: 480px;
   width: 100%;
   justify-self: center;
 }
 
 .about-photos .placeholder-image--photo {
-  max-width: none;
+  justify-self: center;
 }
 
 /* Intro links: each a brand-like colour, underlined, with a small logo before the name. */
@@ -1109,8 +1159,16 @@ a.entry-card__company:focus-visible .icon {
   --about-link: var(--link-shopify);
 }
 
-.about-link--carleton {
-  --about-link: var(--link-carleton);
+.about-link--kma {
+  --about-link: var(--link-kma);
+}
+
+.about-link--clear-path {
+  --about-link: var(--link-clear-path);
+}
+
+.about-link--youtube {
+  --about-link: var(--link-youtube);
 }
 
 .about-link--woba {
@@ -1620,6 +1678,10 @@ a.entry-card__company:focus-visible .icon {
 
   .gallery--medium {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-list {
+    grid-template-columns: 1fr;
   }
 
   .skills-grid,

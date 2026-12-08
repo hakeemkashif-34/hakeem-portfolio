@@ -11,7 +11,10 @@ export const leadership: Entry[] = [
     role: 'Founder',
     dates: 'July 2026 to present',
     tags: [],
-    bullets: ['Founded a 1-on-1 youth mentorship program, mentoring **5 boys** across **100+ sessions**, with excellent parent testimonials.'],
+    bullets: [
+      'Founded a 1-on-1 youth mentorship program, mentoring **5 boys** across **100+ sessions**, with excellent parent testimonials.',
+      "Tailor each mentee's plan to their own goals and needs.",
+    ],
     logo: '/media/leadership/a-clear-path-founder.webp',
     logoFill: true,
     topics: {
@@ -46,6 +49,14 @@ export const leadership: Entry[] = [
       'Reached **43,000+ views** and **300+ positive comments**.',
     ],
     logo: '/media/leadership/youtube-logo.webp',
+    quotes: {
+      title: 'What viewers say',
+      label: 'Viewer comment',
+      items: [
+        "I don't think you know how much this lowkey helped me change my routine. Like because of you, I wake up early and get my stuff done, because I followed basically all the things you did (writing notes, etc).",
+        'My son loved this video of yours. Such a great inspiration to all youth.',
+      ],
+    },
     feature: {
       kind: 'video',
       href: 'https://www.youtube.com/watch?v=wWQGASe8gv8',
