@@ -44,28 +44,31 @@ function IntroLink({ link }: { link: AboutLink }) {
   )
 }
 
-/** About Me: 3 terminal cards (intro, skills and tools, hobbies) on the left, photos on the right. */
+/** About Me: 3 terminal cards (intro, skills and tools, hobbies) on the left; the profile photo centred beside the intro, and a photo collage below it. */
 function AboutPage() {
   usePageTitle(about.title)
   return (
     <>
       <h1 className="visually-hidden">{about.title}</h1>
       <div className="about-layout">
-        <div className="about-cards">
-          <TerminalCard label={about.title}>
-            <TerminalLine folder={about.prompt} command={about.aboutCommand} />
-            {about.intro.map((paragraph, p) => (
-              <p key={p} className="terminal__text">
-                {p === 0 && (
-                  <>
-                    <span className="terminal__prompt">{about.aboutFolder} $</span>{' '}
-                  </>
-                )}
-                {paragraph.map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : <IntroLink key={i} link={part} />))}
-              </p>
-            ))}
-          </TerminalCard>
+        <TerminalCard label={about.title} className="about-intro">
+          <TerminalLine folder={about.prompt} command={about.aboutCommand} />
+          {about.intro.map((paragraph, p) => (
+            <p key={p} className="terminal__text">
+              {p === 0 && (
+                <>
+                  <span className="terminal__prompt">{about.aboutFolder} $</span>{' '}
+                </>
+              )}
+              {paragraph.map((part, i) => (typeof part === 'string' ? <span key={i}>{part}</span> : <IntroLink key={i} link={part} />))}
+            </p>
+          ))}
+        </TerminalCard>
 
+        {/* Centred beside the intro card. */}
+        <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
+
+        <div className="about-cards">
           <TerminalCard label={about.skills.label}>
             {about.skills.commands.map(([folder, command]) => (
               <TerminalLine key={command + folder} folder={folder} command={command} />
@@ -101,10 +104,9 @@ function AboutPage() {
           </TerminalCard>
         </div>
 
-        <aside className="about-photos" aria-label={site.ui.photosLabel}>
-          <PlaceholderImage src={about.photo} name={site.name} text={site.initials} alt={about.photoAlt} shape="photo" />
+        <div className="about-collage">
           <PhotoGallery photos={about.photos} label={about.photosLabel} size="collage" />
-        </aside>
+        </div>
       </div>
     </>
   )

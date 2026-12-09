@@ -1110,31 +1110,37 @@ a.entry-card__company:focus-visible .icon {
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-areas:
+    'intro photo'
+    'cards collage';
+  gap: 32px 40px;
   align-items: start;
 }
 
+.about-intro {
+  grid-area: intro;
+}
+
+/* The profile photo sits in the middle of the intro card's height. */
+.about-layout > .placeholder-image--photo {
+  grid-area: photo;
+  align-self: center;
+  justify-self: center;
+}
+
 .about-cards {
+  grid-area: cards;
   display: grid;
   gap: 32px;
 }
 
-/* The main photo, then the smaller photos below it at the same width. */
-.about-photos {
-  display: grid;
-  gap: 24px;
-  max-width: 480px;
+/* The collage starts lower, so on a 900px-tall screen only its top edge peeks in. */
+.about-collage {
+  grid-area: collage;
+  justify-self: center;
   width: 100%;
-  justify-self: center;
-}
-
-.about-photos .placeholder-image--photo {
-  justify-self: center;
-}
-
-/* The collage starts lower, so on a 900px-tall screen only its top edge peeks in below the profile photo. */
-.about-photos .gallery--collage {
-  margin-top: 300px;
+  max-width: 480px;
+  margin-top: 100px;
 }
 
 /* Intro links: each a brand-like colour, underlined, with a small logo before the name. */
@@ -1648,11 +1654,20 @@ a.entry-card__company:focus-visible .icon {
     translate: none;
   }
 
-  .about-photos {
+  .about-layout {
+    grid-template-areas:
+      'intro'
+      'cards'
+      'photo'
+      'collage';
+  }
+
+  .about-layout > .placeholder-image--photo,
+  .about-collage {
     max-width: 320px;
   }
 
-  .about-photos .gallery--collage {
+  .about-collage {
     margin-top: 0;
   }
 }
