@@ -41,7 +41,6 @@ export const palette = {
   // Canyon depths
   canyonAbyss: '#140a22',
   mist: '#8a78bf',
-  dust: '#f3dcc8',
   pebble: '#7d68b8',
   islandShadow: '#1c0f2e',
 
@@ -114,6 +113,13 @@ export const palette = {
   platformShade: '#6d58a8',
   platformGlow: '#ffe4a0',
 
+  // Memory ball glass tube
+  tubeEdge: 'rgba(255, 255, 255, 0.75)',
+  tubeSide: 'rgba(236, 228, 255, 0.55)',
+  tubeMiddle: 'rgba(255, 255, 255, 0.12)',
+  tubeShine: 'rgba(255, 255, 255, 0.9)',
+  tubeGlow: 'rgba(255, 228, 160, 0.45)',
+
   // Island string lights
   bulbWarm: '#ffe08a',
   bulbPink: '#ffb3d1',
@@ -136,8 +142,8 @@ export const palette = {
   sparkle: '#fff6d6',
 
   // Island labels
-  labelBg: '#ffffff',
-  labelText: '#1c1538',
+  labelBg: '#2e2a5e',
+  labelText: '#f3f0ff',
 
   // Opening sequence (night)
   nightSkyTop: '#0b1033',
@@ -147,13 +153,60 @@ export const palette = {
   nightTitleGlow: 'rgba(170, 190, 255, 0.85)',
 
   // Prompt under the title
-  promptBacking: 'rgba(255, 255, 255, 0.6)',
-  memoryText: '#c2501b',
-  memoryGlow: 'rgba(255, 196, 92, 0.85)',
+  promptText: '#2b2350',
+  promptGlow: 'rgba(255, 255, 255, 0.75)',
+  memoryText: '#ffe14d',
+  memoryGlow: 'rgba(36, 24, 70, 0.9)',
 
   // Title
   titleText: '#2b2350',
   titleGlow: 'rgba(255, 255, 255, 0.7)',
+  /** Soft warm glow around "Hakeem's". */
+  nameGlow: 'rgba(255, 240, 190, 0.95)',
+
+  // Island pages (top bar, cards, text)
+  pageInk: '#f3f0ff',
+  /** Company names that link out (Work Experience): turquoise, bright but not neon. */
+  pageCompanyLink: '#5ad6c8',
+  /** About Me intro links, each in a brand-like colour that stays readable on the dark terminal card. */
+  linkFullscript: '#7fdc9c',
+  linkShopify: '#bfe07a',
+  linkKma: '#9ec2ff',
+  linkClearPath: '#f0d58c',
+  linkYoutube: '#ff7a7a',
+  linkWoba: '#ffab66',
+  pageInkSoft: '#c9c3e8',
+  /** Dark purple surfaces with light text. Tint is the deeper shade (inputs, tags, inner panels). */
+  pageCard: '#2e2a5e',
+  pageCardEdge: '#4a4589',
+  pageTint: '#241f4d',
+  pageShadow: 'rgba(8, 5, 25, 0.45)',
+  pageBarBg: 'rgba(46, 42, 94, 0.95)',
+  /** Dark text on a solid island colour (buttons, badges, the active tab). */
+  pageOnAccent: '#1c1538',
+  /** Page background: a deep purple sky, a soft glow at the bottom, faint clouds. */
+  pageBgTop: '#1b1644',
+  pageBgMid: '#221b50',
+  pageBgBottom: '#2b215b',
+  pageGlow: '#46306e',
+  pageCloud: '#312b69',
+  pageCloudShade: '#2a245f',
+  /** The top-left name tag: teal brackets, light name. */
+  tagBracket: '#5fd8c8',
+  tagName: '#f3f0ff',
+  pageFocus: '#f0a830',
+  statusGreen: '#2f9e6a',
+  statusGreenSoft: '#274556',
+  statusGreenText: '#7ee0b0',
+  errorRed: '#ff9f94',
+  terminalBody: '#2b2350',
+  terminalBar: '#3b3270',
+  terminalText: '#f6eedd',
+  terminalPrompt: '#9bf2c8',
+  terminalCommand: '#ffd166',
+  contactMain: '#f0a830',
+  contactDark: '#b86e12',
+  contactLight: '#ffe2a6',
 
   // Dev-only debug overlay
   debugBand: '#00c2ff',

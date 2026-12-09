@@ -11,8 +11,12 @@ body,
   margin: 0;
 }
 
+/* Deep purple behind everything (page overscroll), the same as the top of the page background. */
+html {
+  background: #1b1644;
+}
+
 body {
-  overflow: hidden;
   font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -20,6 +24,11 @@ body {
   position: relative;
   height: 100%;
   background: var(--sky-top);
+}
+
+/* The scene fills the window and never scrolls. Pages scroll normally. */
+body:has(.app--scene) {
+  overflow: hidden;
 }
 
 .visually-hidden {
@@ -65,10 +74,6 @@ body {
   pointer-events: none;
 }
 
-.cloud-sprite {
-  will-change: transform;
-}
-
 /* Hidden tab: stop CSS animations too (GSAP is paused in usePauseWhenHidden). */
 .scene-root.is-paused,
 .scene-root.is-paused * {
@@ -81,7 +86,8 @@ body {
 
 .intro-text {
   position: absolute;
-  top: 3.5vh;
+  /* 2.2vh plus about 24px at 1440x900, scaling with the window height. */
+  top: 4.87vh;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -95,6 +101,7 @@ body {
   font-size: min(clamp(1.6rem, 3.3vw, 3.4rem), var(--title-max, 3.4rem));
   font-weight: 600;
   letter-spacing: 0.01em;
+  isolation: isolate;
   color: var(--title-text);
   text-shadow:
     0 0 18px var(--title-glow),
@@ -102,6 +109,19 @@ body {
   transition:
     color 1s ease,
     text-shadow 1s ease;
+}
+
+/* "Hakeem's" only changes font (set inline by IntroText); it keeps the title's colour. */
+.intro-title__name {
+  font-family: 'Caveat', 'Fredoka', cursive;
+  font-weight: 700;
+  letter-spacing: 0;
+  /* A soft glow around the name, a little stronger than the rest of the title's. */
+  text-shadow:
+    0 0 10px var(--name-glow),
+    0 0 24px var(--name-glow),
+    0 2px 2px var(--title-glow);
+  transition: text-shadow 1s ease;
 }
 
 /* Untyped letters keep their space, so the title doesn't shift while typing. */
@@ -146,31 +166,34 @@ body {
 }
 
 .intro-prompt {
-  display: inline-block;
-  margin: 0.45em 0 0;
-  padding: 0.2em 0.9em 0.25em;
-  border-radius: 999px;
+  margin: 0.3em 0 0;
   white-space: nowrap;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-size: max(16px, min(clamp(19px, 1.95vw, 34px), calc(var(--title-max, 3.4rem) * 0.6)));
   font-weight: 600;
-  color: var(--title-text);
-  /* Soft light backing, so clouds or shelves behind never get in the way. */
-  background: var(--prompt-backing);
-  box-shadow: 0 0 18px 10px var(--prompt-backing);
+  /* Plain text with a soft light glow, so it reads on the sky (unlike the labels, it has no pill). */
+  color: var(--prompt-text);
+  text-shadow:
+    0 0 14px var(--prompt-glow),
+    0 1px 2px var(--prompt-glow);
   opacity: 0;
   transition: opacity 0.8s ease;
 }
 
-/* "memory" stands out: bold, warm and glowing, with a soft underline. */
+/* "memory" stands out: bold, bright yellow, with a thin dark outline and a soft dark shadow. No underline. */
 .intro-prompt__memory {
   font-weight: 700;
   color: var(--memory-text);
-  text-shadow: 0 0 10px var(--memory-glow);
-  text-decoration: underline;
-  text-decoration-color: var(--memory-glow);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.2em;
+  text-shadow:
+    1px 0 0 var(--memory-glow),
+    -1px 0 0 var(--memory-glow),
+    0 1px 0 var(--memory-glow),
+    0 -1px 0 var(--memory-glow),
+    1px 1px 0 var(--memory-glow),
+    -1px 1px 0 var(--memory-glow),
+    1px -1px 0 var(--memory-glow),
+    -1px -1px 0 var(--memory-glow),
+    0 2px 6px var(--memory-glow);
 }
 
 .intro-prompt--shown {
@@ -191,6 +214,11 @@ body {
   text-shadow:
     0 0 22px var(--night-title-glow),
     0 0 6px var(--night-title-glow);
+}
+
+/* At night the name glows like the rest of the title. */
+.scene-root.is-night .intro-title__name {
+  text-shadow: inherit;
 }
 
 /* Sleeping islands are covered by their dark shade, not a CSS filter, so waking is just a fade. */
@@ -252,18 +280,6 @@ body {
   will-change: transform, opacity;
 }
 
-.charge__orb {
-  position: absolute;
-  left: calc(var(--s) * -14px);
-  top: calc(var(--s) * -14px);
-  width: calc(var(--s) * 28px);
-  height: calc(var(--s) * 28px);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
 /* Skipping jumps straight to the end, with no fades. */
 .scene-root.intro-skip,
 .scene-root.intro-skip * {
@@ -307,16 +323,51 @@ body {
   opacity: 0.3;
 }
 
-.island-glow,
-.island-particle,
-.twinkle-light,
-.island-twinkles {
+.island-glow {
   position: absolute;
   pointer-events: none;
 }
 
-.island-twinkles {
+/* Moving pieces over the art (src/scene/islands/idle). Each is its own small layer. */
+.island-idle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.idle-part {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.idle-part > svg {
+  position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.idle-part--clip {
+  overflow: hidden;
+}
+
+/* They sit over the island's shade, so they dim with a matching brightness instead. */
+.island-idle > .idle-part {
+  transition: filter 0.35s ease;
+}
+
+.scene-root.has-hover .island-wrap:not(.is-hovered) .island-idle > .idle-part {
+  filter: brightness(0.72);
+}
+
+.scene-root.is-night .island-idle > .idle-part {
+  transition: filter 0.6s ease;
+}
+
+.scene-root.is-night .island-wrap:not(.is-awake) .island-idle > .idle-part {
+  filter: brightness(0.22);
 }
 
 .island-glow {
@@ -327,20 +378,6 @@ body {
 
 .island-wrap.is-hovered .island-glow {
   opacity: 1;
-}
-
-.island-particle,
-.line-sparkle {
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 35%, transparent);
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.twinkle-light {
-  border-radius: 50%;
-  opacity: 0;
-  will-change: opacity;
 }
 
 /* Lines: a rotated strip from the platform to each tip. Following the island is a transform. */
@@ -366,7 +403,8 @@ body {
   top: calc(var(--s) * -8px);
   height: calc(var(--s) * 16px);
   background: linear-gradient(transparent, var(--line-glow-faint) 20%, var(--line-glow-soft) 40%, var(--line-glow-soft) 60%, var(--line-glow-faint) 80%, transparent);
-  will-change: opacity;
+  /* Steady: the lines no longer pulse. */
+  opacity: 0.75;
 }
 
 .island-line__core {
@@ -398,14 +436,6 @@ body {
   opacity: 0.4;
 }
 
-.line-sparkle {
-  position: absolute;
-  left: calc(var(--s) * -7px);
-  top: calc(var(--s) * -7px);
-  width: calc(var(--s) * 14px);
-  height: calc(var(--s) * 14px);
-}
-
 /* Zero-size marker at the far end of each line, used by the alignment checks. */
 .island-line__end {
   position: absolute;
@@ -415,21 +445,8 @@ body {
   height: 0;
 }
 
-.falling-pebble {
-  position: absolute;
-  left: calc(var(--s) * -4px);
-  top: calc(var(--s) * -4px);
-  width: calc(var(--s) * 8px);
-  height: calc(var(--s) * 8px);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-/* Shelf lights and canyon dust: tiny layers that only fade or move. */
-.shelf-glow,
-.shelf-twinkle,
-.dust-speck {
+/* Shelf glow: a tiny layer that only fades, while its island is hovered. */
+.shelf-glow {
   position: absolute;
   pointer-events: none;
   opacity: 0;
@@ -444,16 +461,128 @@ body {
   opacity: 1;
 }
 
-.shelf-twinkle {
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff, var(--sparkle) 45%, transparent);
-  will-change: opacity;
+/* ---------------------------------------------------------------------------
+   Memory ball: glass tube, ball, landing flash and sparkle trail
+   --------------------------------------------------------------------------- */
+
+.memory-ball-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
 }
 
-.dust-speck {
-  border-radius: 50%;
-  background: var(--dust);
+.memory-ball-layer.is-active {
+  visibility: visible;
+}
+
+.memory-tube {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
   will-change: transform, opacity;
+}
+
+/* Frosted glass: see-through middle, brighter edges. */
+.memory-tube__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  border: 2px solid var(--tube-edge);
+  border-bottom: 0;
+  background: linear-gradient(90deg, var(--tube-side), var(--tube-middle) 30%, var(--tube-middle) 70%, var(--tube-side));
+  box-shadow: 0 0 18px var(--tube-glow);
+}
+
+/* A thin highlight down one side, so it reads as a glass cylinder. */
+.memory-tube__shine {
+  position: absolute;
+  top: 6px;
+  bottom: 0;
+  left: 22%;
+  width: 12%;
+  border-radius: 999px;
+  background: linear-gradient(var(--tube-shine), transparent);
+}
+
+/* The glass tube inside each line: flat (scaleY 0) until the memory ball widens it to travel inside. */
+.island-line__tube {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  border: 2px solid var(--tube-edge);
+  background: linear-gradient(180deg, var(--tube-side), var(--tube-middle) 30%, var(--tube-middle) 70%, var(--tube-side));
+  box-shadow:
+    0 0 18px var(--tube-glow),
+    inset 0 0 10px var(--tube-glow);
+  transform: scaleY(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* While the tube is open its line shines fully. */
+.island-line.is-travelling .island-line__highlight {
+  opacity: 1;
+}
+
+.island-line.is-travelling .island-line__core {
+  transform: scaleY(1.8);
+}
+
+/* Same look as the shelf balls: white highlight, the island colour, a darker rim, and a soft glow. */
+.memory-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--ball-r) * 2);
+  height: calc(var(--ball-r) * 2);
+  will-change: transform, opacity;
+}
+
+.memory-ball__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0, var(--ball-light) 18%, var(--ball-main) 48%, var(--ball-main) 72%, var(--ball-dark) 100%);
+  box-shadow: inset 0 -3px 6px rgba(28, 21, 56, 0.25);
+}
+
+.memory-ball__glow {
+  position: absolute;
+  inset: -80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ball-main) 0, transparent 100%);
+  opacity: 0.75;
+}
+
+.memory-ball__flash {
+  position: absolute;
+  width: calc(var(--ball-r) * 6);
+  height: calc(var(--ball-r) * 2.4);
+  margin-left: calc(var(--ball-r) * -3);
+  margin-top: calc(var(--ball-r) * -1.2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--ball-main, #fff) 45%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.memory-ball__trail {
+  position: absolute;
+  left: calc(var(--ball-r) * -0.5);
+  top: calc(var(--ball-r) * -0.5);
+  width: var(--ball-r);
+  height: var(--ball-r);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, var(--ball-light) 40%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* The island the ball reached glows like a hover. */
+.island-wrap.is-arriving .island-glow {
+  opacity: 1;
 }
 
 /* ---------------------------------------------------------------------------
@@ -519,6 +648,61 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
+   "Get in touch" button, top right of the scene
+   --------------------------------------------------------------------------- */
+
+.get-in-touch {
+  position: fixed;
+  right: clamp(10px, 1.5vw, 24px);
+  /* Its vertical centre lines up with the title's (GetInTouchButton sets --title-centre). */
+  top: var(--title-centre, clamp(14px, 3vh, 32px));
+  translate: 0 -50%;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s;
+}
+
+.get-in-touch--shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.get-in-touch__link {
+  position: relative;
+  display: block;
+  padding: 0.55em 1.3em;
+  border: 3px solid var(--line-core);
+  border-radius: 999px;
+  background: var(--label-bg);
+  color: var(--label-text);
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 3px 0 var(--label-glow),
+    0 6px 16px rgba(20, 12, 45, 0.3);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.get-in-touch__link:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 5px 0 var(--label-glow),
+    0 0 18px 2px var(--label-glow);
+}
+
+.get-in-touch__link:focus-visible {
+  outline: 3px solid var(--label-glow);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
    Reduced motion: no movement. Colour and brightness changes still fade.
    --------------------------------------------------------------------------- */
 
@@ -543,5 +727,11 @@ body {
   .intro-prompt,
   .intro-title {
     transition: none;
+  }
+
+  .get-in-touch__link,
+  .get-in-touch__link:hover {
+    transform: none;
+    transition: box-shadow 0.25s ease;
   }
 }

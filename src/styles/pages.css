@@ -1,0 +1,1757 @@
+/* ===========================================================================
+   Island pages: shared layout and components.
+   Colours come from CSS variables set in theme.ts (from palette.ts).
+   =========================================================================== */
+
+.page-app {
+  position: relative;
+  min-height: 100%;
+  /* Own stacking context, so the fixed sky (z-index -1) paints above this fallback colour. */
+  isolation: isolate;
+  /* Below the fixed sky, long pages fade into the horizon colour. */
+  background: var(--page-bg-bottom);
+  color: var(--ink);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.page-app :where(h1, h2, h3, h4) {
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.page-app :where(p, ul) {
+  margin: 0;
+}
+
+:where(.page-app) a {
+  color: inherit;
+}
+
+.page-app :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* --- Background: deep purple sky, faint clouds, a soft glow at the bottom -- */
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 45% at 50% 108%, var(--page-glow), transparent 70%),
+    linear-gradient(var(--page-bg-top), var(--page-bg-mid) 55%, var(--page-bg-bottom));
+}
+
+.page-background__clouds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 30;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* --- Top bar --------------------------------------------------------------- */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bar-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-edge);
+}
+
+.top-bar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.top-bar__brand {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  padding: 4px 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+/* <HakeemKashif />: the brackets in teal, the name light. */
+.name-tag__bracket {
+  color: var(--tag-bracket);
+}
+
+.name-tag__name {
+  color: var(--tag-name);
+}
+
+.top-bar__nav {
+  justify-self: center;
+}
+
+/* Contact, on the right. position: relative so the peeking figure can sit behind its left edge. */
+.top-bar__contact {
+  position: relative;
+  justify-self: end;
+}
+
+/* The "Get in touch" look (global.css), a little smaller to fit the bar. */
+.get-in-touch__link.get-in-touch__link--bar {
+  padding: 0.4em 1.15em;
+  font-size: 1rem;
+}
+
+.main-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.main-nav--pill {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.main-nav__item {
+  position: relative;
+}
+
+.main-nav__link {
+  display: block;
+  padding: 0.4em 0.95em;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.main-nav__link:hover {
+  background: var(--accent-soft);
+}
+
+.main-nav__link--active,
+.main-nav__link--active:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--ink);
+}
+
+.mobile-menu {
+  display: none;
+  position: relative;
+}
+
+.mobile-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.45em 1em;
+  border: 1px solid var(--card-edge);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: 700 0.95rem 'Nunito', system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  min-width: 220px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.main-nav--stacked {
+  display: grid;
+  gap: 2px;
+}
+
+/* --- Page frame ------------------------------------------------------------ */
+
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  animation: page-in 0.45s ease both;
+}
+
+.page:focus {
+  outline: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.narrow-column {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  color: var(--ink);
+}
+
+.page-title--left {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.page-subtitle {
+  margin-top: 6px;
+  max-width: 720px;
+  margin-inline: auto;
+  /* Straight on the sky, so full ink colour for contrast. */
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+/* An emoji before a heading: same size as the heading, with a small space after it. */
+.heading-icon {
+  margin-right: 0.3em;
+  font-size: 1em;
+  font-weight: 400;
+}
+
+/* --- Cards ----------------------------------------------------------------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px var(--shadow);
+  padding: 28px;
+  scroll-margin-top: 96px;
+}
+
+.card:focus {
+  outline: none;
+}
+
+.entry-stack {
+  display: grid;
+  gap: 24px;
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.6em 1.2em;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 700 0.95rem 'Nunito', system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Dark purple with an island-colour edge, like every other surface. */
+.button--primary {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--accent-dark);
+}
+
+.button--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--accent-soft);
+  box-shadow:
+    0 4px 0 var(--accent-dark),
+    0 0 14px var(--accent-soft);
+}
+
+.button--outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.button--outline:hover {
+  background: var(--accent-soft);
+}
+
+.button--block {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+}
+
+.button:disabled {
+  background: var(--tint);
+  color: var(--ink-soft);
+  box-shadow: none;
+  border-color: var(--card-edge);
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* --- Pills, badges, placeholders ------------------------------------------- */
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.tag {
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  border: 1px solid var(--card-edge);
+  background: var(--tint);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.tag-list--soft .tag {
+  background: var(--card);
+  border-color: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A pill with an emoji before its word ("What we cover"). */
+.tag--emoji {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0.15em 0.6em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent-text);
+  font: 800 0.7rem 'Nunito', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.badge--soft {
+  margin-left: 0;
+}
+
+.placeholder-image {
+  display: block;
+  object-fit: cover;
+  flex: none;
+}
+
+.placeholder-image--empty {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent-text), var(--accent));
+  color: var(--on-accent);
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.placeholder-image--logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  font-size: 1.7rem;
+}
+
+/* A real logo sits whole and unstretched on a white tile (no recolouring), so dark and see-through logos stay visible. */
+img.placeholder-image--logo {
+  object-fit: contain;
+  padding: 5px;
+  background: #ffffff;
+}
+
+/* A photo used as the logo fills the tile, cropped. */
+img.placeholder-image--logo.placeholder-image--fill {
+  object-fit: cover;
+  padding: 0;
+}
+
+.placeholder-image--preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  font-size: 4rem;
+}
+
+.placeholder-image--photo {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  font-size: 5rem;
+  box-shadow: 0 12px 30px var(--shadow);
+  border: 6px solid var(--card);
+}
+
+/* --- Entry card (Experience, Leadership) ----------------------------------- */
+
+.entry-card {
+  display: grid;
+  gap: 16px;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.entry-card--highlighted {
+  border-color: var(--accent);
+  box-shadow:
+    0 10px 30px var(--shadow),
+    0 0 0 3px var(--accent-soft);
+}
+
+.entry-card__header,
+.school-card__header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.entry-card__role {
+  font-size: 1.45rem;
+}
+
+.entry-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.entry-card__meta > * + *::before {
+  content: '•';
+  margin: 0 10px;
+  color: var(--card-edge);
+}
+
+.entry-card__company {
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+/* Company names that link to their websites: turquoise, with an underline and a small external-link icon on hover. */
+a.entry-card__company {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--company-link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+a.entry-card__company .icon {
+  width: 0.85em;
+  height: 0.85em;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+a.entry-card__company:hover,
+a.entry-card__company:focus-visible {
+  text-decoration: underline;
+}
+
+a.entry-card__company:hover .icon,
+a.entry-card__company:focus-visible .icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.entry-card__company .icon {
+    transition: none;
+  }
+}
+
+.entry-card__summary {
+  padding: 10px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--tint);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.entry-card__bullets {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+}
+
+.entry-card__bullets li::marker {
+  color: var(--accent);
+}
+
+.page-app strong {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* --- Experience layout ----------------------------------------------------- */
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.experience-sidebar {
+  position: sticky;
+  top: 96px;
+  /* Sits a little left of its column (desktop only). */
+  translate: -16px 0;
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.entry-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.entry-list__item {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.entry-list__item:hover {
+  background: var(--accent-soft);
+}
+
+.entry-list__item--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.entry-list__company {
+  font-weight: 800;
+}
+
+.entry-list__role {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* --- Tabs ------------------------------------------------------------------ */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--card-edge);
+}
+
+.tabs--full .tab {
+  flex: 1;
+}
+
+.tabs--centred {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  background: var(--card);
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.tab {
+  padding: 0.4em 1em;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 700 0.92rem 'Nunito', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab--active,
+.tab--active:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--ink);
+}
+
+/* --- Projects -------------------------------------------------------------- */
+
+.project-list {
+  display: grid;
+  gap: 28px;
+}
+
+/* A wide card: text on the left, media on the right (like Leadership). */
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 22px;
+}
+
+.project-card__media {
+  display: grid;
+  gap: 12px;
+}
+
+.project-card__media .project-video,
+.project-card__media .placeholder-image--preview {
+  border-radius: 16px;
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0 6px 10px;
+}
+
+.project-card__name {
+  font-size: 1.45rem;
+}
+
+.project-card__subtitle {
+  margin-top: -8px;
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.project-card__description {
+  color: var(--ink-soft);
+}
+
+.project-card__explore {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.project-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--terminal-body);
+}
+
+/* The still frame, blurred and dimmed, behind a video that doesn't fill the width. */
+.project-video__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.6);
+  transform: scale(1.15);
+}
+
+/* The whole video shows (a tall clip sits in the middle). */
+.project-video__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Large, high-contrast play button, centred exactly on its parent (the preview or the thumbnail). */
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #1b1644;
+  color: #ffffff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.45),
+    0 0 0 6px rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s ease;
+}
+
+/* The triangle is drawn with its optical centre in the middle (PlayIcon), so it needs no nudge here. */
+.play-button svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+}
+
+.play-button:hover,
+.project-video--link:hover .play-button,
+.entry-card__feature:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.play-button:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-button {
+    transition: none;
+  }
+}
+
+/* Project play buttons are a little smaller than the shared size. */
+.project-video__play {
+  width: 60px;
+  height: 60px;
+}
+
+.project-video__play svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* A YouTube thumbnail fills the preview and links to the video. */
+.project-video__thumb {
+  object-fit: cover;
+}
+
+.project-video--link {
+  display: block;
+}
+
+.project-video--link:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* --- Entry links (Testimonials, Featured video) ------------------------------ */
+
+.entry-card__topics-title {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+/* Quote cards ("What viewers say"): a large quotation mark, the quote, and a small label. No names. */
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quote-card {
+  position: relative;
+  margin: 0;
+  padding: 16px 18px 14px 46px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.quote-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  color: var(--accent-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.quote-card__text {
+  margin: 0;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.quote-card__label {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A thumbnail on the right of the card: a video (Hakeem Productions) or a link (A Clear Path testimonials). */
+.entry-card--with-feature {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: 28px;
+  align-items: center;
+}
+
+.entry-card__body {
+  display: grid;
+  gap: 16px;
+}
+
+.entry-card__feature {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--card-edge);
+  border-radius: 16px;
+}
+
+.entry-card__feature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A screenshot shows its top (the first testimonials). */
+.entry-card__feature--link img {
+  object-position: top;
+  transition: transform 0.25s ease;
+}
+
+.entry-card__feature--link:hover img {
+  transform: scale(1.04);
+}
+
+/* A dark scrim behind the label keeps it readable on any screenshot. */
+.entry-card__feature--link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 22, 68, 0.15), rgba(27, 22, 68, 0.55));
+}
+
+.entry-card__feature-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6em 1.1em;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #1b1644;
+  color: #ffffff;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.entry-card__feature:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.entry-card__play {
+  width: 64px;
+  height: 64px;
+}
+
+.entry-card__play svg {
+  width: 30px;
+  height: 30px;
+}
+
+.entry-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* --- Photo gallery --------------------------------------------------------- */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.gallery__thumb {
+  display: block;
+  width: 88px;
+  height: 66px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--card-edge);
+  border-radius: 12px;
+  background: var(--tint);
+  cursor: zoom-in;
+}
+
+/* Medium, strip and stack: thumbnails fill their grid cell, cropped, so each photo invites a click. */
+.gallery--medium,
+.gallery--strip,
+.gallery--collage {
+  display: grid;
+  gap: 12px;
+}
+
+.gallery--medium {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery--strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery--medium .gallery__thumb,
+.gallery--strip .gallery__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* Collage: square photos packed edge to edge in 2 columns, as one block with rounded outer corners. */
+.gallery--collage {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 6px solid var(--card);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 12px 30px var(--shadow);
+}
+
+.gallery--collage .gallery__thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+.gallery--collage .gallery__item--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery--collage .gallery__item--wide .gallery__thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery--collage .gallery__thumb:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: -3px;
+}
+
+.gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.gallery__thumb:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-dialog {
+  max-width: min(92vw, 1100px);
+  padding: 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 20px 60px var(--shadow);
+}
+
+.gallery-dialog::backdrop {
+  background: rgba(28, 21, 56, 0.6);
+}
+
+.gallery-dialog__figure {
+  margin: 0;
+}
+
+.gallery-dialog__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.gallery-dialog__count {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.gallery-dialog__controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gallery-dialog__button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--card-edge);
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* --- About: terminal cards ------------------------------------------------- */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    'intro photo'
+    'cards collage';
+  gap: 32px 40px;
+  align-items: start;
+}
+
+.about-intro {
+  grid-area: intro;
+}
+
+/* The profile photo sits in the middle of the intro card's height. */
+.about-layout > .placeholder-image--photo {
+  grid-area: photo;
+  align-self: center;
+  justify-self: center;
+}
+
+.about-cards {
+  grid-area: cards;
+  display: grid;
+  gap: 32px;
+}
+
+/* The collage starts lower, so on a 900px-tall screen only its top edge peeks in. */
+.about-collage {
+  grid-area: collage;
+  justify-self: center;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 100px;
+}
+
+/* Intro links: each a brand-like colour, underlined, with a small logo before the name. */
+.about-link {
+  color: var(--about-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.about-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--about-link, var(--terminal-command));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.about-link--fullscript {
+  --about-link: var(--link-fullscript);
+}
+
+.about-link--shopify {
+  --about-link: var(--link-shopify);
+}
+
+.about-link--kma {
+  --about-link: var(--link-kma);
+}
+
+.about-link--clear-path {
+  --about-link: var(--link-clear-path);
+}
+
+.about-link--youtube {
+  --about-link: var(--link-youtube);
+}
+
+.about-link--woba {
+  --about-link: var(--link-woba);
+}
+
+/* Hakeem's World: the text stays light, with a gradient underline in the island colours. */
+.about-link--home {
+  --about-link: var(--terminal-text);
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--link-woba), var(--terminal-command), var(--link-fullscript), var(--company-link), #c4a3ff) no-repeat left
+    bottom / 100% 3px;
+  padding-bottom: 3px;
+}
+
+/* The logo and the first word of the name stay on one line. */
+.about-link__lead {
+  white-space: nowrap;
+}
+
+.about-link__logo {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.35em;
+  border-radius: 4px;
+  object-fit: contain;
+  vertical-align: -0.2em;
+}
+
+/* Hobbies: one per row, with clear space between rows and between each emoji and its word. */
+.hobby-list {
+  display: grid;
+  gap: 24px;
+  margin-top: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.hobby-list li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hobby-list__emoji {
+  width: 1.6em;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.terminal {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--terminal-body);
+  color: var(--terminal-text);
+  box-shadow: 0 14px 34px var(--shadow);
+}
+
+.terminal__bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--terminal-bar);
+}
+
+.terminal__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal__dot--red {
+  background: var(--dot-red);
+}
+
+.terminal__dot--gold {
+  background: var(--dot-gold);
+}
+
+.terminal__dot--green {
+  background: var(--dot-green);
+}
+
+.terminal__body {
+  display: grid;
+  gap: 14px;
+  padding: 26px 30px 32px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.terminal__prompt {
+  color: var(--terminal-prompt);
+}
+
+.terminal__command {
+  color: var(--terminal-command);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 6px;
+}
+
+.skills-group__title {
+  margin-bottom: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--terminal-prompt);
+}
+
+.skills-group__list {
+  list-style: none;
+  padding: 0;
+}
+
+/* --- Education ------------------------------------------------------------- */
+
+.school-card {
+  display: grid;
+  gap: 24px;
+}
+
+.school-card__titles {
+  flex: 1;
+}
+
+.school-card__name {
+  font-size: 1.6rem;
+}
+
+.school-card__degree {
+  font-weight: 700;
+}
+
+.school-card__header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--card-edge);
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.stat-tile {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--tint);
+  border: 1px solid var(--card-edge);
+  text-align: center;
+}
+
+.stat-tile__label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-tile__value {
+  margin: 4px 0 0;
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.coursework {
+  display: grid;
+  gap: 14px;
+}
+
+.coursework__group {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--card-edge);
+}
+
+.coursework__category {
+  color: var(--accent-text);
+  font-size: 1.05rem;
+}
+
+.cert-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.cert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--card-edge);
+}
+
+.cert__name {
+  font-weight: 800;
+}
+
+.cert__issuer {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* --- Contact --------------------------------------------------------------- */
+
+.contact-page {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 820px;
+  margin: 0 auto 32px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--card-edge);
+  border-left: 5px solid var(--status-green);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.status-box__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2em 0.7em;
+  border-radius: 8px;
+  background: var(--status-green-soft);
+  color: var(--status-green-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-box__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-green);
+  box-shadow: 0 0 6px 1px var(--status-green);
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* A soft, slow glow in and out. */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px 1px var(--status-green);
+  }
+  50% {
+    box-shadow: 0 0 12px 4px var(--status-green);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-box__dot {
+    animation: none;
+  }
+}
+
+.status-box__text {
+  font-weight: 700;
+}
+
+.status-box__updated {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.connect-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.connect-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--card-edge);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.connect-link:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+
+.connect-link__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.connect-link__text {
+  display: grid;
+  min-width: 0;
+}
+
+.connect-link__label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.connect-link__value {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.connect-card__docs-title {
+  margin: 24px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-edge);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.doc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.message-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field__input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.7em 0.9em;
+  border: 2px solid var(--card-edge);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: 400 1rem 'Nunito', system-ui, sans-serif;
+  resize: vertical;
+}
+
+.field__input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field__input--error {
+  border-color: var(--error);
+}
+
+.field__error {
+  color: var(--error);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.honeypot {
+  display: none;
+}
+
+.form-status {
+  min-height: 1.5em;
+  font-weight: 700;
+}
+
+.form-status--ok {
+  color: var(--status-green-text);
+}
+
+.form-status--error {
+  color: var(--error);
+}
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 48px 28px;
+  text-align: center;
+}
+
+/* --- Smaller screens ------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .main-nav--pill {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .project-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .entry-card--with-feature,
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-layout,
+  .about-layout,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-sidebar {
+    position: static;
+    translate: none;
+  }
+
+  .about-layout {
+    grid-template-areas:
+      'intro'
+      'cards'
+      'photo'
+      'collage';
+  }
+
+  .about-layout > .placeholder-image--photo,
+  .about-collage {
+    max-width: 320px;
+  }
+
+  .about-collage {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-bar__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .top-bar__brand {
+    font-size: 0.85rem;
+  }
+
+  .get-in-touch__link.get-in-touch__link--bar {
+    padding: 0.35em 0.9em;
+    font-size: 0.9rem;
+  }
+
+  .top-bar__nav {
+    justify-self: end;
+  }
+
+  .page {
+    padding: 28px 14px 56px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .gallery--medium {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-list {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid,
+  .doc-row {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-card__header,
+  .school-card__header {
+    flex-wrap: wrap;
+  }
+
+  .status-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+
+  .gallery__thumb:hover img,
+  .entry-card__feature--link:hover img,
+  .button,
+  .button--primary:hover:not(:disabled) {
+    transform: none;
+    transition: background-color 0.2s ease;
+  }
+}
+
+/* Phones: the menu button shows only its icon; the label stays for screen readers. */
+@media (max-width: 480px) {
+  .mobile-menu__button {
+    padding: 0.5em 0.7em;
+  }
+
+  .mobile-menu__button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

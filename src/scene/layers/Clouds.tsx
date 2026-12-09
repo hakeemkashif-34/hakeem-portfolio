@@ -2,18 +2,15 @@ import Cloud from './Cloud'
 import Sprite from '../Sprite'
 import type { SceneTransform } from '../viewport'
 
+// 3 small clouds in open sky, kept at least 40px (plus their drift) clear of the title, prompt, labels and
+// "Get in touch" at 1440 x 900: 2 at the top left, 1 below "Get in touch" on the right.
 const CLOUDS = [
-  { x: 330, y: 150, scale: 1.1 },
-  { x: 110, y: 270, scale: 0.5, flip: true },
-  // Kept clear of the prompt under the title.
-  { x: 560, y: 262, scale: 0.55 },
-  { x: 1090, y: 250, scale: 0.42, flip: true },
-  { x: 1400, y: 95, scale: 0.7, flip: true },
-  { x: 1440, y: 280, scale: 0.45 },
-  { x: 1650, y: 200, scale: 1.2 },
+  { x: 260, y: 115, scale: 0.82 },
+  { x: 1609, y: 227, scale: 0.62, flip: true },
+  { x: 402, y: 206, scale: 0.42 },
 ]
 
-/** Each cloud is its own small layer, so drifting (useAmbientMotion) never redraws the sky. */
+/** The clouds stay still: after the intro, only the islands move. */
 function Clouds({ transform }: { transform: SceneTransform }) {
   return (
     <>

@@ -3,7 +3,9 @@
   "compatibility_date": "2026-12-07",
   // Static site: serve the Vite build output. No Worker script.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Unknown paths (deep links like /projects/spotr, and refreshes) get index.html; the app routes them.
+    "not_found_handling": "single-page-application"
   },
   // Custom domain, matching the one connected in the Cloudflare dashboard.
   "routes": [

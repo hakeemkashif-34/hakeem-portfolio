@@ -1,7 +1,5 @@
-import { VIEW_WIDTH } from '../layout'
 import { seededRandom } from '../random'
 import Pillar, { type PillarSpec } from './Pillar'
-import { viewBoxToScreen, type SceneTransform } from '../viewport'
 
 /** Pillars far below, smaller, hazier and darker the deeper they are. */
 function buildPillars(seed: number, count: number, [minTop, maxTop]: [number, number], [minW, maxW]: [number, number]): PillarSpec[] {
@@ -21,12 +19,6 @@ const MIST = [
   { y: 930, rx: 640, x: 1400 },
   { y: 1010, rx: 700, x: 900 },
 ]
-
-/** Falling dust specks: start positions only, motion is added by useAmbientMotion. */
-const DUST = (() => {
-  const rand = seededRandom(88)
-  return Array.from({ length: 14 }, () => ({ x: 300 + rand() * (VIEW_WIDTH - 600), y: 540 + rand() * 80, r: 0.8 + rand() * 1.2 }))
-})()
 
 /** The deepest part of the canyon: far pillars and a still mist. Drawn behind the back pillars. */
 export function CanyonDepths() {
@@ -48,18 +40,5 @@ export function CanyonDepths() {
         ))}
       </g>
     </g>
-  )
-}
-
-/** Tiny dust specks that drift down into the canyon. Each is its own tiny layer, moved by useAmbientMotion. */
-export function CanyonDust({ transform }: { transform: SceneTransform }) {
-  return (
-    <>
-      {DUST.map((d, i) => {
-        const p = viewBoxToScreen(d, transform)
-        const size = Math.max(1.5, d.r * 2 * transform.scale)
-        return <div key={i} className="dust-speck" style={{ left: p.x - size / 2, top: p.y - size / 2, width: size, height: size }} />
-      })}
-    </>
   )
 }

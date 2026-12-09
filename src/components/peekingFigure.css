@@ -1,0 +1,111 @@
+/* The peeking figure. A clipped box beside its button: the figure waits just outside the box
+   (hidden behind the button) and slides in to peek. Only transforms change. */
+
+.peek {
+  position: absolute;
+  top: 50%;
+  margin-top: calc(var(--peek-lift, 0px) * -1);
+  translate: 0 -50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Peeks out from the parent's left edge (figure faces left). */
+.peek--left {
+  right: 100%;
+}
+
+/* Peeks out from the parent's right edge: the same figure, mirrored. */
+.peek--right {
+  left: 100%;
+}
+
+.peek--right .peek__figure svg {
+  transform: scaleX(-1);
+}
+
+.peek__figure {
+  display: block;
+  transform: translateX(100%);
+  will-change: transform;
+}
+
+.peek--right .peek__figure {
+  transform: translateX(-100%);
+}
+
+.peek__figure--out {
+  animation: peek-slide-left 2.6s ease-in-out both;
+}
+
+.peek--right .peek__figure--out {
+  animation-name: peek-slide-right;
+}
+
+.peek__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.peek__figure--out .peek__eyes {
+  animation: peek-look 2.6s ease-in-out both;
+}
+
+@keyframes peek-slide-left {
+  0% {
+    transform: translateX(100%);
+  }
+  16%,
+  80% {
+    transform: translateX(22%) rotate(-8deg);
+  }
+  45% {
+    transform: translateX(18%) rotate(-4deg);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes peek-slide-right {
+  0% {
+    transform: translateX(-100%);
+  }
+  16%,
+  80% {
+    transform: translateX(-22%) rotate(8deg);
+  }
+  45% {
+    transform: translateX(-18%) rotate(4deg);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Looks at the visitor, glances aside, blinks, looks back. */
+@keyframes peek-look {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-2.5px);
+  }
+  50% {
+    transform: translateX(-2.5px) scaleY(0.1);
+  }
+  54% {
+    transform: translateX(-2.5px);
+  }
+  66%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    display: none;
+  }
+}

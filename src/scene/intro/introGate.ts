@@ -9,14 +9,14 @@ export type IntroGate = {
   setReady: () => void
   isAwake: (id: IslandId) => boolean
   wake: (id: IslandId) => void
-  /** Called after an island wakes. Pass null to stop listening. */
-  onWake: (listener: ((id: IslandId) => void) | null) => void
+  /** Calls `listener` after each island wakes. Returns a function that stops listening. */
+  onWake: (listener: (id: IslandId) => void) => () => void
 }
 
 export function createIntroGate(playing: boolean): IntroGate {
   let ready = !playing
   const awake = new Set<IslandId>(playing ? [] : ISLANDS.map(({ id }) => id))
-  let listener: ((id: IslandId) => void) | null = null
+  const listeners = new Set<(id: IslandId) => void>()
   return {
     isReady: () => ready,
     setReady: () => {
@@ -26,10 +26,11 @@ export function createIntroGate(playing: boolean): IntroGate {
     wake: (id) => {
       if (awake.has(id)) return
       awake.add(id)
-      listener?.(id)
+      listeners.forEach((fn) => fn(id))
     },
     onWake: (fn) => {
-      listener = fn
+      listeners.add(fn)
+      return () => void listeners.delete(fn)
     },
   }
 }

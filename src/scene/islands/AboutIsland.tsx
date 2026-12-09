@@ -16,51 +16,36 @@ function starPath(outer: number, inner: number) {
 
 const STAR = starPath(12, 5.2)
 
-const BALLOONS = [
-  { x: 34, y: -70, fill: c.signalRed },
-  { x: 46, y: -82, fill: c.codeBlue },
-  { x: 56, y: -68, fill: c.gold },
-]
-
+// Every object stands at least 12px (at 1440x900) inside the rim of the top surface.
 const FLOWERS = [
-  { x: 52, y: 22, fill: c.codePink },
-  { x: 60, y: 18, fill: c.cream },
-  { x: 68, y: 22, fill: c.signalRed },
-  { x: 76, y: 17, fill: c.codePink },
-  { x: 84, y: 20, fill: c.cream },
-  { x: -36, y: 26, fill: c.codePink },
+  { x: 52, y: 11, fill: c.codePink },
+  { x: 59, y: 8, fill: c.cream },
+  { x: 66, y: 11, fill: c.signalRed },
+  { x: 73, y: 7, fill: c.codePink },
+  { x: 80, y: 9, fill: c.cream },
+  { x: -22, y: 12, fill: c.codePink },
 ]
 
-const FENCE_XS = [-128, -120, -112, -104, -96, -88]
+const FENCE_XS = [-100, -92, -84, -76]
 
-/** Warm orange and gold island: house with a star pole, swing tree, kite, balloons, mailbox, fence, picnic camera, garden and path. */
+/** Warm orange and gold island: house with a star pole, swing tree, basketball hoop, mailbox, fence, picnic camera, garden and path. */
 function AboutIsland({ island }: { island: IslandSpec }) {
   return (
     <IslandBase id={island.id} width={island.width} depth={island.depth} seed={37}>
       {/* Back trees */}
-      <SmallTree x={-132} y={-8} size={40} kind="pine" />
-      <SmallTree x={134} y={-6} size={42} kind="pine" />
-
-      {/* Kite */}
-      <g>
-        <path d="M118,-104 Q104,-60 94,-34" fill="none" stroke={c.metal} strokeWidth="0.9" />
-        <path d="M118,-124 L130,-108 L118,-96 L106,-108 Z" fill={c.codeBlue} />
-        <path d="M118,-124 L118,-96 M106,-108 L130,-108" stroke={c.cream} strokeWidth="1" />
-        <path d="M118,-96 q-4,6 0,10 q4,4 0,10" fill="none" stroke={c.signalRed} strokeWidth="1.4" />
-      </g>
+      <SmallTree x={-106} y={1} size={30} kind="pine" />
+      <SmallTree x={104} y={-1} size={28} kind="pine" />
 
       {/* Star on a tall pole */}
       <g>
-        <rect x={-82} y={-108} width={4} height={96} rx="1.5" fill={c.metal} />
-        <circle className="island-twinkle" cx={-80} cy={-118} r={22} fill="url(#bulb-glow)" />
-        <path d={STAR} transform="translate(-80 -118)" fill={c.gold} stroke={c.goldDeep} strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x={-88} y={-108} width={4} height={104} rx="1.5" fill={c.metal} />
+        <circle cx={-86} cy={-118} r={22} fill="url(#bulb-glow)" />
+        <path d={STAR} transform="translate(-86 -118)" fill={c.gold} stroke={c.goldDeep} strokeWidth="1.5" strokeLinejoin="round" />
       </g>
 
       {/* House (centrepiece) */}
       <g>
         <rect x={10} y={-90} width={9} height={22} fill={c.woodDark} />
-        <circle cx={18} cy={-98} r={4} fill={c.cream} opacity="0.6" />
-        <circle cx={24} cy={-106} r={5} fill={c.cream} opacity="0.45" />
         <rect x={-46} y={-54} width={80} height={50} fill={c.cream} />
         <rect x={12} y={-54} width={22} height={50} fill={c.aboutLight} opacity="0.6" />
         <path d="M-54,-52 L-6,-98 L42,-52 Z" fill={c.roofRed} />
@@ -76,29 +61,27 @@ function AboutIsland({ island }: { island: IslandSpec }) {
         ))}
       </g>
 
-      {/* Balloons tied to the porch */}
-      <g>
-        {BALLOONS.map((b) => (
-          <path key={b.x} d={`M36,-6 Q${(36 + b.x) / 2 + 3},${(b.y - 6) / 2} ${b.x},${b.y + 10}`} fill="none" stroke={c.metal} strokeWidth="0.9" />
-        ))}
-        {BALLOONS.map((b) => (
-          <g key={b.x}>
-            <ellipse cx={b.x} cy={b.y} rx={8} ry={10} fill={b.fill} />
-            <ellipse cx={b.x - 3} cy={b.y - 4} rx={2} ry={3} fill={c.cream} opacity="0.6" />
-          </g>
-        ))}
-      </g>
-
       {/* Tree with a swing */}
       <g>
-        <SmallTree x={88} y={-4} size={64} />
-        <path d="M88,-48 Q100,-50 108,-46" fill="none" stroke={c.trunk} strokeWidth="3" strokeLinecap="round" />
-        <path d="M100,-48 V-18 M108,-46 V-18" stroke={c.metal} strokeWidth="1" />
-        <rect x={97} y={-19} width={14} height={3} rx="1" fill={c.wood} />
+        <SmallTree x={82} y={-3} size={58} />
+        <path d="M82,-44 Q92,-46 98,-42" fill="none" stroke={c.trunk} strokeWidth="3" strokeLinecap="round" />
+        <path d="M91,-44 V-16 M98,-42 V-16" stroke={c.metal} strokeWidth="1" />
+        <rect x={88} y={-17} width={13} height={3} rx="1" fill={c.wood} />
+      </g>
+
+      {/* Basketball hoop beside the house. The ball and the front of the net are in idle/AboutIdle.tsx. */}
+      <g>
+        <ellipse cx={56} cy={0} rx={8} ry={2.4} fill={c.woodDark} opacity="0.35" />
+        <rect x={54} y={-80} width={4} height={80} rx="1.5" fill={c.metal} />
+        <path d="M56,-80 L48,-80" stroke={c.metal} strokeWidth="3" strokeLinecap="round" />
+        <rect x={34} y={-98} width={28} height={20} rx="2" fill={c.cream} stroke={c.metalLight} strokeWidth="1.5" />
+        <rect x={42} y={-92} width={12} height={9} fill="none" stroke={c.signalRed} strokeWidth="1.6" />
+        <ellipse cx={48} cy={-78} rx={9} ry={2.6} fill="none" stroke={c.backpack} strokeWidth="2.2" />
+        {/* The ball is drawn over the art, so it can shoot (idle/AboutIdle.tsx). */}
       </g>
 
       {/* Mailbox */}
-      <g transform="translate(-62 8)">
+      <g transform="translate(-60 6)">
         <rect x={-1.5} y={-18} width={3} height={18} fill={c.wood} />
         <path d="M-8,-18 V-26 A6,6 0 0 1 4,-26 V-18 Z" fill={c.workMain} />
         <rect x={4} y={-30} width={2} height={8} fill={c.signalRed} />
@@ -107,21 +90,20 @@ function AboutIsland({ island }: { island: IslandSpec }) {
 
       {/* Picket fence */}
       <g>
-        <rect x={-130} y={-4} width={46} height={3} fill={c.cream} />
-        <rect x={-130} y={4} width={46} height={3} fill={c.cream} />
+        <rect x={-102} y={-12} width={32} height={3} fill={c.cream} />
+        <rect x={-102} y={-4} width={32} height={3} fill={c.cream} />
         {FENCE_XS.map((x) => (
-          <path key={x} d={`M${x},12 V-6 L${x + 2.5},-10 L${x + 5},-6 V12 Z`} fill={c.cream} stroke={c.aboutDark} strokeWidth="0.6" />
+          <path key={x} d={`M${x},3 V-15 L${x + 2.5},-19 L${x + 5},-15 V3 Z`} fill={c.cream} stroke={c.aboutDark} strokeWidth="0.6" />
         ))}
       </g>
 
       {/* Path from the front edge to the door */}
       <g>
-        <path d="M-14,-4 L2,-4 C5,10 20,18 26,36 L0,38 C-4,22 -17,10 -14,-4 Z" fill={c.aboutLight} />
+        <path d="M-14,-4 L2,-4 C4,3 10,8 13,14 L-3,14 C-5,8 -13,3 -14,-4 Z" fill={c.aboutLight} />
         {[
-          [-6, 2],
-          [-2, 11],
-          [6, 20],
-          [12, 30],
+          [-6, 1],
+          [-1, 6],
+          [5, 11],
         ].map(([x, y]) => (
           <ellipse key={y} cx={x} cy={y} rx={4} ry={2} fill={c.cream} opacity="0.9" />
         ))}
@@ -129,23 +111,15 @@ function AboutIsland({ island }: { island: IslandSpec }) {
 
       {/* Picnic blanket with a camera */}
       <g>
-        <path d="M-104,16 L-66,16 L-58,30 L-98,30 Z" fill={c.blanketRed} />
-        <path d="M-94,16 L-88,30 M-80,16 L-74,30 M-102,22 L-64,22" stroke={c.cream} strokeWidth="1.4" opacity="0.8" />
-        <g transform="translate(-82 22)">
+        <path d="M-54,0 L-26,0 L-21,12 L-50,12 Z" fill={c.blanketRed} />
+        <path d="M-46,0 L-42,12 M-36,0 L-32,12 M-52,6 L-24,6" stroke={c.cream} strokeWidth="1.4" opacity="0.8" />
+        <g transform="translate(-37 8)">
           <rect x={-13} y={-16} width={26} height={17} rx="3" fill={c.screen} />
           <rect x={-8} y={-20} width={10} height={5} rx="1.5" fill={c.screen} />
           <circle cx={1} cy={-7.5} r={6} fill={c.metalLight} />
           <circle cx={1} cy={-7.5} r={3.4} fill={c.codeBlue} />
           <rect x={7} y={-14} width={4} height={3} rx="1" fill={c.gold} />
         </g>
-      </g>
-
-      {/* Bench */}
-      <g transform="translate(118 12)">
-        <rect x={-16} y={-12} width={32} height={3} rx="1" fill={c.wood} />
-        <rect x={-16} y={-5} width={32} height={3} rx="1" fill={c.wood} />
-        <rect x={-14} y={-2} width={2.5} height={8} fill={c.woodDark} />
-        <rect x={11.5} y={-2} width={2.5} height={8} fill={c.woodDark} />
       </g>
 
       {/* Garden and grass */}
@@ -156,12 +130,12 @@ function AboutIsland({ island }: { island: IslandSpec }) {
           <circle cx={fl.x} cy={fl.y - 7} r="1.1" fill={c.goldDeep} />
         </g>
       ))}
-      <Bush x={-36} y={8} size={10} />
+      <Bush x={-66} y={9} size={8} />
       <Bush x={44} y={6} size={9} />
       {[
-        [-120, 22],
-        [-20, 30],
-        [100, 24],
+        [-12, 12],
+        [30, 12],
+        [92, 4],
       ].map(([x, y]) => (
         <path key={x} d={`M${x - 4},${y} l2,-6 l2,6 l2,-7 l2,7`} fill="none" stroke={c.leafDark} strokeWidth="1.2" />
       ))}
