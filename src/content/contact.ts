@@ -6,7 +6,7 @@ export const contact = {
   intro: "Feel free to reach out through any of the links below or send me a message. I'm\u00a0always\u00a0happy\u00a0to\u00a0connect.",
   status: {
     label: 'Status',
-    text: 'Looking for late 2026 or anytime 2027 internship opportunities (open to any term).',
+    text: 'Looking for 2027 internship opportunities, open to any term.',
     updated: 'Last updated: December 2026',
   },
   connectTitle: 'Connect Directly',
