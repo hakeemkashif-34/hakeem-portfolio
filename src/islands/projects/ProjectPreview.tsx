@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Project } from '../../content/types'
 import { projectsPage } from '../../content/projects'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
@@ -13,7 +13,13 @@ import { site } from '../../content/site'
 function ProjectPreview({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
+  const blobUrl = useRef<string | null>(null)
   const label = `${project.name} ${projectsPage.previewLabel}`
+
+  // Free the downloaded copy when the card goes away.
+  useEffect(() => () => {
+    if (blobUrl.current) URL.revokeObjectURL(blobUrl.current)
+  }, [])
 
   if (!project.video && !project.youtube) {
     return <PlaceholderImage src={project.image} name={project.name} alt={label} shape="preview" />
@@ -26,6 +32,25 @@ function ProjectPreview({ project }: { project: Project }) {
     video.muted = false
     void video.play().catch(() => {})
     video.focus()
+    if (project.video) void loadSeekable(video, project.video)
+  }
+
+  // Cloudflare serves files without byte ranges, so the browser can't seek a streamed video.
+  // A full local copy can be seeked anywhere, so swap to one once it has downloaded.
+  const loadSeekable = async (video: HTMLVideoElement, src: string) => {
+    if (blobUrl.current) return
+    try {
+      const response = await fetch(src)
+      if (!response.ok) return
+      blobUrl.current = URL.createObjectURL(await response.blob())
+    } catch {
+      return
+    }
+    const time = video.currentTime
+    const paused = video.paused
+    video.src = blobUrl.current
+    video.currentTime = time
+    if (!paused) void video.play().catch(() => {})
   }
 
   const playButton = !playing && (
