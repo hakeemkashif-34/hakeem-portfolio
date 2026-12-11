@@ -21,7 +21,7 @@ export const experience: ExperienceEntry[] = [
     incoming: true,
     dates: 'January 2027 to April 2027',
     tags: ['Ruby on Rails'],
-    bullets: ['Incoming full-stack developer intern working with **Ruby on Rails**.'],
+    bullets: ['Full-stack role working with **Ruby on Rails**.'],
     logo: '/media/experience/fullscript-logo.webp',
   },
   {
@@ -30,14 +30,32 @@ export const experience: ExperienceEntry[] = [
     company: 'Shopify',
     website: 'https://shopify.com',
     role: 'Software Engineer Intern',
-    team: 'Metafields and Metaobjects',
     dates: 'August 2025 to September 2026',
-    tags: ['React', 'TypeScript', 'Polaris', 'GraphQL', 'Playwright', 'Buildkite'],
-    bullets: [
-      "Selected as **1 of 21 from 8,000+ applicants (top 0.3%)** for Shopify's Dev Degree, a paid work-study program with tuition fully funded.",
-      'Modernized custom-data features in the Shopify Admin, used by **6M+ merchants**, rebuilding settings tables on shared **React** components and migrating **14 deprecated Polaris text instances** across **11 components**.',
-      'Expanded **Playwright** end-to-end coverage across **4 custom-data areas**, and rebuilt global Admin tests required to merge in **Buildkite** CI, raising their pass rate to **89%**.',
-      'Built **45+ projects** in 8 months of training with **TypeScript, React, React Native, GraphQL, Ruby on Rails and SQL**, including a **React Native** running app with live races, built by a team of 6.',
+    tags: [],
+    bullets: [],
+    sections: [
+      {
+        title: 'Production: Metafields and Metaobjects team',
+        dates: 'May 2026 to September 2026',
+        tags: ['React', 'TypeScript', 'Polaris', 'GraphQL', 'Playwright', 'Buildkite'],
+        bullets: [
+          "Modernized Shopify Admin's metafield and metaobject interfaces on a platform serving **6M+ merchants**, using **React, TypeScript, and Polaris** to improve usability, responsiveness, and accessibility.",
+          'Raised the pass rate of Admin tests required before every merge to **89%** by rewriting them with more reliable UI selectors.',
+          'Restored **4** skipped **Playwright** tests and added coverage for **5** workflows across **4** custom-data areas, using **GraphQL** test data.',
+          'Replaced **14** deprecated **Polaris** text components across **11** React files by separating text styling from page layout.',
+          'Refactored **2** Admin settings tables using shared **React** components, reducing duplicate code and fixing text overflow.',
+        ],
+      },
+      {
+        title: 'Dev Degree training',
+        dates: 'August 2025 to April 2026',
+        tags: ['TypeScript', 'React', 'React Native', 'Ruby on Rails', 'SQL'],
+        bullets: [
+          "Selected as **1 of 21 from 8,000+ applicants (top 0.3%)** for Shopify's Dev Degree, a paid work-study program with tuition fully funded.",
+          'Built **45+ projects** in 8 months, covering object-oriented design, **React** state management, and **Rails** database models.',
+          'Co-built a live running race app with a **6-person team** in **3 weeks**, building its login with **bcrypt** password hashing.',
+        ],
+      },
     ],
     logo: '/media/experience/shopify-logo.webp',
   },
@@ -50,8 +68,8 @@ export const experience: ExperienceEntry[] = [
     dates: 'August 2024',
     tags: ['Java', 'AI', 'Scratch'],
     bullets: [
-      'Designed and taught a 2-week **Java, AI and Scratch** bootcamp to **40+ students**, ages 7 to 16.',
-      'Created all course content, including slideshows, code examples, coding problems and a test.',
+      'Ran a 2-week **Java, AI, and Scratch** bootcamp for **40+ students**, ages 7 to 16, using an **8-day** curriculum I designed.',
+      'Taught **Java** to beginners, including loops, nested conditionals, and input validation, using self-made lessons and tests.',
     ],
     logo: '/media/experience/kma-logo.webp',
     photos: [
@@ -68,7 +86,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Co-op Game Developer',
     dates: 'September 2023 to January 2024',
     tags: ['Unity', 'C#', 'Python', 'Scratch'],
-    bullets: ['Programmed **Unity** game projects in **C#**.', 'Created **Python** and **Scratch** coding lessons for youth learners.'],
+    bullets: ['Developed **Unity** games in **C#** and designed **Python** and **Scratch** coding lessons for young learners.'],
     logo: '/media/experience/coder-logo.webp',
     photos: [
       { src: '/media/experience/coder-1.webp', alt: 'Hakeem working on a game in Unity at a desk with 2 screens and a laptop' },

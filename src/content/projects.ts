@@ -17,7 +17,12 @@ export const projects: Project[] = [
     subtitle: 'Full-Stack Web App',
     category: 'Full-Stack',
     description:
-      'Full-stack web app serving **70+ users** that syncs their **5** daily prayers to Google Calendar and reschedules each one into the earliest free gap around classes and meetings. Built on a **22-endpoint** FastAPI and PostgreSQL backend with a solar-position prayer engine written from scratch, OAuth 2.0 with PKCE, **970+** automated tests, and **5** Docker services on Azure.',
+      "Full-stack web app that syncs **70+ users'** daily prayers to Google Calendar around their classes and meetings.",
+    points: [
+      'Cut calendar updates for a typical settings change by **97% (70 to 2)** by sending only changed events.',
+      'Prevented duplicate events and race conditions using fixed IDs and **PostgreSQL** advisory locks.',
+      'Built a prayer time engine from scratch using solar position calculations, on a **22-endpoint FastAPI** backend.',
+    ],
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Azure'],
     repo: 'https://github.com/hakeemkashif-34/PrayerFit',
     video: '/media/projects/prayerfit.mp4',
@@ -29,7 +34,12 @@ export const projects: Project[] = [
     subtitle: 'Best Marketing Hack, cuHacking 7',
     category: 'AI',
     description:
-      "AI gym spotter built in **2 days** by a team of **4** at cuHacking 7, winning Best Marketing Hack. A Raspberry Pi camera running QNX tracks bar speed, flags failing reps using rolling z-scores against each lifter's median baseline, and turns Gemini severity reports into spoken ElevenLabs alerts that escalate to staff after **6 seconds**.",
+      'AI gym spotter built by a team of **4** in **2 days**, winning **Best Marketing Hack** at cuHacking 7.',
+    points: [
+      "Detected failing reps in real time on a **Raspberry Pi** camera using rolling z-scores against each lifter's baseline.",
+      'Built a **4-state** alert system that escalates a stalled lift to staff after **6 seconds**.',
+      'Turned **Gemini** severity reports into spoken alerts with **ElevenLabs**.',
+    ],
     tags: ['Raspberry Pi', 'QNX', 'Python', 'Gemini API', 'ElevenLabs API', 'JavaScript'],
     repo: 'https://github.com/hakeemkashif-34/cuhacking-spotter',
     image: '/media/projects/spotr-cover.webp',
@@ -46,7 +56,12 @@ export const projects: Project[] = [
     subtitle: 'AI Test Grading Web API',
     category: 'AI',
     description:
-      'Java servlet web API that automates grade entry from a photo of a marked test with **92% accuracy**. It sends Base64-encoded images to GPT-4o vision, returns **4** structured fields (name, grade, course code and topic), and converts **12** Ontario level grades to percentages. Hardened with input validation, a **10 MB** upload limit and XSS-safe output.',
+      'Java web API that automates grade entry from a photo of a marked test.',
+    points: [
+      'Reads marked tests with **GPT-4o** vision, with an **85% success rate**.',
+      'Returns **4** structured fields (name, grade, course code and topic) and converts **12** Ontario level grades to percentages.',
+      'Secured with input validation, a **10 MB** upload limit and XSS-safe output.',
+    ],
     tags: ['Java', 'Servlets', 'JSP', 'Maven', 'OpenAI API'],
     repo: 'https://github.com/hakeemkashif-34/grading-api',
     youtube: 'https://www.youtube.com/watch?v=dd3trAH_h2Q',

@@ -21,6 +21,15 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="project-card__description">
           <RichText text={project.description} />
         </p>
+        {project.points && project.points.length > 0 && (
+          <ul className="entry-card__bullets project-card__points">
+            {project.points.map((point) => (
+              <li key={point}>
+                <RichText text={point} />
+              </li>
+            ))}
+          </ul>
+        )}
         <TagList tags={project.tags} label={site.ui.tagsLabel} />
         <a className="button button--outline project-card__explore" href={project.repo} target="_blank" rel="noopener">
           {projectsPage.explore}

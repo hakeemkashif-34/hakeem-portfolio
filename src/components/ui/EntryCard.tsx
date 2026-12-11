@@ -8,7 +8,7 @@ import PhotoGallery from './PhotoGallery'
 import Icon from './Icon'
 import PlayIcon from './PlayIcon'
 
-/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, and optional topics, links, photos and a thumbnail on the right (a video or a link). */
+/** One role: logo, title, company (linked to its website), team, dates, summary, tags, bullets, and optional sections, topics, links, photos and a thumbnail on the right (a video or a link). */
 function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?: boolean }) {
   const headingId = `${entry.id}-title`
   const meta = [entry.team, entry.dates].filter(Boolean)
@@ -51,6 +51,22 @@ function EntryCard({ entry, highlighted = false }: { entry: Entry; highlighted?:
           ))}
         </ul>
       )}
+      {entry.sections?.map((section, index) => (
+        <section key={section.title} className="entry-card__section" aria-labelledby={`${entry.id}-section-${index}`}>
+          <h3 className="entry-card__section-title" id={`${entry.id}-section-${index}`}>
+            {section.title}
+          </h3>
+          {section.dates && <p className="entry-card__meta">{section.dates}</p>}
+          <TagList tags={section.tags} label={site.ui.tagsLabel} />
+          <ul className="entry-card__bullets">
+            {section.bullets.map((bullet) => (
+              <li key={bullet}>
+                <RichText text={bullet} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       {entry.quotes && (
         <section className="entry-card__quotes" aria-labelledby={`${entry.id}-quotes`}>
           <h3 className="entry-card__topics-title" id={`${entry.id}-quotes`}>

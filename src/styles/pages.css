@@ -562,6 +562,26 @@ a.entry-card__company:focus-visible .icon {
   color: var(--accent);
 }
 
+/* One part of a role (for example, a team), under its own heading. */
+.entry-card__section {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-edge);
+}
+
+.entry-card__section-title {
+  font-size: 1.1rem;
+}
+
+.entry-card__section .entry-card__meta {
+  margin-top: -8px;
+}
+
+.project-card__points {
+  color: var(--ink-soft);
+}
+
 .page-app strong {
   font-weight: 800;
   color: var(--ink);

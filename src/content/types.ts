@@ -31,6 +31,8 @@ export type Entry = {
   /** Languages and tools. */
   tags: string[]
   bullets: Bullets
+  /** Optional parts of one role (for example, 2 teams at one company), each with its own title, dates, tags and bullets. Shown under the main bullets. */
+  sections?: EntrySection[]
   /** Path to a logo in /public. Without one, a coloured block with the first letter shows. */
   logo?: string
   /** The logo is a photo: it fills the tile, cropped, instead of sitting whole on white. */
@@ -50,6 +52,14 @@ export type Entry = {
   feature?: { kind: 'video' | 'link'; href: string; thumbnail: string; title: string; label?: string }
 }
 
+/** One part of a role, shown under its own heading. */
+export type EntrySection = {
+  title: string
+  dates?: string
+  tags: string[]
+  bullets: RichText[]
+}
+
 export type ExperienceCategory = 'industry' | 'research' | 'teaching'
 
 export type ExperienceEntry = Entry & { category: ExperienceCategory }
@@ -64,6 +74,8 @@ export type Project = {
   category: string
   /** Short description for the card. **word** shows in bold. */
   description: RichText
+  /** Optional bullets under the description. **word** shows in bold. */
+  points?: RichText[]
   tags: string[]
   /** Still image in /public/media/projects/. Also used as the video's poster. */
   image?: string
