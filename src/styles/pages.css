@@ -697,43 +697,66 @@ a.entry-card__company:focus-visible .icon {
 
 /* --- Projects -------------------------------------------------------------- */
 
+/* A little wider than other pages, so 4 compact cards fit side by side on a laptop screen. */
+.page:has(.projects-page) {
+  max-width: 1400px;
+  padding-top: 16px;
+  padding-bottom: 20px;
+}
+
+.projects-page .page-header {
+  margin-bottom: 14px;
+}
+
 .project-list {
   display: grid;
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
 }
 
-/* A wide card: text on the left, media on the right (like Leadership). */
+/* A compact card: media on top, then the text, with tags and buttons along the bottom. */
 .project-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 32px;
-  align-items: center;
-  padding: 22px;
-}
-
-.project-card__media {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
 }
 
 .project-card__media .project-video,
+.project-card__media .placeholder-image--preview,
+.project-card__media .project-placeholder {
+  border-radius: 12px;
+}
+
 .project-card__media .placeholder-image--preview {
-  border-radius: 16px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+/* A little shorter than 16:9 on the cards, so all 4 fit on a laptop screen. */
+.project-card__media :is(.project-video, .placeholder-image--preview, .project-placeholder) {
+  aspect-ratio: 2 / 1;
 }
 
 .project-card__body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 12px;
-  padding: 6px 0 6px 10px;
+  gap: 8px;
+  padding: 0 4px 2px;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .project-card__name {
-  font-size: 1.45rem;
+  font-size: 1.2rem;
 }
 
 .project-card__subtitle {
-  margin-top: -8px;
+  margin-top: -6px;
   color: var(--accent-text);
   font-weight: 800;
 }
@@ -742,9 +765,87 @@ a.entry-card__company:focus-visible .icon {
   color: var(--ink-soft);
 }
 
-.project-card__explore {
-  align-self: flex-start;
-  margin-top: 4px;
+.project-card__points {
+  gap: 4px;
+  padding-left: 1.1em;
+}
+
+/* Tags and buttons line up along the bottom of every card. */
+.project-card__footer {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.project-card__footer .tag-list {
+  gap: 6px;
+}
+
+.project-card__footer .tag {
+  padding-block: 0.1em;
+  font-size: 0.75rem;
+}
+
+.project-card__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-card__buttons .button {
+  min-height: 40px;
+  padding: 0.45em 0.95em;
+  font-size: 0.85rem;
+}
+
+/* A soft green glow around each button's border: brightens and dims over about 2 seconds (1 s each way). Fully bright on hover. */
+.project-card__buttons .button {
+  --glow-dim: 0 0 4px rgba(76, 195, 160, 0.25), 0 0 0 1px rgba(76, 195, 160, 0.12);
+  --glow-bright: 0 0 12px rgba(76, 195, 160, 0.55), 0 0 0 1px rgba(76, 195, 160, 0.3);
+  box-shadow: var(--glow-dim);
+  animation: button-glow 1s ease-in-out infinite alternate;
+}
+
+.project-card__buttons .button:hover,
+.project-card__buttons .button:focus-visible {
+  animation: none;
+  box-shadow: var(--glow-bright);
+}
+
+@keyframes button-glow {
+  to {
+    box-shadow: var(--glow-bright);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__buttons .button {
+    animation: none;
+    box-shadow: 0 0 8px rgba(76, 195, 160, 0.4), 0 0 0 1px rgba(76, 195, 160, 0.2);
+  }
+
+  .project-card__buttons .button:hover {
+    box-shadow: var(--glow-bright);
+  }
+}
+
+/* Drawn stand-in for a project without a photo yet. */
+.project-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 90% at 50% 40%, var(--accent-soft), transparent 75%),
+    var(--terminal-body);
+  color: var(--ink-soft);
+}
+
+.project-placeholder svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .project-video {
@@ -1651,15 +1752,13 @@ a.entry-card__company:focus-visible .icon {
     display: block;
   }
 
-  .project-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
+  .project-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 860px) {
-  .entry-card--with-feature,
-  .project-card {
+  .entry-card--with-feature {
     grid-template-columns: 1fr;
   }
 
@@ -1773,5 +1872,73 @@ a.entry-card__company:focus-visible .icon {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/* --- Phones (under 768px wide) --------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  /* One column: project cards and photo galleries. */
+  .project-list,
+  .gallery--medium,
+  .gallery--strip,
+  .gallery--collage {
+    grid-template-columns: 1fr;
+  }
+
+  /* Terminal text wraps instead of running off the side. */
+  .terminal__body {
+    padding: 20px 18px 24px;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Big enough to tap: every button and link is at least 44px tall. */
+  .button,
+  .project-card__buttons .button,
+  .main-nav__link,
+  .mobile-menu__button,
+  .get-in-touch__link--bar,
+  .gallery-dialog__button,
+  .connect-link,
+  .entry-list__item,
+  .tab {
+    min-height: 44px;
+  }
+
+  .gallery-dialog__button {
+    width: 44px;
+  }
+
+  a.entry-card__company {
+    min-height: 44px;
+  }
+
+  /* Contact links fit on one line on small phones, instead of breaking mid-word. */
+  .contact-page .card {
+    padding-inline: 16px;
+  }
+
+  .connect-link {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .connect-link__value {
+    font-size: 0.9rem;
+  }
+
+  /* Links inside the About Me text: the padding makes a taller tap area without moving the text (it has no background). */
+  .about-link {
+    padding-block: 14px;
+  }
+
+  .about-link:focus-visible {
+    outline-offset: -12px;
+  }
+
+  /* Swipes in the enlarged photo go to the gallery, not the page. */
+  .gallery-dialog__figure {
+    touch-action: pan-y;
   }
 }

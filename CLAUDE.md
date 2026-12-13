@@ -34,6 +34,7 @@ Hakeem's World is an interactive personal portfolio site, inspired by the memory
 - `src/content/`: all page text, as typed data files. Edit text here, not in components.
 - `src/navigation/`: page loaders, island-to-page routing (`useGoToIsland`), the memory ball hook-in (`travel.ts`), page titles
 - `src/scene/memoryBall/`: the memory ball and glass tube animation
+- `src/scene/phone/`: the home scene on phones (under 768px): islands stacked top to bottom, a 1 second memory ball, and each island animating once as it scrolls into view
 - `public/media/`: photos and videos (`about/`, `experience/`, `leadership/`, `projects/`). Run `npm run media` after adding files: it compresses them to WebP and H.264 MP4 and moves originals to `media-originals/` (not committed).
 - Resume and transcript buttons open the links in `site.documents` (`src/content/site.ts`) in a new tab. An empty link hides its button.
 - `src/styles/`: global and shared styles; `theme.ts` turns `palette.ts` into CSS variables

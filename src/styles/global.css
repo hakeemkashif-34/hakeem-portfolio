@@ -205,11 +205,11 @@ body:has(.app--scene) {
    Removing .is-night fades everything to day.
    --------------------------------------------------------------------------- */
 
-.scene-root.is-night .night-layer {
+:is(.scene-root, .phone-scene).is-night .night-layer {
   opacity: 1;
 }
 
-.scene-root.is-night .intro-title {
+:is(.scene-root, .phone-scene).is-night .intro-title {
   color: var(--night-title);
   text-shadow:
     0 0 22px var(--night-title-glow),
@@ -217,7 +217,7 @@ body:has(.app--scene) {
 }
 
 /* At night the name glows like the rest of the title. */
-.scene-root.is-night .intro-title__name {
+:is(.scene-root, .phone-scene).is-night .intro-title__name {
   text-shadow: inherit;
 }
 
@@ -281,8 +281,8 @@ body:has(.app--scene) {
 }
 
 /* Skipping jumps straight to the end, with no fades. */
-.scene-root.intro-skip,
-.scene-root.intro-skip * {
+:is(.scene-root, .phone-scene).intro-skip,
+:is(.scene-root, .phone-scene).intro-skip * {
   transition: none !important;
 }
 

@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import type { Project } from '../../content/types'
 import { projectsPage } from '../../content/projects'
 import PlaceholderImage from '../../components/ui/PlaceholderImage'
+import ProjectPlaceholder from './ProjectPlaceholder'
 import PlayIcon from '../../components/ui/PlayIcon'
 import { site } from '../../content/site'
 
 /**
  * A project card's media. With an MP4: its still frame and a play button; clicking plays it in the card, with sound and controls
  * (it never plays on its own). With a YouTube link: the thumbnail and a play button that open the video on YouTube in a new tab.
- * Without a video: the image, then a coloured placeholder.
+ * Without a video: the image, or a drawn placeholder until a photo is added.
  */
 function ProjectPreview({ project }: { project: Project }) {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -22,6 +23,7 @@ function ProjectPreview({ project }: { project: Project }) {
   }, [])
 
   if (!project.video && !project.youtube) {
+    if (!project.image) return <ProjectPlaceholder />
     return <PlaceholderImage src={project.image} name={project.name} alt={label} shape="preview" />
   }
 

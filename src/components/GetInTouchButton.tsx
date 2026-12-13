@@ -28,13 +28,14 @@ function useTitleCentre(ref: React.RefObject<HTMLDivElement | null>) {
 /**
  * Pill in the top right of the home scene that opens the Contact page. Fades in after the intro.
  * A small figure peeks out from behind its left edge every so often.
+ * `compact`: the smaller phone version, in the top right corner above the title.
  */
-function GetInTouchButton({ shown }: { shown: boolean }) {
+function GetInTouchButton({ shown, compact = false }: { shown: boolean; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   useTitleCentre(ref)
   return (
-    <div ref={ref} className={`get-in-touch${shown ? ' get-in-touch--shown' : ''}`}>
-      <PeekingFigure side="left" active={shown} size={44} />
+    <div ref={ref} className={`get-in-touch${shown ? ' get-in-touch--shown' : ''}${compact ? ' get-in-touch--compact' : ''}`}>
+      <PeekingFigure side="left" active={shown} size={compact ? 32 : 44} />
       <Link
         to="/contact"
         className="get-in-touch__link"

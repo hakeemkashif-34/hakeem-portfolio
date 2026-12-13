@@ -37,6 +37,7 @@ export const site = {
     viewFullResume: 'View Full Resume',
     viewTranscript: 'View Transcript',
     getInTouch: 'Get in touch',
+    scrollToNextIsland: 'Scroll to the next island',
     incoming: 'Incoming',
     opensInNewTab: '(opens in a new tab)',
     tagsLabel: 'Languages and tools',

@@ -1,24 +1,13 @@
-import type { ComponentType, CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { palette as c } from '../palette'
-import { ISLANDS, islandBox, type IslandId, type IslandSpec } from '../layout'
+import { ISLANDS, islandBox, type IslandSpec } from '../layout'
 import { boxStyle } from '../box'
 import type { SceneTransform } from '../viewport'
-import WorkIsland from './WorkIsland'
-import ProjectsIsland from './ProjectsIsland'
-import AboutIsland from './AboutIsland'
-import LeadershipIsland from './LeadershipIsland'
-import EducationIsland from './EducationIsland'
 import IslandGlow from './IslandGlow'
+import { ISLAND_ART } from './islandArt'
 import { useIslandActions } from './islandActions'
 import IslandIdle from './idle/IslandIdle'
 
-const ISLAND_ART: Record<IslandId, ComponentType<{ island: IslandSpec }>> = {
-  work: WorkIsland,
-  projects: ProjectsIsland,
-  about: AboutIsland,
-  leadership: LeadershipIsland,
-  education: EducationIsland,
-}
 
 /**
  * One island as its own small layer. The wrapper is what bobs, lifts and scales (a cheap CSS transform).
