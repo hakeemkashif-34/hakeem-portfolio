@@ -700,12 +700,12 @@ a.entry-card__company:focus-visible .icon {
 /* A little wider than other pages, so 4 compact cards fit side by side on a laptop screen. */
 .page:has(.projects-page) {
   max-width: 1400px;
-  padding-top: 24px;
-  padding-bottom: 32px;
+  padding-top: 16px;
+  padding-bottom: 20px;
 }
 
 .projects-page .page-header {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .project-list {
@@ -719,8 +719,8 @@ a.entry-card__company:focus-visible .icon {
 .project-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px;
+  gap: 12px;
+  padding: 12px;
   border-radius: 18px;
 }
 
@@ -734,6 +734,11 @@ a.entry-card__company:focus-visible .icon {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+}
+
+/* A little shorter than 16:9 on the cards, so all 4 fit on a laptop screen. */
+.project-card__media :is(.project-video, .placeholder-image--preview, .project-placeholder) {
+  aspect-ratio: 2 / 1;
 }
 
 .project-card__body {
@@ -768,7 +773,7 @@ a.entry-card__company:focus-visible .icon {
 /* Tags and buttons line up along the bottom of every card. */
 .project-card__footer {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
   padding-top: 4px;
 }
@@ -778,6 +783,7 @@ a.entry-card__company:focus-visible .icon {
 }
 
 .project-card__footer .tag {
+  padding-block: 0.1em;
   font-size: 0.75rem;
 }
 
@@ -791,6 +797,37 @@ a.entry-card__company:focus-visible .icon {
   min-height: 40px;
   padding: 0.45em 0.95em;
   font-size: 0.85rem;
+}
+
+/* A soft green glow around each button's border: brightens and dims over about 2 seconds (1 s each way). Fully bright on hover. */
+.project-card__buttons .button {
+  --glow-dim: 0 0 4px rgba(76, 195, 160, 0.25), 0 0 0 1px rgba(76, 195, 160, 0.12);
+  --glow-bright: 0 0 12px rgba(76, 195, 160, 0.55), 0 0 0 1px rgba(76, 195, 160, 0.3);
+  box-shadow: var(--glow-dim);
+  animation: button-glow 1s ease-in-out infinite alternate;
+}
+
+.project-card__buttons .button:hover,
+.project-card__buttons .button:focus-visible {
+  animation: none;
+  box-shadow: var(--glow-bright);
+}
+
+@keyframes button-glow {
+  to {
+    box-shadow: var(--glow-bright);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__buttons .button {
+    animation: none;
+    box-shadow: 0 0 8px rgba(76, 195, 160, 0.4), 0 0 0 1px rgba(76, 195, 160, 0.2);
+  }
+
+  .project-card__buttons .button:hover {
+    box-shadow: var(--glow-bright);
+  }
 }
 
 /* Drawn stand-in for a project without a photo yet. */

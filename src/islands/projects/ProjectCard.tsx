@@ -51,6 +51,7 @@ function ProjectCard({ project }: { project: Project }) {
           <div className="project-card__buttons">
             <ExternalButton href={project.repo} label={projectsPage.explore} projectName={project.name} />
             {project.liveSite && <ExternalButton href={project.liveSite} label={projectsPage.liveSite} projectName={project.name} />}
+            {project.youtube && <ExternalButton href={project.youtube} label={site.ui.watchVideo} projectName={project.name} />}
             {project.photos && project.photos.length > 0 && (
               <PhotoGallery
                 photos={project.photos}
