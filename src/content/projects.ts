@@ -17,7 +17,7 @@ export const projects: Project[] = [
     subtitle: 'AI Computer Vision App',
     description: 'AI score tracker that watches a singles badminton game through an iPhone, calls each rally IN or OUT and speaks the score.',
     points: [
-      'Fine-tuned a YOLO model to find the shuttle, tested on **100+** photos, and called all **10 of 10** landing spots correctly in a live game.',
+      'Fine-tuned a YOLO model to find the shuttle, tested on **1,000+** photos, and called all **10 of 10** landing spots correctly in a live game.',
       'Mapped each landing to the correct half and IN or OUT using a homography from **4** clicked court corners.',
       'Built a rules engine test-first with **387** tests that tracks the score and serving side and announces each call out loud.',
     ],
