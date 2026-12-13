@@ -11,12 +11,14 @@ const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
  * The opening light-up sequence. The scene starts at night (the `is-night` class on the root),
  * a light travels up each line in turn and wakes its island, then night fades to day.
  * Any click, key, scroll or touch skips to the end. Calls `onDone(skipped)` once.
+ * `speed` plays the whole sequence faster (2 is half as long, used on phones).
  */
 export function useIntroSequence(
   root: RefObject<HTMLElement | null>,
   gate: IntroGate,
   playing: boolean,
   onDone: (skipped: boolean) => void,
+  speed = 1,
 ) {
   const onDoneRef = useRef(onDone)
   useEffect(() => {
@@ -42,7 +44,7 @@ export function useIntroSequence(
       }
       const glow = q<HTMLElement>(`[data-island-wrap="${id}"] .island-glow`)
       if (flash && glow) {
-        gsap.fromTo(glow, { opacity: 0 }, { keyframes: { opacity: [0, 1, 0] }, duration: T.wake * 1.6, clearProps: 'opacity' })
+        gsap.fromTo(glow, { opacity: 0 }, { keyframes: { opacity: [0, 1, 0] }, duration: (T.wake * 1.6) / speed, clearProps: 'opacity' })
       }
       gate.wake(id)
     }
@@ -73,6 +75,7 @@ export function useIntroSequence(
     const dayStart = lastWake + T.wake * 0.5 + T.dayDelay
     tl.call(toDay, [], dayStart)
     tl.call(() => finish(false), [], dayStart + T.dayFade)
+    tl.timeScale(speed)
 
     // --- Skip ------------------------------------------------------------------
     function skip() {
@@ -92,5 +95,5 @@ export function useIntroSequence(
       tl.kill()
       SKIP_EVENTS.forEach((type) => window.removeEventListener(type, skip, true))
     }
-  }, [root, gate, playing])
+  }, [root, gate, playing, speed])
 }

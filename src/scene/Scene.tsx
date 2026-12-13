@@ -1,12 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import SceneDefs from './SceneDefs'
 import SceneLayer from './SceneLayer'
 import ParallaxGroup from './ParallaxGroup'
 import ShelfLights from './layers/ShelfLights'
 import { usePauseWhenHidden } from './usePauseWhenHidden'
-import { palette as c } from './palette'
-import { HORIZON_Y } from './layout'
-import type { SceneTransform } from './viewport'
+import { skyStyle } from './skyStyle'
 import { useSceneTransform } from './useSceneTransform'
 import { useParallax } from './useParallax'
 import { useIslandIdle } from './islands/useIslandIdle'
@@ -40,14 +38,6 @@ import { IslandActionsContext, type IslandActions } from './islands/islandAction
 // ?debug only works in local development. On the live site it does nothing.
 const showDebug = import.meta.env.DEV && new URLSearchParams(window.location.search).has('debug')
 
-/** The sky is a CSS gradient on the scene itself: no layer of its own. Same stops as the old SVG sky. */
-function skyStyle(t: SceneTransform): CSSProperties {
-  const at = (y: number) => `${(t.offsetY + y * t.scale).toFixed(0)}px`
-  return {
-    background: `linear-gradient(${c.skyTop} ${at(0)}, ${c.skyMid} ${at(HORIZON_Y * 0.6)}, ${c.skyHorizon} ${at(HORIZON_Y)})`,
-    '--s': t.scale,
-  } as CSSProperties
-}
 
 /**
  * The full scene, back to front, in parallax groups.

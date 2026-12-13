@@ -70,23 +70,23 @@ export type Project = {
   name: string
   /** Short line under the name, in the accent colour. */
   subtitle: string
-  /** Filter tab this project shows under. */
-  category: string
   /** Short description for the card. **word** shows in bold. */
   description: RichText
   /** Optional bullets under the description. **word** shows in bold. */
   points?: RichText[]
   tags: string[]
-  /** Still image in /public/media/projects/. Also used as the video's poster. */
+  /** Still image in /public/media/projects/. Also used as the video's poster. Without one (and no video), a drawn placeholder shows. */
   image?: string
   /** H.264 MP4 in /public/media/projects/. Shows its still frame (image) with a play button; plays with sound on click. */
   video?: string
   /** YouTube video link. Shows the thumbnail (image) with a play button; clicking opens the video on YouTube in a new tab. */
   youtube?: string
-  /** Optional strip of photos under the cover. Each opens larger on click. */
+  /** Optional photos. A "View photos" button opens them in the enlarged view. */
   photos?: Photo[]
   /** GitHub repo. "Explore Project" opens it in a new tab. */
   repo: string
+  /** Live website. A "Live site" button opens it in a new tab. */
+  liveSite?: string
 }
 
 export type Stat = { label: string; value: string }

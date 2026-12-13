@@ -40,11 +40,14 @@ function maxTitleSize(transform: SceneTransform) {
 }
 
 type IntroTextProps = {
-  transform: SceneTransform
+  /** The desktop scene's transform, to keep the title clear of the labels. Phones leave it out: the title sits above the islands. */
+  transform?: SceneTransform
   /** The opening sequence has finished (or never played). The prompt waits for this. */
   introDone: boolean
   /** The visitor skipped the opening sequence, so the title finishes at once. */
   skipped: boolean
+  /** Types this many times faster (2 is twice as fast, used on phones). */
+  speed?: number
 }
 
 /**
@@ -52,7 +55,7 @@ type IntroTextProps = {
  * Both are real HTML; the full title is always in the page for screen readers and search.
  * With reduced motion on, both show at once.
  */
-function IntroText({ transform, introDone, skipped }: IntroTextProps) {
+function IntroText({ transform, introDone, skipped, speed = 1 }: IntroTextProps) {
   const [reduce] = useState(() => window.matchMedia(REDUCE).matches)
   const [typed, setTyped] = useState(reduce ? TITLE.length : 0)
   const finished = skipped || typed >= TITLE.length
@@ -73,16 +76,16 @@ function IntroText({ transform, introDone, skipped }: IntroTextProps) {
     let timer = window.setTimeout(function step() {
       count += 1
       setTyped(count)
-      if (count < TITLE.length) timer = window.setTimeout(step, TYPING.letter * 1000)
-    }, TYPING.start * 1000)
+      if (count < TITLE.length) timer = window.setTimeout(step, (TYPING.letter * 1000) / speed)
+    }, (TYPING.start * 1000) / speed)
     return () => window.clearTimeout(timer)
-  }, [reduce, skipped, fontReady])
+  }, [reduce, skipped, fontReady, speed])
 
   const shown = finished ? TITLE.length : typed
   const showPrompt = finished && introDone
 
   return (
-    <div className="intro-text" style={{ '--title-max': `${maxTitleSize(transform).toFixed(1)}px` } as CSSProperties}>
+    <div className="intro-text" style={transform ? ({ '--title-max': `${maxTitleSize(transform).toFixed(1)}px` } as CSSProperties) : undefined}>
       <h1 className="intro-title" style={{ visibility: fontReady ? undefined : 'hidden' }}>
         <span className="visually-hidden">{TITLE}</span>
         <span aria-hidden="true">

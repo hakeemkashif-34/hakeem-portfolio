@@ -8,11 +8,27 @@ import ProjectPreview from './ProjectPreview'
 import RichText from '../../components/ui/RichText'
 import PhotoGallery from '../../components/ui/PhotoGallery'
 
-/** One project as a wide card: text on the left, media on the right (video or cover, plus an optional photo strip). */
+/** A link button that opens in a new tab. */
+function ExternalButton({ href, label, projectName }: { href: string; label: string; projectName: string }) {
+  return (
+    <a className="button button--outline project-card__button" href={href} target="_blank" rel="noopener">
+      {label}
+      <span className="visually-hidden">
+        : {projectName} {site.ui.opensInNewTab}
+      </span>
+      <Icon name="external" />
+    </a>
+  )
+}
+
+/** One project as a compact card: media on top, then title, subtitle, description, tags and buttons. */
 function ProjectCard({ project }: { project: Project }) {
   const headingId = `project-${project.slug}`
   return (
     <Card as="article" className="project-card" aria-labelledby={headingId}>
+      <div className="project-card__media">
+        <ProjectPreview project={project} />
+      </div>
       <div className="project-card__body">
         <h2 className="project-card__name" id={headingId}>
           {project.name}
@@ -30,20 +46,20 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
         )}
-        <TagList tags={project.tags} label={site.ui.tagsLabel} />
-        <a className="button button--outline project-card__explore" href={project.repo} target="_blank" rel="noopener">
-          {projectsPage.explore}
-          <span className="visually-hidden">
-            : {project.name} {site.ui.opensInNewTab}
-          </span>
-          <Icon name="external" />
-        </a>
-      </div>
-      <div className="project-card__media">
-        <ProjectPreview project={project} />
-        {project.photos && project.photos.length > 0 && (
-          <PhotoGallery photos={project.photos} label={`${project.name} ${site.ui.photosLabel}`} size="strip" />
-        )}
+        <div className="project-card__footer">
+          <TagList tags={project.tags} label={site.ui.tagsLabel} />
+          <div className="project-card__buttons">
+            <ExternalButton href={project.repo} label={projectsPage.explore} projectName={project.name} />
+            {project.liveSite && <ExternalButton href={project.liveSite} label={projectsPage.liveSite} projectName={project.name} />}
+            {project.photos && project.photos.length > 0 && (
+              <PhotoGallery
+                photos={project.photos}
+                label={`${project.name} ${site.ui.photosLabel}`}
+                trigger={projectsPage.viewPhotos}
+              />
+            )}
+          </div>
+        </div>
       </div>
     </Card>
   )

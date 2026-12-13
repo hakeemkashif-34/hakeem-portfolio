@@ -1,0 +1,185 @@
+/* ===========================================================================
+   Home scene on phones (under 768px wide): title at the top, islands stacked
+   top to bottom over a fixed sky and canyon. The page scrolls.
+   =========================================================================== */
+
+.app--phone {
+  height: auto;
+  min-height: 100%;
+}
+
+.phone-scene {
+  position: relative;
+  min-height: 100vh;
+  /* Glows and the ball's flash never make the page scroll sideways. */
+  overflow-x: clip;
+}
+
+.phone-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.phone-backdrop .night-layer {
+  transition-duration: 0.5s;
+}
+
+/* --- Title and prompt ------------------------------------------------------ */
+
+.phone-scene__top {
+  position: relative;
+  z-index: 1;
+  /* Room above for the "Get in touch" button in the corner. */
+  padding: 70px 16px 4px;
+}
+
+.phone-scene .intro-text {
+  position: static;
+  transform: none;
+}
+
+.phone-scene .intro-title {
+  white-space: normal;
+  font-size: clamp(1.9rem, 9.4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+/* "Welcome to" on the first line, "Hakeem's World" on the second. */
+.phone-scene .intro-title > span[aria-hidden] > span:first-child {
+  display: block;
+}
+
+.phone-scene .intro-prompt {
+  margin-top: 0.5em;
+  white-space: normal;
+  font-size: clamp(16px, 4.7vw, 21px);
+}
+
+/* --- Islands --------------------------------------------------------------- */
+
+.phone-islands {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 20px 0 40px;
+  list-style: none;
+}
+
+.phone-island-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phone-island__label {
+  position: relative;
+  z-index: 2;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s;
+}
+
+.phone-island__label .island-label {
+  min-height: 44px;
+}
+
+.phone-island {
+  position: relative;
+  flex: none;
+}
+
+/* A slow, gentle bob, each island a little out of step with the next. */
+.phone-island__float {
+  position: absolute;
+  inset: 0;
+  animation: phone-bob 4s ease-in-out var(--bob-delay, 0s) infinite alternate;
+}
+
+@keyframes phone-bob {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+/* The memory ball rests on the island's top surface (its left and top are the surface centre). */
+.phone-ball {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--ball-r) * 2);
+  height: calc(var(--ball-r) * 2);
+  margin-left: calc(var(--ball-r) * -1);
+  margin-top: calc(var(--ball-r) * -2);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.phone-ball.is-active {
+  visibility: visible;
+}
+
+.phone-island .memory-ball__flash {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.phone-island.is-arriving .island-glow {
+  opacity: 1;
+}
+
+/* --- Opening sequence: sleeping islands are dark and their labels hidden until they wake --- */
+
+.phone-scene.is-night .island-shade {
+  transition: opacity 0.3s ease;
+}
+
+.phone-scene.is-night .phone-island:not(.is-awake) .island-shade {
+  opacity: 0.86;
+}
+
+.phone-scene.is-night .island-idle > .idle-part {
+  transition: filter 0.3s ease;
+}
+
+.phone-scene.is-night .phone-island:not(.is-awake) .island-idle > .idle-part {
+  filter: brightness(0.22);
+}
+
+.phone-scene.is-night .phone-island__label:not(.is-awake) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- "Get in touch": smaller, in the top right corner, above the title ------ */
+
+.get-in-touch.get-in-touch--compact {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  translate: none;
+}
+
+.get-in-touch--compact .get-in-touch__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1em;
+  border-width: 2px;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-island__float {
+    animation: none;
+  }
+}

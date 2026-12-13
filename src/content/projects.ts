@@ -3,9 +3,9 @@ import type { Project } from './types'
 export const projectsPage = {
   title: 'Projects',
   subtitle: 'Things I have built, from full-stack apps to AI tools.',
-  allLabel: 'All Projects',
-  filterLabel: 'Filter projects',
   explore: 'Explore Project',
+  liveSite: 'Live site',
+  viewPhotos: 'View photos',
   playVideo: 'Play video',
   previewLabel: 'preview',
 }
@@ -15,7 +15,6 @@ export const projects: Project[] = [
     slug: 'prayerfit',
     name: 'PrayerFit',
     subtitle: 'Full-Stack Web App',
-    category: 'Full-Stack',
     description:
       "Full-stack web app that syncs **70+ users'** daily prayers to Google Calendar around their classes and meetings.",
     points: [
@@ -27,12 +26,22 @@ export const projects: Project[] = [
     repo: 'https://github.com/hakeemkashif-34/PrayerFit',
     video: '/media/projects/prayerfit.mp4',
     image: '/media/projects/prayerfit.webp',
+    liveSite: 'https://prayerfit.me',
+  },
+  {
+    slug: 'badminton-score-tracker',
+    name: 'Badminton Score Tracker',
+    subtitle: 'AI Computer Vision App',
+    description:
+      'AI score tracker that watches a singles badminton game through an iPhone, calls each rally IN or OUT and speaks the score. Fine-tuned a YOLO model on **1,000+** hand-labelled frames to find the shuttle, maps each landing to the correct half with a homography from **4** clicked court corners, and runs a rules engine built test-first with **387** tests. Called all **10 of 10** landing spots correctly in a live game.',
+    tags: ['Python', 'PyTorch', 'YOLO', 'OpenCV', 'Go', 'Redis', 'AWS'],
+    repo: 'https://github.com/hakeemkashif-34/badminton-score-tracker',
+    // No photo yet: the card shows a drawn court. Add one with: image: '/media/projects/badminton.webp',
   },
   {
     slug: 'spotr',
     name: 'spotr',
     subtitle: 'Best Marketing Hack, cuHacking 7',
-    category: 'AI',
     description:
       'AI gym spotter built by a team of **4** in **2 days**, winning **Best Marketing Hack** at cuHacking 7.',
     points: [
@@ -54,7 +63,6 @@ export const projects: Project[] = [
     slug: 'grading-api',
     name: 'Grading API',
     subtitle: 'AI Test Grading Web API',
-    category: 'AI',
     description:
       'Java web API that automates grade entry from a photo of a marked test.',
     points: [
