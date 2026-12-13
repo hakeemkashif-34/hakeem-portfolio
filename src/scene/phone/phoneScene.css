@@ -183,3 +183,82 @@
     animation: none;
   }
 }
+
+/* --- Scroll hint: 3 chevrons at the bottom centre that light up top to bottom --- */
+
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 60px;
+  margin-left: -24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--line-core);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scroll-hint--shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-hint:focus-visible {
+  outline: 3px solid var(--label-glow);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.scroll-hint svg {
+  width: 26px;
+  height: 39px;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px var(--line-glow-soft)) drop-shadow(0 0 2px rgba(20, 12, 45, 0.6));
+}
+
+.scroll-hint__chevron {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.35;
+  animation: scroll-hint-light 1.5s ease-in-out infinite;
+}
+
+.scroll-hint__chevron:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.scroll-hint__chevron:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes scroll-hint-light {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__chevron {
+    animation: none;
+    opacity: 0.85;
+  }
+}

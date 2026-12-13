@@ -11,7 +11,8 @@ import PhoneBackdrop from './PhoneBackdrop'
 import PhoneIsland from './PhoneIsland'
 import { usePhoneMemoryBall } from './usePhoneMemoryBall'
 import { useWakeInView } from './useWakeInView'
-import { PHONE, phoneIslandScale } from './phoneLayout'
+import { PHONE, phoneFullScale, phoneIslandScale } from './phoneLayout'
+import PhoneScrollHint from './PhoneScrollHint'
 import './phoneScene.css'
 
 type PhoneSceneProps = {
@@ -23,16 +24,16 @@ type PhoneSceneProps = {
   onIntroDone?: () => void
 }
 
-/** Screen pixels per viewBox unit for the islands, kept up to date as the window resizes. */
-function useIslandScale() {
-  const [scale, setScale] = useState(() => phoneIslandScale(window.innerWidth))
+/** The screen width, kept up to date as the window resizes. */
+function useScreenWidth() {
+  const [width, setWidth] = useState(() => window.innerWidth)
   useEffect(() => {
-    const update = () => setScale(phoneIslandScale(document.documentElement.clientWidth))
+    const update = () => setWidth(document.documentElement.clientWidth)
     update()
     window.addEventListener('resize', update)
     return () => window.removeEventListener('resize', update)
   }, [])
-  return scale
+  return width
 }
 
 /**
@@ -42,7 +43,8 @@ function useIslandScale() {
  */
 function PhoneScene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroDone }: PhoneSceneProps) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const s = useIslandScale()
+  const screenWidth = useScreenWidth()
+  const s = phoneIslandScale(screenWidth)
   const transform = useMemo<SceneTransform>(() => ({ scale: s, offsetX: 0, offsetY: 0 }), [s])
 
   const [playIntro] = useState(shouldPlayIntro)
@@ -82,11 +84,13 @@ function PhoneScene({ onSelectIsland, onPreviewIsland, onIntroDone: notifyIntroD
         <header className="phone-scene__top">
           <IntroText introDone={intro.done} skipped={intro.skipped || !playIntro} speed={PHONE.introSpeed} />
         </header>
-        <ol className="phone-islands" style={{ '--scene-scale': s } as CSSProperties}>
+        {/* Labels keep the size they had before the islands were made smaller. */}
+        <ol className="phone-islands" style={{ '--scene-scale': phoneFullScale(screenWidth) } as CSSProperties}>
           {ISLANDS.map((island, i) => (
             <PhoneIsland key={island.id} island={island} s={s} index={i} />
           ))}
         </ol>
+        <PhoneScrollHint root={rootRef} shown={intro.done} />
       </div>
     </IslandActionsContext>
   )
