@@ -24,7 +24,7 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'Go', 'PyTorch', 'YOLO', 'OpenCV', 'Redis', 'gRPC', 'AWS', 'Kubernetes'],
     repo: 'https://github.com/hakeemkashif-34/badminton-score-tracker',
-    image: '/media/projects/badminton-preview.png',
+    image: '/media/projects/badminton-preview.webp',
     showWholeImage: true,
   },
   {
