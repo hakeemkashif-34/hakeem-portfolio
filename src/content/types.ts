@@ -77,6 +77,8 @@ export type Project = {
   tags: string[]
   /** Still image in /public/media/projects/. Also used as the video's poster. Without one (and no video), a drawn placeholder shows. */
   image?: string
+  /** Shows the whole image over a blurred copy, like a video's still frame, instead of cropping it to fill the card. */
+  showWholeImage?: boolean
   /** H.264 MP4 in /public/media/projects/. Shows its still frame (image) with a play button; plays with sound on click. */
   video?: string
   /** YouTube video link. Shows the thumbnail (image) with a play button; clicking opens the video on YouTube in a new tab. */

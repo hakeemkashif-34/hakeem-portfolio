@@ -24,6 +24,14 @@ function ProjectPreview({ project }: { project: Project }) {
 
   if (!project.video && !project.youtube) {
     if (!project.image) return <ProjectPlaceholder />
+    if (project.showWholeImage) {
+      return (
+        <div className="project-video">
+          <img className="project-video__backdrop" src={project.image} alt="" aria-hidden="true" loading="lazy" />
+          <img className="project-video__media" src={project.image} alt={label} loading="lazy" />
+        </div>
+      )
+    }
     return <PlaceholderImage src={project.image} name={project.name} alt={label} shape="preview" />
   }
 

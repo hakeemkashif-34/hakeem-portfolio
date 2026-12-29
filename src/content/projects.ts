@@ -24,7 +24,8 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'Go', 'PyTorch', 'YOLO', 'OpenCV', 'Redis', 'gRPC', 'AWS', 'Kubernetes'],
     repo: 'https://github.com/hakeemkashif-34/badminton-score-tracker',
-    // No photo yet: the card shows a drawn court. Add one with: image: '/media/projects/badminton.webp',
+    image: '/media/projects/badminton-preview.png',
+    showWholeImage: true,
   },
   {
     slug: 'prayerfit',
