@@ -28,12 +28,12 @@ export const schools: School[] = [
         courses: [
           'COMP 1405 Introduction to Computer Science I',
           'COMP 1406 Introduction to Computer Science II',
-          'COMP 2401 Introduction to Systems Programming (in progress)',
+          'COMP 2401 Introduction to Systems Programming',
         ],
       },
       {
         category: 'Math',
-        courses: ['COMP 1805 Discrete Structures I', 'COMP 2804 Discrete Structures II (in progress)', 'MATH 1104 Linear Algebra'],
+        courses: ['COMP 1805 Discrete Structures I', 'COMP 2804 Discrete Structures II', 'MATH 1104 Linear Algebra'],
       },
     ],
   },

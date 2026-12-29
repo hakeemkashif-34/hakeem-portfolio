@@ -49,7 +49,6 @@ export const about = {
     { src: '/media/about/basketball.webp', alt: 'A competitive basketball game in a school gym, with a player shooting' },
     { src: '/media/about/pasta.webp', alt: 'A plate of penne pasta in a tomato cream sauce' },
     { src: '/media/about/kma-teaching-1.webp', alt: 'Hakeem teaching a lesson on data types to students at KMA Tri-Star Academy', wide: true },
-    { src: '/media/about/kma-teaching-2.webp', alt: 'Hakeem pointing at the whiteboard during a coding class at KMA Tri-Star Academy', wide: true },
   ] as Photo[],
   photosLabel: 'Photos of basketball, pasta and teaching',
   /** The skills and tools card: its commands ([folder, command]) and the lists it prints. */
