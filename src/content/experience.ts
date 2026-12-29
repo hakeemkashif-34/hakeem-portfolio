@@ -39,12 +39,12 @@ export const experience: ExperienceEntry[] = [
         dates: 'May 2026 to September 2026',
         tags: ['React', 'TypeScript', 'GraphQL', 'Polaris', 'Playwright'],
         bullets: [
-          'Modernized merchant-facing custom-data features in Shopify Admin on a platform serving **6M+ merchants**, rebuilding metafield and metaobject interfaces in **React, TypeScript, and Polaris** for better usability, responsiveness, and accessibility.',
-          'Raised the pass rate of global Admin end-to-end tests required to merge in **Buildkite** CI from **32% to 89%**, stabilizing flaky tests with more reliable UI selectors, redirect handling, and **GraphQL**-based test setup and cleanup.',
-          'Added **5** **Playwright** tests covering **5** core workflows across **4** custom-data areas (metafield definitions, blog posts, customers, metaobjects), and restored **4** skipped tests that run in CI merge gates and production monitoring.',
-          'Designed a **3-phase** cleanup system that runs before, during, and after synthetic tests, removing **250+** stale records every **48 hours**.',
-          'Migrated **14** deprecated **Polaris** text components across **11** React files, separating typography from layout and keeping headings accessible.',
-          'Refactored **2** Admin settings tables onto shared **React** components, removing **1,200+** lines of duplicate code and fixing text truncation.',
+          'Modernized custom-data features in Shopify Admin, a platform serving **6M+ merchants**.',
+          'Raised the pass rate of merge-blocking Admin tests from **32% to 89%** by fixing flaky selectors and test setup.',
+          'Added **5** end-to-end tests across **4** custom-data areas and restored **4** skipped tests.',
+          'Built a **3-phase** test cleanup system that removes **250+** stale records every **48 hours**.',
+          'Migrated **14** deprecated text components across **11** files, keeping headings accessible.',
+          'Rebuilt **2** settings tables on shared components, removing **1,200+** lines of duplicate code.',
         ],
       },
       {
@@ -52,9 +52,9 @@ export const experience: ExperienceEntry[] = [
         dates: 'August 2025 to April 2026',
         tags: ['TypeScript', 'React', 'React Native', 'GraphQL', 'Ruby on Rails', 'SQL'],
         bullets: [
-          "Selected as **1 of 21 from 8,000+ applicants (top 0.3%)** for Shopify's Dev Degree, a paid work-study program with tuition fully funded.",
-          'Built **45+ projects** in 8 months covering object-oriented design, **React** state, **GraphQL** APIs, **React Native** apps, and **Rails** databases.',
-          'Co-built a live running race app with a **6-person team** in **3 weeks**, building its login with **bcrypt** password hashing.',
+          "Selected as **1 of 21 from 8,000+ applicants (top 0.3%)** for Shopify's paid Dev Degree, with tuition fully funded.",
+          'Built **45+ projects** in 8 months covering object-oriented design, **React**, **GraphQL**, mobile apps and **Rails**.',
+          'Co-built a live running race app with a **6-person team** in **3 weeks**, building its login with **bcrypt** hashing.',
         ],
       },
     ],
@@ -69,8 +69,8 @@ export const experience: ExperienceEntry[] = [
     dates: 'August 2024',
     tags: ['Java', 'AI'],
     bullets: [
-      'Taught a 2-week **Java and AI** bootcamp for **40+ students**, ages 7 to 16, covering loops, conditionals, and input validation.',
-      'Created all course content, including slideshows, code examples, coding problems, and tests.',
+      'Taught a 2-week **Java and AI** bootcamp for **40+ students**, ages 7 to 16.',
+      'Created all course content, including slideshows, coding problems and tests.',
     ],
     logo: '/media/experience/kma-logo.webp',
     photos: [
