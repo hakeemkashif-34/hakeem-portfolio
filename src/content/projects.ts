@@ -2,7 +2,6 @@ import type { Project } from './types'
 
 export const projectsPage = {
   title: 'Projects',
-  subtitle: 'Things I have built, from full-stack apps to AI tools.',
   explore: 'Explore Project',
   liveSite: 'Live site',
   viewPhotos: 'View photos',
