@@ -2,7 +2,6 @@ import type { Project } from './types'
 
 export const projectsPage = {
   title: 'Projects',
-  subtitle: 'Things I have built, from full-stack apps to AI tools.',
   explore: 'Explore Project',
   liveSite: 'Live site',
   viewPhotos: 'View photos',
@@ -24,7 +23,7 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'Go', 'PyTorch', 'YOLO', 'OpenCV', 'Redis', 'gRPC', 'AWS', 'Kubernetes'],
     repo: 'https://github.com/hakeemkashif-34/badminton-score-tracker',
-    image: '/media/projects/badminton-preview.png',
+    image: '/media/projects/badminton-preview.webp',
     showWholeImage: true,
   },
   {

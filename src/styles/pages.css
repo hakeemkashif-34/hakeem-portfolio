@@ -699,7 +699,7 @@ a.entry-card__company:focus-visible .icon {
 
 /* A little wider than other pages, so 4 compact cards fit side by side on a laptop screen. */
 .page:has(.projects-page) {
-  max-width: 1400px;
+  max-width: 1480px;
   padding-top: 16px;
   padding-bottom: 20px;
 }
@@ -724,10 +724,15 @@ a.entry-card__company:focus-visible .icon {
   border-radius: 18px;
 }
 
+/* The preview runs to the card's edges (cancels the card's padding), so it shows as large as possible. */
+.project-card__media {
+  margin: -12px -12px 0;
+}
+
 .project-card__media .project-video,
 .project-card__media .placeholder-image--preview,
 .project-card__media .project-placeholder {
-  border-radius: 12px;
+  border-radius: 17px 17px 0 0;
 }
 
 .project-card__media .placeholder-image--preview {
@@ -1817,6 +1822,11 @@ a.entry-card__company:focus-visible .icon {
 
   .card {
     padding: 20px;
+  }
+
+  /* Phone cards have 20px of padding, so the preview needs more to reach the edges. */
+  .project-card__media {
+    margin: -20px -20px 0;
   }
 
   .gallery--medium {

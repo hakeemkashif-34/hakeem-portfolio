@@ -8,7 +8,7 @@ function ProjectsPage() {
   usePageTitle(projectsPage.title)
   return (
     <div className="projects-page">
-      <PageHeader title={projectsPage.title} subtitle={projectsPage.subtitle} />
+      <PageHeader title={projectsPage.title} />
       <div className="project-list">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
